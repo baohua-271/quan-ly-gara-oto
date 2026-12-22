@@ -31,7 +31,7 @@ quan-ly-gara-oto/
 
 ### Bước 1: Tải mã nguồn về máy
 ```bash
-git clone <LINK_REPO_GITHUB_CUA_NHOM>
+git clone [<LINK_REPO_GITHUB_CUA_NHOM>](https://github.com/baohua-271/quan-ly-gara-oto.git)
 cd quan-ly-gara-oto
 ```
 

@@ -123,8 +123,8 @@ GO
 -- ============================================================================
 
 INSERT INTO TAI_KHOAN (TenDangNhap, MatKhauHash, HoTen, VaiTro, TrangThai) VALUES
-('admin', '$2b$10$ExampleHashForAdmin123456', N'Phạm Võ Khánh Hà (Quản lý)', 'QuanLy', 1),
-('nhanvien1', '$2b$10$ExampleHashForStaff123456', N'Nguyễn Lê Hưng (Tiếp nhận)', 'NhanVien', 1);
+('admin', '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Phạm Võ Khánh Hà (Quản lý)', 'QuanLy', 1),
+('nhanvien1', '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Nguyễn Lê Hưng (Tiếp nhận)', 'NhanVien', 1);
 GO
 
 INSERT INTO THAM_SO (TenThamSo, GiaTri, MoTa) VALUES
@@ -195,3 +195,9 @@ SELECT * FROM PHIEU_SUA_CHUA;
 SELECT * FROM CT_PHIEU_SUA_CHUA;
 SELECT * FROM PHIEU_THU_TIEN;
 GO
+USE QuanLyGaraOto;
+UPDATE TAI_KHOAN 
+SET MatKhauHash = '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2'
+WHERE TenDangNhap IN ('admin', 'nhanvien1');
+GO
+SELECT * FROM TAI_KHOAN;

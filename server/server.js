@@ -3,12 +3,14 @@ const cors = require("cors");
 require("dotenv").config();
 
 const quyDinhRoutes = require("./src/routes/quyDinh.routes");
+const authRoutes = require("./src/routes/auth.routes");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 app.use("/api/v1/quy-dinh", quyDinhRoutes);
+app.use("/api/v1/auth", authRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);

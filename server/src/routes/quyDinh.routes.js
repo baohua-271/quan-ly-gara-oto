@@ -3,28 +3,30 @@ const router = express.Router();
 const quyDinhController = require("../controllers/quyDinh.controller");
 const { verifyToken, requireRole } = require("../middlewares/auth.middleware");
 
-// Nhân viên & Quản lý đều được xem danh mục để hiển thị lên form
+// Cả 4 vai trò đều có thể đọc danh mục để phục vụ nghiệp vụ
 router.get("/", verifyToken, quyDinhController.getAll);
 
-// Chỉ Quản lý mới được phép thay đổi tham số, danh mục & nhập kho
+// Chỉ Người quản lý (QuanLy) mới được sửa tham số, danh mục và nhập kho
 router.put(
   "/tham-so",
   verifyToken,
   requireRole(["QuanLy"]),
   quyDinhController.updateThamSo,
 );
+
 router.post(
   "/hieu-xe",
   verifyToken,
   requireRole(["QuanLy"]),
   quyDinhController.addHieuXe,
 );
-router.delete(
-  "/hieu-xe/:id",
+router.patch(
+  "/hieu-xe/:id/trang-thai",
   verifyToken,
   requireRole(["QuanLy"]),
-  quyDinhController.deleteHieuXe,
+  quyDinhController.toggleHieuXe,
 );
+
 router.post(
   "/vat-tu",
   verifyToken,
@@ -32,16 +34,41 @@ router.post(
   quyDinhController.addVatTu,
 );
 router.put(
+  "/vat-tu/:id/gia",
+  verifyToken,
+  requireRole(["QuanLy"]),
+  quyDinhController.updateGiaVatTu,
+);
+router.patch(
+  "/vat-tu/:id/trang-thai",
+  verifyToken,
+  requireRole(["QuanLy"]),
+  quyDinhController.toggleVatTu,
+);
+router.post(
   "/vat-tu/nhap-kho",
   verifyToken,
   requireRole(["QuanLy"]),
   quyDinhController.nhapKho,
 );
+
 router.post(
   "/tien-cong",
   verifyToken,
   requireRole(["QuanLy"]),
   quyDinhController.addTienCong,
+);
+router.put(
+  "/tien-cong/:id/gia",
+  verifyToken,
+  requireRole(["QuanLy"]),
+  quyDinhController.updateGiaTienCong,
+);
+router.patch(
+  "/tien-cong/:id/trang-thai",
+  verifyToken,
+  requireRole(["QuanLy"]),
+  quyDinhController.toggleTienCong,
 );
 
 module.exports = router;

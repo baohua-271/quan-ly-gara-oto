@@ -37,7 +37,7 @@ export default function Login() {
             <input
               type="text"
               className="form-control"
-              placeholder="admin hoặc nhanvien1"
+              placeholder="vd admin"
               value={tenDangNhap}
               onChange={(e) => setTenDangNhap(e.target.value)}
               required
@@ -48,7 +48,7 @@ export default function Login() {
             <input
               type="password"
               className="form-control"
-              placeholder="Nhập mật khẩu (123456)"
+              placeholder="123456"
               value={matKhau}
               onChange={(e) => setMatKhau(e.target.value)}
               required

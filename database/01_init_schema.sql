@@ -28,7 +28,7 @@ CREATE TABLE TAI_KHOAN (
     TenDangNhap VARCHAR(50) NOT NULL UNIQUE,
     MatKhauHash VARCHAR(255) NOT NULL,
     HoTen NVARCHAR(100) NOT NULL,
-    VaiTro VARCHAR(20) NOT NULL CHECK (VaiTro IN ('NhanVien', 'QuanLy')),
+    VaiTro VARCHAR(20) NOT NULL CHECK (VaiTro IN ('TiepNhan', 'KyThuat', 'ThuNgan', 'QuanLy')),
     TrangThai BIT NOT NULL DEFAULT 1
 );
 GO
@@ -119,16 +119,19 @@ CREATE TABLE PHIEU_THU_TIEN (
 GO
 
 -- ============================================================================
--- 4. THÊM DỮ LIỆU MẪU (MOCK DATA) ĐỂ KIỂM THỬ NGAY
+-- 4. THÊM DỮ LIỆU MẪU (MOCK DATA - MẬT KHẨU CHUNG: 123456)
 -- ============================================================================
 
 INSERT INTO TAI_KHOAN (TenDangNhap, MatKhauHash, HoTen, VaiTro, TrangThai) VALUES
-('admin', '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Phạm Võ Khánh Hà (Quản lý)', 'QuanLy', 1),
-('nhanvien1', '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Nguyễn Lê Hưng (Tiếp nhận)', 'NhanVien', 1);
+('admin',     '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Phạm Võ Khánh Hà (Quản lý)', 'QuanLy', 1),
+('tiepnhan1', '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Nguyễn Lê Hưng (Tiếp nhận)', 'TiepNhan', 1),
+('kythuat1',  '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Nguyễn Viết Khang (Kỹ thuật)', 'KyThuat', 1),
+('thungan1',  '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2', N'Hứa Gia Bảo (Thu ngân)', 'ThuNgan', 1);
 GO
 
 INSERT INTO THAM_SO (TenThamSo, GiaTri, MoTa) VALUES
-('SoXeTiepNhanToiDa', 30, N'Số lượng xe tối đa được tiếp nhận sửa chữa trong một ngày');
+('SoXeTiepNhanToiDa', 30, N'Quy định 1: Số lượng xe tối đa được tiếp nhận sửa chữa trong một ngày'),
+('KiemTraTienThuVuotNo', 1, N'Quy định 2: Số tiền thu không được vượt quá số tiền khách đang nợ (1: Có, 0: Không)');
 GO
 
 INSERT INTO HIEU_XE (TenHieuXe) VALUES
@@ -190,14 +193,7 @@ INSERT INTO PHIEU_THU_TIEN (BienSo, NgayThuTien, SoTienThu) VALUES
 ('51G-123.45', '2026-12-20', 1000000);
 GO
 
-SELECT * FROM XE;
-SELECT * FROM PHIEU_SUA_CHUA;
-SELECT * FROM CT_PHIEU_SUA_CHUA;
-SELECT * FROM PHIEU_THU_TIEN;
-GO
-USE QuanLyGaraOto;
-UPDATE TAI_KHOAN 
-SET MatKhauHash = '$2b$10$O7IaU9YQgeU6ysp9C6CZo.X3gEdDl7Z31viE88GvhLLaSVgl50BY2'
-WHERE TenDangNhap IN ('admin', 'nhanvien1');
-GO
 SELECT * FROM TAI_KHOAN;
+SELECT * FROM THAM_SO;
+SELECT * FROM XE;
+GO

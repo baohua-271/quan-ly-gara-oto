@@ -11,30 +11,39 @@ export default function MainLayout({ children }) {
     navigate("/login");
   };
 
+  // Phân quyền menu cho đủ 4 vai trò theo bảng phân công
   const menuItems = [
     {
       path: "/tiep-nhan",
       label: "1. Tiếp nhận bảo trì xe",
-      roles: ["NhanVien", "QuanLy"],
+      roles: ["TiepNhan", "QuanLy"],
     },
     {
       path: "/sua-chua",
       label: "2. Lập phiếu sửa chữa",
-      roles: ["NhanVien", "QuanLy"],
+      roles: ["KyThuat", "QuanLy"],
     },
     {
       path: "/tra-cuu",
       label: "3. Tra cứu xe & công nợ",
-      roles: ["NhanVien", "QuanLy"],
+      roles: ["TiepNhan", "KyThuat", "ThuNgan", "QuanLy"],
     },
     {
       path: "/thu-tien",
       label: "4. Lập phiếu thu tiền",
-      roles: ["NhanVien", "QuanLy"],
+      roles: ["ThuNgan", "QuanLy"],
     },
     { path: "/bao-cao", label: "5. Báo cáo tháng", roles: ["QuanLy"] },
     { path: "/quy-dinh", label: "6. Danh mục & Quy định", roles: ["QuanLy"] },
   ];
+
+  // Tên hiển thị tiếng Việt cho từng vai trò
+  const roleLabels = {
+    TiepNhan: "Nhân viên Tiếp nhận",
+    KyThuat: "Nhân viên Kỹ thuật",
+    ThuNgan: "Thu ngân",
+    QuanLy: "Quản lý",
+  };
 
   return (
     <div className="d-flex flex-column min-vh-100">
@@ -46,7 +55,9 @@ export default function MainLayout({ children }) {
         <div className="d-flex align-items-center text-white gap-3">
           <span>
             Xin chào, <strong>{user.hoTen}</strong>{" "}
-            <span className="badge bg-info text-dark">{user.vaiTro}</span>
+            <span className="badge bg-info text-dark">
+              {roleLabels[user.vaiTro] || user.vaiTro}
+            </span>
           </span>
           <button
             onClick={handleLogout}
@@ -59,7 +70,7 @@ export default function MainLayout({ children }) {
 
       {/* Body: Sidebar + Main Content */}
       <div className="d-flex flex-grow-1">
-        <div className="bg-light border-end p-3" style={{ width: "250px" }}>
+        <div className="bg-light border-end p-3" style={{ width: "260px" }}>
           <div className="fw-bold text-muted small mb-2">
             CHỨC NĂNG NGHIỆP VỤ
           </div>
@@ -80,7 +91,7 @@ export default function MainLayout({ children }) {
           </div>
         </div>
 
-        {/* Nội dung từng trang (children) */}
+        {/* Nội dung từng trang */}
         <main className="flex-grow-1 bg-white">{children}</main>
       </div>
     </div>

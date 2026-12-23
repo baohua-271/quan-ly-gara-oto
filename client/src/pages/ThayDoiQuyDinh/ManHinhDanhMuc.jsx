@@ -9,6 +9,7 @@ export default function ManHinhDanhMuc() {
     tienCong: [],
   });
   const [soXeToiDa, setSoXeToiDa] = useState(30);
+  const [kiemTraVuotNo, setKiemTraVuotNo] = useState(1);
   const [tenHieuXeMoi, setTenHieuXeMoi] = useState("");
   const [vatTuMoi, setVatTuMoi] = useState({
     tenVatTu: "",
@@ -30,10 +31,14 @@ export default function ManHinhDanhMuc() {
     try {
       const res = await quyDinhApi.getAll();
       setData(res.data);
-      const ts = res.data.thamSo.find(
+      const ts1 = res.data.thamSo.find(
         (item) => item.TenThamSo === "SoXeTiepNhanToiDa",
       );
-      if (ts) setSoXeToiDa(ts.GiaTri);
+      if (ts1) setSoXeToiDa(ts1.GiaTri);
+      const ts2 = res.data.thamSo.find(
+        (item) => item.TenThamSo === "KiemTraTienThuVuotNo",
+      );
+      if (ts2) setKiemTraVuotNo(ts2.GiaTri);
     } catch (err) {
       hienThongBao("danger", err.message);
     }
@@ -48,13 +53,29 @@ export default function ManHinhDanhMuc() {
     setTimeout(() => setThongBao({ type: "", text: "" }), 3500);
   };
 
-  const handleCapNhatThamSo = async (e) => {
+  // Cập nhật QĐ1: Số xe tiếp nhận tối đa
+  const handleCapNhatQD1 = async (e) => {
     e.preventDefault();
     try {
       const res = await quyDinhApi.updateThamSo({
         tenThamSo: "SoXeTiepNhanToiDa",
         giaTri: Number(soXeToiDa),
       });
+      hienThongBao("success", res.message);
+      loadData();
+    } catch (err) {
+      hienThongBao("danger", err.message);
+    }
+  };
+
+  // Cập nhật QĐ2: Kiểm tra số tiền thu không vượt quá số tiền nợ
+  const handleCapNhatQD2 = async (giaTriMoi) => {
+    try {
+      const res = await quyDinhApi.updateThamSo({
+        tenThamSo: "KiemTraTienThuVuotNo",
+        giaTri: giaTriMoi,
+      });
+      setKiemTraVuotNo(giaTriMoi);
       hienThongBao("success", res.message);
       loadData();
     } catch (err) {
@@ -133,19 +154,20 @@ export default function ManHinhDanhMuc() {
         </div>
       )}
 
-      {/* Khối 1: Tham số quy định */}
+      {/* Khối 1: Tham số quy định QĐ1 & QĐ2 */}
       <div className="card shadow-sm mb-4">
         <div className="card-header bg-dark text-white fw-bold">
-          1. Quy định tiếp nhận xe
+          1. Thay đổi tham số quy định (QĐ1 & QĐ2)
         </div>
         <div className="card-body">
+          {/* QĐ1 */}
           <form
-            onSubmit={handleCapNhatThamSo}
-            className="row g-3 align-items-center"
+            onSubmit={handleCapNhatQD1}
+            className="row g-3 align-items-center mb-3 pb-3 border-bottom"
           >
-            <div className="col-auto">
+            <div className="col-md-5">
               <label className="col-form-label fw-semibold">
-                Số xe tiếp nhận tối đa / ngày:
+                QĐ1 – Số xe tiếp nhận tối đa / ngày:
               </label>
             </div>
             <div className="col-auto">
@@ -160,10 +182,39 @@ export default function ManHinhDanhMuc() {
             </div>
             <div className="col-auto">
               <button type="submit" className="btn btn-primary">
-                Lưu quy định
+                Lưu QĐ1
               </button>
             </div>
           </form>
+
+          {/* QĐ2 */}
+          <div className="row g-3 align-items-center">
+            <div className="col-md-5">
+              <span className="fw-semibold">
+                QĐ2 – Áp dụng quy định số tiền thu không vượt quá tiền nợ:
+              </span>
+            </div>
+            <div className="col-auto">
+              <div className="form-check form-switch fs-5">
+                <input
+                  className="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  id="switchQD2"
+                  checked={kiemTraVuotNo === 1}
+                  onChange={(e) => handleCapNhatQD2(e.target.checked ? 1 : 0)}
+                />
+                <label
+                  className="form-check-label fs-6 fw-semibold"
+                  htmlFor="switchQD2"
+                >
+                  {kiemTraVuotNo === 1
+                    ? "Đang bật (Có kiểm tra)"
+                    : "Đang tắt (Cho phép thu vượt)"}
+                </label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

@@ -3,7 +3,6 @@ import MainLayout from "./components/layout/MainLayout";
 import Login from "./pages/Login/Login";
 import ManHinhDanhMuc from "./pages/ThayDoiQuyDinh/ManHinhDanhMuc";
 
-// Component bảo vệ route theo đăng nhập và vai trò
 function ProtectedRoute({ children, allowedRoles }) {
   const token = localStorage.getItem("token");
   const user = JSON.parse(localStorage.getItem("user") || "{}");
@@ -23,7 +22,18 @@ function ProtectedRoute({ children, allowedRoles }) {
   return <MainLayout>{children}</MainLayout>;
 }
 
-// Trang tạm chờ 3 thành viên khác gắn code vào
+// Tự động điều hướng về đúng trang đầu tiên của từng vai trò sau khi đăng nhập
+function DefaultRedirect() {
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
+  const homeByRole = {
+    TiepNhan: "/tiep-nhan",
+    KyThuat: "/sua-chua",
+    ThuNgan: "/thu-tien",
+    QuanLy: "/quy-dinh",
+  };
+  return <Navigate to={homeByRole[user.vaiTro] || "/tra-cuu"} replace />;
+}
+
 const ComingSoon = ({ title }) => (
   <div className="container py-4">
     <div className="alert alert-info">
@@ -37,12 +47,12 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Navigate to="/quy-dinh" replace />} />
+        <Route path="/" element={<DefaultRedirect />} />
 
         <Route
           path="/tiep-nhan"
           element={
-            <ProtectedRoute allowedRoles={["NhanVien", "QuanLy"]}>
+            <ProtectedRoute allowedRoles={["TiepNhan", "QuanLy"]}>
               <ComingSoon title="Tiếp nhận bảo trì xe (FN-01)" />
             </ProtectedRoute>
           }
@@ -50,7 +60,7 @@ export default function App() {
         <Route
           path="/sua-chua"
           element={
-            <ProtectedRoute allowedRoles={["NhanVien", "QuanLy"]}>
+            <ProtectedRoute allowedRoles={["KyThuat", "QuanLy"]}>
               <ComingSoon title="Lập phiếu sửa chữa (FN-02)" />
             </ProtectedRoute>
           }
@@ -58,7 +68,9 @@ export default function App() {
         <Route
           path="/tra-cuu"
           element={
-            <ProtectedRoute allowedRoles={["NhanVien", "QuanLy"]}>
+            <ProtectedRoute
+              allowedRoles={["TiepNhan", "KyThuat", "ThuNgan", "QuanLy"]}
+            >
               <ComingSoon title="Tra cứu xe & công nợ (FN-03)" />
             </ProtectedRoute>
           }
@@ -66,7 +78,7 @@ export default function App() {
         <Route
           path="/thu-tien"
           element={
-            <ProtectedRoute allowedRoles={["NhanVien", "QuanLy"]}>
+            <ProtectedRoute allowedRoles={["ThuNgan", "QuanLy"]}>
               <ComingSoon title="Lập phiếu thu tiền (FN-04)" />
             </ProtectedRoute>
           }

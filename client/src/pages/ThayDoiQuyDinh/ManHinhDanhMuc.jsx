@@ -2,28 +2,37 @@ import { useEffect, useState } from "react";
 import quyDinhApi from "../../api/quyDinhApi";
 
 export default function ManHinhDanhMuc() {
+  const today = new Date().toISOString().split("T")[0];
+
   const [data, setData] = useState({
     thamSo: [],
     hieuXe: [],
     vatTu: [],
     tienCong: [],
+    phieuNhap: [],
   });
   const [soXeToiDa, setSoXeToiDa] = useState(30);
-  const [kiemTraVuotNo, setKiemTraVuotNo] = useState(1);
   const [tenHieuXeMoi, setTenHieuXeMoi] = useState("");
+
   const [vatTuMoi, setVatTuMoi] = useState({
     tenVatTu: "",
-    donGiaHienTai: "",
-    soLuongTon: "",
+    donViTinh: "",
+    donGiaHienHanh: "",
+    ngayChotTon: today,
+    tonDauKy: 0,
   });
+
   const [nhapKho, setNhapKho] = useState({
     maVatTu: "",
+    ngayNhap: today,
     soLuongNhap: "",
-    donGiaMoi: "",
+    donGiaNhap: "",
+    ghiChu: "",
   });
+
   const [tienCongMoi, setTienCongMoi] = useState({
-    noiDungCong: "",
-    mucTienCong: "",
+    tenLoaiTienCong: "",
+    donGiaTienCong: "",
   });
   const [thongBao, setThongBao] = useState({ type: "", text: "" });
 
@@ -35,10 +44,6 @@ export default function ManHinhDanhMuc() {
         (item) => item.TenThamSo === "SoXeTiepNhanToiDa",
       );
       if (ts1) setSoXeToiDa(ts1.GiaTri);
-      const ts2 = res.data.thamSo.find(
-        (item) => item.TenThamSo === "KiemTraTienThuVuotNo",
-      );
-      if (ts2) setKiemTraVuotNo(ts2.GiaTri);
     } catch (err) {
       hienThongBao("danger", err.message);
     }
@@ -50,10 +55,9 @@ export default function ManHinhDanhMuc() {
 
   const hienThongBao = (type, text) => {
     setThongBao({ type, text });
-    setTimeout(() => setThongBao({ type: "", text: "" }), 3500);
+    setTimeout(() => setThongBao({ type: "", text: "" }), 4000);
   };
 
-  // Cập nhật QĐ1: Số xe tiếp nhận tối đa
   const handleCapNhatQD1 = async (e) => {
     e.preventDefault();
     try {
@@ -61,21 +65,6 @@ export default function ManHinhDanhMuc() {
         tenThamSo: "SoXeTiepNhanToiDa",
         giaTri: Number(soXeToiDa),
       });
-      hienThongBao("success", res.message);
-      loadData();
-    } catch (err) {
-      hienThongBao("danger", err.message);
-    }
-  };
-
-  // Cập nhật QĐ2: Kiểm tra số tiền thu không vượt quá số tiền nợ
-  const handleCapNhatQD2 = async (giaTriMoi) => {
-    try {
-      const res = await quyDinhApi.updateThamSo({
-        tenThamSo: "KiemTraTienThuVuotNo",
-        giaTri: giaTriMoi,
-      });
-      setKiemTraVuotNo(giaTriMoi);
       hienThongBao("success", res.message);
       loadData();
     } catch (err) {
@@ -98,12 +87,14 @@ export default function ManHinhDanhMuc() {
   const handleThemVatTu = async (e) => {
     e.preventDefault();
     try {
-      const res = await quyDinhApi.addVatTu({
-        tenVatTu: vatTuMoi.tenVatTu,
-        donGiaHienTai: Number(vatTuMoi.donGiaHienTai),
-        soLuongTon: Number(vatTuMoi.soLuongTon),
+      const res = await quyDinhApi.addVatTu(vatTuMoi);
+      setVatTuMoi({
+        tenVatTu: "",
+        donViTinh: "",
+        donGiaHienHanh: "",
+        ngayChotTon: today,
+        tonDauKy: 0,
       });
-      setVatTuMoi({ tenVatTu: "", donGiaHienTai: "", soLuongTon: "" });
       hienThongBao("success", res.message);
       loadData();
     } catch (err) {
@@ -114,12 +105,14 @@ export default function ManHinhDanhMuc() {
   const handleNhapKho = async (e) => {
     e.preventDefault();
     try {
-      const res = await quyDinhApi.nhapKho({
-        maVatTu: Number(nhapKho.maVatTu),
-        soLuongNhap: Number(nhapKho.soLuongNhap),
-        donGiaMoi: Number(nhapKho.donGiaMoi || 0),
+      const res = await quyDinhApi.nhapKho(nhapKho);
+      setNhapKho({
+        maVatTu: "",
+        ngayNhap: today,
+        soLuongNhap: "",
+        donGiaNhap: "",
+        ghiChu: "",
       });
-      setNhapKho({ maVatTu: "", soLuongNhap: "", donGiaMoi: "" });
       hienThongBao("success", res.message);
       loadData();
     } catch (err) {
@@ -130,11 +123,41 @@ export default function ManHinhDanhMuc() {
   const handleThemTienCong = async (e) => {
     e.preventDefault();
     try {
-      const res = await quyDinhApi.addTienCong({
-        noiDungCong: tienCongMoi.noiDungCong,
-        mucTienCong: Number(tienCongMoi.mucTienCong),
-      });
-      setTienCongMoi({ noiDungCong: "", mucTienCong: "" });
+      const res = await quyDinhApi.addTienCong(tienCongMoi);
+      setTienCongMoi({ tenLoaiTienCong: "", donGiaTienCong: "" });
+      hienThongBao("success", res.message);
+      loadData();
+    } catch (err) {
+      hienThongBao("danger", err.message);
+    }
+  };
+
+  const handleSuaGiaVatTu = async (vt) => {
+    const giaMoi = window.prompt(
+      `Nhập đơn giá bán mới cho "${vt.TenVatTu}" (VND):`,
+      vt.DonGiaHienHanh,
+    );
+    if (giaMoi === null) return;
+    try {
+      const res = await quyDinhApi.updateGiaVatTu(vt.MaVatTu, Number(giaMoi));
+      hienThongBao("success", res.message);
+      loadData();
+    } catch (err) {
+      hienThongBao("danger", err.message);
+    }
+  };
+
+  const handleSuaGiaTienCong = async (tc) => {
+    const giaMoi = window.prompt(
+      `Nhập đơn giá mới cho "${tc.TenLoaiTienCong}" (VND):`,
+      tc.DonGiaTienCong,
+    );
+    if (giaMoi === null) return;
+    try {
+      const res = await quyDinhApi.updateGiaTienCong(
+        tc.MaTienCong,
+        Number(giaMoi),
+      );
       hienThongBao("success", res.message);
       loadData();
     } catch (err) {
@@ -154,20 +177,19 @@ export default function ManHinhDanhMuc() {
         </div>
       )}
 
-      {/* Khối 1: Tham số quy định QĐ1 & QĐ2 */}
+      {/* Khối 1: Tham số quy định QĐ1 */}
       <div className="card shadow-sm mb-4">
         <div className="card-header bg-dark text-white fw-bold">
-          1. Thay đổi tham số quy định (QĐ1 & QĐ2)
+          1. Thay đổi tham số quy định (QĐ1)
         </div>
         <div className="card-body">
-          {/* QĐ1 */}
           <form
             onSubmit={handleCapNhatQD1}
-            className="row g-3 align-items-center mb-3 pb-3 border-bottom"
+            className="row g-3 align-items-center"
           >
-            <div className="col-md-5">
+            <div className="col-auto">
               <label className="col-form-label fw-semibold">
-                QĐ1 – Số xe tiếp nhận tối đa / ngày:
+                Trần số lượng xe tiếp nhận tối đa / ngày:
               </label>
             </div>
             <div className="col-auto">
@@ -182,56 +204,28 @@ export default function ManHinhDanhMuc() {
             </div>
             <div className="col-auto">
               <button type="submit" className="btn btn-primary">
-                Lưu QĐ1
+                Lưu tham số
               </button>
             </div>
           </form>
-
-          {/* QĐ2 */}
-          <div className="row g-3 align-items-center">
-            <div className="col-md-5">
-              <span className="fw-semibold">
-                QĐ2 – Áp dụng quy định số tiền thu không vượt quá tiền nợ:
-              </span>
-            </div>
-            <div className="col-auto">
-              <div className="form-check form-switch fs-5">
-                <input
-                  className="form-check-input"
-                  type="checkbox"
-                  role="switch"
-                  id="switchQD2"
-                  checked={kiemTraVuotNo === 1}
-                  onChange={(e) => handleCapNhatQD2(e.target.checked ? 1 : 0)}
-                />
-                <label
-                  className="form-check-label fs-6 fw-semibold"
-                  htmlFor="switchQD2"
-                >
-                  {kiemTraVuotNo === 1
-                    ? "Đang bật (Có kiểm tra)"
-                    : "Đang tắt (Cho phép thu vượt)"}
-                </label>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Khối 2: Nhập kho vật tư & Danh mục vật tư */}
+      {/* Khối 2: Nhập kho vật tư & Quản lý danh mục vật tư */}
       <div className="card shadow-sm mb-4">
         <div className="card-header bg-dark text-white fw-bold">
-          2. Quản lý Vật tư & Nhập kho
+          2. Nhập kho & Danh mục Vật tư phụ tùng
         </div>
         <div className="card-body">
+          {/* Form lập phiếu nhập kho (PHIEU_NHAP_VAT_TU) */}
           <form
             onSubmit={handleNhapKho}
-            className="row g-2 mb-3 p-3 bg-light rounded border"
+            className="row g-2 mb-4 p-3 bg-light rounded border"
           >
             <div className="col-12 fw-bold text-success">
-              Nhập thêm số lượng vào kho:
+              Lập phiếu nhập kho vật tư:
             </div>
-            <div className="col-md-4">
+            <div className="col-md-3">
               <select
                 className="form-select"
                 value={nhapKho.maVatTu}
@@ -240,15 +234,28 @@ export default function ManHinhDanhMuc() {
                 }
                 required
               >
-                <option value="">-- Chọn vật tư cần nhập kho --</option>
-                {data.vatTu.map((vt) => (
-                  <option key={vt.MaVatTu} value={vt.MaVatTu}>
-                    {vt.TenVatTu} (Tồn: {vt.SoLuongTon})
-                  </option>
-                ))}
+                <option value="">-- Chọn vật tư nhập --</option>
+                {data.vatTu
+                  .filter((vt) => vt.TrangThaiHoatDong)
+                  .map((vt) => (
+                    <option key={vt.MaVatTu} value={vt.MaVatTu}>
+                      {vt.TenVatTu} ({vt.DonViTinh} - Tồn: {vt.SoLuongTon})
+                    </option>
+                  ))}
               </select>
             </div>
-            <div className="col-md-3">
+            <div className="col-md-2">
+              <input
+                type="date"
+                className="form-control"
+                value={nhapKho.ngayNhap}
+                onChange={(e) =>
+                  setNhapKho({ ...nhapKho, ngayNhap: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div className="col-md-2">
               <input
                 type="number"
                 className="form-control"
@@ -261,31 +268,47 @@ export default function ManHinhDanhMuc() {
                 required
               />
             </div>
-            <div className="col-md-3">
+            <div className="col-md-2">
               <input
                 type="number"
                 className="form-control"
-                placeholder="Đơn giá mới (bỏ trống nếu giữ cũ)"
-                value={nhapKho.donGiaMoi}
+                placeholder="Đơn giá mua (đ)"
+                value={nhapKho.donGiaNhap}
                 onChange={(e) =>
-                  setNhapKho({ ...nhapKho, donGiaMoi: e.target.value })
+                  setNhapKho({ ...nhapKho, donGiaNhap: e.target.value })
                 }
                 min="0"
+                required
               />
             </div>
             <div className="col-md-2">
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Ghi chú..."
+                value={nhapKho.ghiChu}
+                onChange={(e) =>
+                  setNhapKho({ ...nhapKho, ghiChu: e.target.value })
+                }
+              />
+            </div>
+            <div className="col-md-1">
               <button type="submit" className="btn btn-success w-100">
-                Nhập kho
+                Nhập
               </button>
             </div>
           </form>
 
+          {/* Form thêm loại vật tư mới */}
           <form onSubmit={handleThemVatTu} className="row g-2 mb-3">
-            <div className="col-md-4">
+            <div className="col-12 fw-bold text-primary">
+              Thêm loại vật tư mới vào danh mục:
+            </div>
+            <div className="col-md-3">
               <input
                 type="text"
                 className="form-control"
-                placeholder="Tên vật tư mới..."
+                placeholder="Tên vật tư..."
                 value={vatTuMoi.tenVatTu}
                 onChange={(e) =>
                   setVatTuMoi({ ...vatTuMoi, tenVatTu: e.target.value })
@@ -293,53 +316,116 @@ export default function ManHinhDanhMuc() {
                 required
               />
             </div>
-            <div className="col-md-3">
+            <div className="col-md-2">
               <input
-                type="number"
+                type="text"
                 className="form-control"
-                placeholder="Đơn giá (VND)"
-                value={vatTuMoi.donGiaHienTai}
+                placeholder="Đơn vị (Chiếc, Bộ...)"
+                value={vatTuMoi.donViTinh}
                 onChange={(e) =>
-                  setVatTuMoi({ ...vatTuMoi, donGiaHienTai: e.target.value })
-                }
-                required
-              />
-            </div>
-            <div className="col-md-3">
-              <input
-                type="number"
-                className="form-control"
-                placeholder="Số lượng tồn ban đầu"
-                value={vatTuMoi.soLuongTon}
-                onChange={(e) =>
-                  setVatTuMoi({ ...vatTuMoi, soLuongTon: e.target.value })
+                  setVatTuMoi({ ...vatTuMoi, donViTinh: e.target.value })
                 }
                 required
               />
             </div>
             <div className="col-md-2">
+              <input
+                type="number"
+                className="form-control"
+                placeholder="Đơn giá bán (đ)"
+                value={vatTuMoi.donGiaHienHanh}
+                onChange={(e) =>
+                  setVatTuMoi({ ...vatTuMoi, donGiaHienHanh: e.target.value })
+                }
+                min="0"
+                required
+              />
+            </div>
+            <div className="col-md-2">
+              <input
+                type="date"
+                className="form-control"
+                title="Ngày chốt tồn ban đầu"
+                value={vatTuMoi.ngayChotTon}
+                onChange={(e) =>
+                  setVatTuMoi({ ...vatTuMoi, ngayChotTon: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div className="col-md-2">
+              <input
+                type="number"
+                className="form-control"
+                placeholder="Tồn đầu kỳ"
+                value={vatTuMoi.tonDauKy}
+                onChange={(e) =>
+                  setVatTuMoi({ ...vatTuMoi, tonDauKy: e.target.value })
+                }
+                min="0"
+                required
+              />
+            </div>
+            <div className="col-md-1">
               <button type="submit" className="btn btn-outline-primary w-100">
-                + Thêm mới
+                + Thêm
               </button>
             </div>
           </form>
 
-          <table className="table table-bordered table-hover">
+          {/* Bảng danh mục vật tư */}
+          <table className="table table-bordered table-hover align-middle">
             <thead className="table-secondary">
               <tr>
-                <th>Mã VT</th>
-                <th>Tên vật tư / phụ tùng</th>
-                <th>Đơn giá hiện tại</th>
-                <th>Số lượng tồn</th>
+                <th>Mã</th>
+                <th>Tên vật tư</th>
+                <th>ĐVT</th>
+                <th>Đơn giá bán hiện hành</th>
+                <th>Tồn hiện tại</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
               </tr>
             </thead>
             <tbody>
               {data.vatTu.map((vt) => (
-                <tr key={vt.MaVatTu}>
+                <tr
+                  key={vt.MaVatTu}
+                  className={
+                    !vt.TrangThaiHoatDong ? "table-light text-muted" : ""
+                  }
+                >
                   <td>{vt.MaVatTu}</td>
                   <td>{vt.TenVatTu}</td>
-                  <td>{Number(vt.DonGiaHienTai).toLocaleString("vi-VN")} đ</td>
+                  <td>{vt.DonViTinh}</td>
+                  <td>{Number(vt.DonGiaHienHanh).toLocaleString("vi-VN")} đ</td>
                   <td className="fw-bold">{vt.SoLuongTon}</td>
+                  <td>
+                    <span
+                      className={`badge ${vt.TrangThaiHoatDong ? "bg-success" : "bg-secondary"}`}
+                    >
+                      {vt.TrangThaiHoatDong ? "Hoạt động" : "Ngừng dùng"}
+                    </span>
+                  </td>
+                  <td className="d-flex gap-1">
+                    <button
+                      className="btn btn-sm btn-outline-primary"
+                      onClick={() => handleSuaGiaVatTu(vt)}
+                    >
+                      Sửa giá
+                    </button>
+                    <button
+                      className={`btn btn-sm ${vt.TrangThaiHoatDong ? "btn-outline-danger" : "btn-outline-success"}`}
+                      onClick={async () => {
+                        await quyDinhApi.toggleVatTu(
+                          vt.MaVatTu,
+                          !vt.TrangThaiHoatDong,
+                        );
+                        loadData();
+                      }}
+                    >
+                      {vt.TrangThaiHoatDong ? "Ngừng dùng" : "Kích hoạt"}
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -347,7 +433,7 @@ export default function ManHinhDanhMuc() {
         </div>
       </div>
 
-      {/* Khối 3: Danh mục Hiệu xe & Tiền công */}
+      {/* Khối 3: Danh mục Hiệu xe & Loại tiền công */}
       <div className="row">
         <div className="col-md-5">
           <div className="card shadow-sm mb-4">
@@ -372,21 +458,28 @@ export default function ManHinhDanhMuc() {
                 {data.hieuXe.map((hx) => (
                   <li
                     key={hx.MaHieuXe}
-                    className="list-group-item d-flex justify-content-between"
+                    className="list-group-item d-flex justify-content-between align-items-center"
                   >
-                    <span>{hx.TenHieuXe}</span>
+                    <span
+                      className={
+                        !hx.TrangThaiHoatDong
+                          ? "text-decoration-line-through text-muted"
+                          : ""
+                      }
+                    >
+                      {hx.TenHieuXe}
+                    </span>
                     <button
-                      className="btn btn-sm btn-outline-danger"
+                      className={`btn btn-sm ${hx.TrangThaiHoatDong ? "btn-outline-danger" : "btn-outline-success"}`}
                       onClick={async () => {
-                        try {
-                          await quyDinhApi.deleteHieuXe(hx.MaHieuXe);
-                          loadData();
-                        } catch (err) {
-                          hienThongBao("danger", err.message);
-                        }
+                        await quyDinhApi.toggleHieuXe(
+                          hx.MaHieuXe,
+                          !hx.TrangThaiHoatDong,
+                        );
+                        loadData();
                       }}
                     >
-                      Xóa
+                      {hx.TrangThaiHoatDong ? "Ngừng dùng" : "Kích hoạt"}
                     </button>
                   </li>
                 ))}
@@ -398,7 +491,7 @@ export default function ManHinhDanhMuc() {
         <div className="col-md-7">
           <div className="card shadow-sm mb-4">
             <div className="card-header bg-dark text-white fw-bold">
-              4. Danh mục Tiền công
+              4. Danh mục Loại tiền công
             </div>
             <div className="card-body">
               <form onSubmit={handleThemTienCong} className="row g-2 mb-3">
@@ -406,12 +499,12 @@ export default function ManHinhDanhMuc() {
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="Nội dung công việc..."
-                    value={tienCongMoi.noiDungCong}
+                    placeholder="Tên loại công việc..."
+                    value={tienCongMoi.tenLoaiTienCong}
                     onChange={(e) =>
                       setTienCongMoi({
                         ...tienCongMoi,
-                        noiDungCong: e.target.value,
+                        tenLoaiTienCong: e.target.value,
                       })
                     }
                     required
@@ -421,14 +514,15 @@ export default function ManHinhDanhMuc() {
                   <input
                     type="number"
                     className="form-control"
-                    placeholder="Mức tiền công (VND)"
-                    value={tienCongMoi.mucTienCong}
+                    placeholder="Đơn giá công (đ)"
+                    value={tienCongMoi.donGiaTienCong}
                     onChange={(e) =>
                       setTienCongMoi({
                         ...tienCongMoi,
-                        mucTienCong: e.target.value,
+                        donGiaTienCong: e.target.value,
                       })
                     }
+                    min="0"
                     required
                   />
                 </div>
@@ -438,19 +532,45 @@ export default function ManHinhDanhMuc() {
                   </button>
                 </div>
               </form>
-              <table className="table table-bordered">
+              <table className="table table-bordered align-middle">
                 <thead className="table-secondary">
                   <tr>
-                    <th>Nội dung công</th>
-                    <th>Mức tiền công</th>
+                    <th>Tên loại tiền công</th>
+                    <th>Đơn giá</th>
+                    <th>Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.tienCong.map((tc) => (
-                    <tr key={tc.MaTienCong}>
-                      <td>{tc.NoiDungCong}</td>
+                    <tr
+                      key={tc.MaTienCong}
+                      className={
+                        !tc.TrangThaiHoatDong ? "table-light text-muted" : ""
+                      }
+                    >
+                      <td>{tc.TenLoaiTienCong}</td>
                       <td>
-                        {Number(tc.MucTienCong).toLocaleString("vi-VN")} đ
+                        {Number(tc.DonGiaTienCong).toLocaleString("vi-VN")} đ
+                      </td>
+                      <td className="d-flex gap-1">
+                        <button
+                          className="btn btn-sm btn-outline-primary"
+                          onClick={() => handleSuaGiaTienCong(tc)}
+                        >
+                          Sửa giá
+                        </button>
+                        <button
+                          className={`btn btn-sm ${tc.TrangThaiHoatDong ? "btn-outline-danger" : "btn-outline-success"}`}
+                          onClick={async () => {
+                            await quyDinhApi.toggleTienCong(
+                              tc.MaTienCong,
+                              !tc.TrangThaiHoatDong,
+                            );
+                            loadData();
+                          }}
+                        >
+                          {tc.TrangThaiHoatDong ? "Ngừng" : "Bật"}
+                        </button>
                       </td>
                     </tr>
                   ))}

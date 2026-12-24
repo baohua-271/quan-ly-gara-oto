@@ -1,0 +1,71 @@
+# Nhật ký AI · FN-04 Lập phiếu thu tiền & FN-05 Báo cáo tháng · Phạm Võ Khánh Hà
+
+**Công cụ / mô hình:** Claude Code (CLI), mô hình Claude Opus 5.5
+**Thời gian:** 24/12/2026
+**Nhánh:** `feature/fn04-fn05-thu-tien-bao-cao`
+**Đầu vào cung cấp cho AI:** repo nhánh `develop`, `Quan_Ly_Gara_Oto.md` (đặc tả tổng hợp), `bang_phan_cong_ke_hoach_gara_oto.docx`, `CODE_GUIDELINE.md`.
+
+## 1. Prompt đã sử dụng (nguyên văn)
+
+**P1.** Kèm hướng dẫn cài đặt của nhóm trưởng (đã dán vào chat):
+
+> dựa vào mấy cái này làm phần việc của Khánh Hà đi, follow kĩ theo file quan-ly-gara-oto.md nha, clone về làm đi
+
+**P2.** Cung cấp thông tin để commit/push:
+
+> email 23520414@gm.uit.edu.vn, username là verstecktH0311, token `ghp_****************` *(đã che – không lưu token vào tài liệu)*
+
+**P3.**
+
+> đọc hết coi còn thiếu gì
+
+**P4.**
+
+> làm phần của Khánh Hà thôi
+
+## 2. Mã nguồn AI đề xuất
+
+| Commit | Nội dung AI sinh ra |
+| - | - |
+| `593c571` feat FN-04 | `database/03_bang_ky_thuat.sql`; `server/src/{routes,controllers,services,repositories}/thuTien.*`, `nhatKy.repo.js`, `utils/*`; `client/src/pages/ThuTien/*`, `api/thuTienApi.js`, `utils/formatters.js`; sửa `server.js`, `App.jsx`, `README.md` |
+| `388d3ed` feat FN-05 | `server/src/*/baoCao.*`; `client/src/pages/BaoCao/*`, `api/baoCaoApi.js` |
+| `4a1ac75` fix | Sửa lỗi do chính AI phát hiện khi tự rà soát (P3), xem mục 3 |
+| commit docs/test | `server/tests/*`, `docs/api`, `docs/kiem-thu`, `docs/design-to-code`, `docs/nhat-ky-ai` |
+
+## 3. Phần giữ lại / chỉnh sửa / loại bỏ
+
+| Nội dung | Quyết định | Lý do | Người quyết định |
+| - | - | - | - |
+| Luồng ghi sổ FN-04 (khóa yêu cầu → khóa hồ sơ → QĐ4 → ghi → COMMIT) | Giữ | Đúng SD-04, Spec 3.4, 8.2 | *(Khánh Hà xác nhận)* |
+| Đọc báo cáo bằng `sql.Transaction` mức SNAPSHOT | **Sửa** (commit `4a1ac75`) | Khi rà soát (P3), AI đọc mã nguồn tedious và thấy mức cô lập SNAPSHOT bị giữ lại trên kết nối trong pool → có thể làm lỗi truy vấn của FN khác. Đổi sang một batch tự đặt và trả lại mức cô lập | AI phát hiện, *(Khánh Hà xác nhận)* |
+| Phiếu thu không có người thu | **Bổ sung** | Spec 10.1 nêu thiếu `NguoiThu`; lấy từ nhật ký, không thêm cột | *(Khánh Hà xác nhận)* |
+| Yêu cầu bị chặn ở controller không ghi nhật ký | **Bổ sung** | Spec 8.3: sự kiện bị từ chối phải được ghi | *(Khánh Hà xác nhận)* |
+| UI: lưu thành công nhưng tải lại lỗi → hiện "lưu thất bại" | **Sửa** | Thông báo sai gây thu lại | *(Khánh Hà xác nhận)* |
+| Định dạng mã theo Prettier của CODE_GUIDELINE | Sửa tự động | Guideline mục 3.1 | – |
+| Ghi chú NFR theo từng dòng trong ma trận truy vết | **Sửa** | AI tự đoán nghĩa NFR-002/009, đặc tả không nêu → bỏ gán riêng | AI |
+| *(phần Khánh Hà tự sửa sau khi chạy thử – điền nếu có)* | | | |
+
+## 4. Kết quả kiểm tra và kiểm thử
+
+| Lần | Lệnh / cách kiểm tra | Kết quả |
+| - | - | - |
+| AI | `cd server && npm test` (24 test, giả lập repository) | 24/24 đạt |
+| AI | Chạy Express thật với repository giả, gọi API bằng curl: phân quyền 4 vai trò, mã lỗi, BM5.1 | Đúng như API Contract |
+| AI | `npx eslint` các file FN-04/FN-05; `npx vite build` | Không lỗi |
+| AI | Chạy trên SQL Server thật | **Chưa chạy** – máy dùng AI không có SQL Server |
+| Khánh Hà | E2E trên SQL Server theo `docs/kiem-thu/TC_FN04_FN05.md` mục 2 | *(điền kết quả)* |
+
+**Việc Khánh Hà cần tự kiểm tra trước khi nộp** (nguyên tắc: không nộp báo cáo AI cho phần code mình chưa trực tiếp kiểm tra):
+
+- [ ] Đọc hiểu `thuTien.service.js` (`lapPhieuThu`) và `baoCao.repo.js`, giải thích được từng bước khi được hỏi.
+- [ ] Chạy `01_init_schema.sql`, `03_bang_ky_thuat.sql`, `npm test` trên máy mình.
+- [ ] Chạy các ca E2E-04-01..09, E2E-05-01..07 và điền kết quả.
+- [ ] Thu hồi token GitHub đã dán vào chat.
+
+## 5. Nhận xét, đánh giá và phê duyệt của nhóm
+
+*(Nhóm điền khi review PR)*
+
+| Người review | Nhận xét | Quyết định | Ngày |
+| - | - | - | - |
+| | | | |

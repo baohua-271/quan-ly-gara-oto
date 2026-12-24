@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "./components/layout/MainLayout";
 import Login from "./pages/Login/Login";
 import ManHinhDanhMuc from "./pages/ThayDoiQuyDinh/ManHinhDanhMuc";
+import ManHinhPhieuThuTien from "./pages/ThuTien/ManHinhPhieuThuTien";
 
 function ProtectedRoute({ children, allowedRoles }) {
   const token = localStorage.getItem("token");
@@ -79,7 +80,7 @@ export default function App() {
           path="/thu-tien"
           element={
             <ProtectedRoute allowedRoles={["ThuNgan", "QuanLy"]}>
-              <ComingSoon title="Lập phiếu thu tiền (FN-04)" />
+              <ManHinhPhieuThuTien />
             </ProtectedRoute>
           }
         />

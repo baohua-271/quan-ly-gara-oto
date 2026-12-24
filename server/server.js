@@ -4,6 +4,7 @@ require("dotenv").config();
 
 const quyDinhRoutes = require("./src/routes/quyDinh.routes");
 const authRoutes = require("./src/routes/auth.routes");
+const thuTienRoutes = require("./src/routes/thuTien.routes");
 
 const app = express();
 app.use(cors());
@@ -11,6 +12,7 @@ app.use(express.json());
 
 app.use("/api/v1/quy-dinh", quyDinhRoutes);
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/phieu-thu-tien", thuTienRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);
@@ -18,6 +20,7 @@ app.use((err, req, res, next) => {
     success: false,
     errorCode: err.errorCode || "INTERNAL_ERROR",
     message: err.message || "Lỗi hệ thống phía máy chủ!",
+    ...(err.chiTiet && { data: err.chiTiet }),
   });
 });
 

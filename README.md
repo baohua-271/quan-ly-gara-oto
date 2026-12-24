@@ -39,6 +39,7 @@ cd quan-ly-gara-oto
 1. Mở **SQL Server Management Studio (SSMS)** và kết nối tới SQL Server 2022 trên máy.
 2. Mở file `database/01_init_schema.sql` và nhấn **Execute (F5)** để tạo cơ sở dữ liệu `QuanLyGaraOto` cùng 10 bảng nghiệp vụ.
 3. Mở file `database/02_seed_data.sql` và nhấn **Execute (F5)** để nạp dữ liệu mẫu (tài khoản, hiệu xe, vật tư, tiền công).
+4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-04 lưu được phiếu thu.
 
 ### Bước 3: Cài đặt và chạy Backend (`server/`)
 ```bash

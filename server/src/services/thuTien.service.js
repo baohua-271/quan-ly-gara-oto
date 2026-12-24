@@ -184,7 +184,7 @@ const ghiSoPhieuThu = async (transaction, maTK, duLieu) => {
     ghiChu: duLieu.ghiChu,
   };
   const daThem = await thuTienRepo.themPhieuThu(transaction, phieuMoi);
-  const soDong = await thuTienRepo.truCongNo(transaction, phieuMoi);
+  const soDong = await thuTienRepo.capNhatCongNo(transaction, phieuMoi);
   if (soDong !== 1) {
     throw taoLoiNghiepVu(
       409,
@@ -248,7 +248,7 @@ const thuTienService = {
    * @param {{maTK:number}} nguoiDung Người dùng từ JWT
    * @param {{khoaYeuCau:string, maXe:number, ngayThuTien:string, soTienThu:number,
    *          emailApDung?:string|null, ghiChu:string|null}} duLieu Đã được controller kiểm tra định dạng
-   * @returns {Promise<{phieuThu:object, laGuiLap:boolean}>}
+   * @returns {Promise<{phieuThu:object, isGuiLap:boolean}>}
    * @throws 404/409/400 theo mã lỗi nghiệp vụ; mọi lỗi đều ROLLBACK toàn bộ.
    */
   async lapPhieuThu(nguoiDung, duLieu) {
@@ -272,7 +272,7 @@ const thuTienService = {
         }
         const phieuCu = await thuTienRepo.layPhieuThuTheoMa(daXuLy.MaKetQua, transaction);
         await transaction.commit();
-        return { phieuThu: anhXaPhieuThu(phieuCu), laGuiLap: true };
+        return { phieuThu: anhXaPhieuThu(phieuCu), isGuiLap: true };
       }
 
       const maPhieuThu = await ghiSoPhieuThu(transaction, nguoiDung.maTK, duLieu);
@@ -283,7 +283,7 @@ const thuTienService = {
       });
       const phieuDaLuu = await thuTienRepo.layPhieuThuTheoMa(maPhieuThu, transaction);
       await transaction.commit();
-      return { phieuThu: anhXaPhieuThu(phieuDaLuu), laGuiLap: false };
+      return { phieuThu: anhXaPhieuThu(phieuDaLuu), isGuiLap: false };
     } catch (err) {
       await hoanTacAnToan(transaction);
       const loi = chuyenLoiSql(err);

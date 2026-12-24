@@ -122,7 +122,7 @@ test('TC-FN05-09 · mốc chốt sau kỳ → báo thiếu dữ liệu, không t
   baoCaoRepoGia.tonKho = [vatTu({ NgayChotTon: ngay('2026-12-01') })];
   const bc = await baoCaoService.lapBaoCaoTonKhoThang(11, 2026);
   assert.strictEqual(bc.soVatTuThieuDuLieu, 1);
-  assert.strictEqual(bc.danhSach[0].coDuLieu, false);
+  assert.strictEqual(bc.danhSach[0].hasDuLieu, false);
   assert.strictEqual(bc.danhSach[0].tonDau, null);
   assert.strictEqual(bc.danhSach[0].tonCuoi, null);
 });
@@ -133,6 +133,6 @@ test('TC-FN05-10 · mốc chốt giữa kỳ → tồn đầu là tồn mở đ�
     KY_11,
     1
   );
-  assert.strictEqual(dong.mocChotTrongKy, true);
+  assert.strictEqual(dong.isMocChotTrongKy, true);
   assert.deepStrictEqual([dong.tonDau, dong.tonCuoi], [7, 8]);
 });

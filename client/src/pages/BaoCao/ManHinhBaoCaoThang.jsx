@@ -16,14 +16,14 @@ export default function ManHinhBaoCaoThang() {
   const [isLoading, setIsLoading] = useState(false);
   const [loi, setLoi] = useState('');
 
-  const laKyTuongLai =
+  const isKyTuongLai =
     nam > homNay.getFullYear() || (nam === homNay.getFullYear() && thang > homNay.getMonth() + 1);
 
   const handleLapBaoCao = async (e) => {
     e.preventDefault();
     setLoi('');
     setBaoCao(null);
-    if (laKyTuongLai) {
+    if (isKyTuongLai) {
       setLoi('Không thể lập báo cáo cho kỳ trong tương lai!');
       return;
     }

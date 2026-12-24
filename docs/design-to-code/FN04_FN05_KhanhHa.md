@@ -21,7 +21,7 @@
 | `ThuTienController.lapPhieuThu()` | `thuTienService.lapPhieuThu()` |
 | `ThuTienController.kiemTraSoTienThu()` / `PHIEU_THU_TIEN.kiemTraSoTienThu()` | `kiemTraSoTienThu(soTienThu, noTruocThu)` |
 | `PHIEU_THU_TIEN.tinhNoSauThu()` | `tinhNoSauThu()` + cột PERSISTED `NoSauThu` |
-| `ThuTienController.capNhatCongNo()` | `thuTienRepo.truCongNo()` trong cùng giao dịch |
+| `ThuTienController.capNhatCongNo()` | `thuTienRepo.capNhatCongNo()` trong cùng giao dịch |
 | `HO_SO_XE.congNoHienTai()` | `thuTienRepo.khoaHoSoXe()` (đọc `TienNo` dưới UPDLOCK, HOLDLOCK) |
 | `BaoCaoController.lapBaoCaoDoanhSoThang()` | `baoCaoService.lapBaoCaoDoanhSoThang()` |
 | `BaoCaoController.lapBaoCaoTonKhoThang()` | `baoCaoService.lapBaoCaoTonKhoThang()` |
@@ -57,7 +57,7 @@
 | Doanh số ≠ số tiền thu | Không đọc `PHIEU_THU_TIEN` | E2E-05-05 |
 | Tổng = 0 → tỷ lệ 0,00% | `phanBoTyLe` trả 0 | TC-FN05-04 |
 | BM5.2: tồn đầu = mở đầu + nhập − xuất từ mốc đến trước tháng; phát sinh = nhập − xuất; tồn cuối = đầu + phát sinh | Truy vấn `Nhap`/`Xuat` lọc từ `NgayChotTon`; xuất theo ngày sửa của phiếu cha; dòng chỉ công bị loại vì `MaVatTu IS NULL` | TC-FN05-06..08 |
-| Không dùng tồn hiện tại thay tồn đầu, không tự điền 0 khi thiếu mốc | Không đọc `SoLuongTon`; thiếu mốc → `coDuLieu = false`, số liệu `null` | TC-FN05-09 |
+| Không dùng tồn hiện tại thay tồn đầu, không tự điền 0 khi thiếu mốc | Không đọc `SoLuongTon`; thiếu mốc → `hasDuLieu = false`, số liệu `null` | TC-FN05-09 |
 | BM5.1 là doanh số, BM5.2 là tồn kho (Spec 4.3, lỗi ô góc đề gốc) | Đặt tên nhất quán ở API và giao diện | – |
 | Chỉ mục theo Spec 7.5 | `03_bang_ky_thuat.sql` tạo chỉ mục doanh số, chi tiết sửa, phiếu nhập, phiếu thu | – |
 

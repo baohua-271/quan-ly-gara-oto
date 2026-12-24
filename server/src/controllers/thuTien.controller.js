@@ -113,13 +113,13 @@ const thuTienController = {
         );
         throw loiDauVao;
       }
-      const { phieuThu, laGuiLap } = await thuTienService.lapPhieuThu(req.user, duLieu);
-      res.status(laGuiLap ? 200 : 201).json({
+      const { phieuThu, isGuiLap } = await thuTienService.lapPhieuThu(req.user, duLieu);
+      res.status(isGuiLap ? 200 : 201).json({
         success: true,
-        message: laGuiLap
+        message: isGuiLap
           ? 'Phiếu thu này đã được ghi sổ trước đó. Hiển thị lại kết quả đã lưu.'
           : 'Lập phiếu thu tiền thành công!',
-        data: { ...phieuThu, laGuiLap },
+        data: { ...phieuThu, isGuiLap },
       });
     } catch (err) {
       next(err);

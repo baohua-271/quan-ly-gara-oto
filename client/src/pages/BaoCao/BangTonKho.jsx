@@ -18,7 +18,7 @@ const DongTonKho = ({ dong }) => (
     <td>
       {dong.tenVatTu} ({dong.donViTinh})
       {!dong.trangThaiHoatDong && <span className="badge bg-secondary ms-2">Ngừng dùng</span>}
-      {dong.mocChotTrongKy && (
+      {dong.isMocChotTrongKy && (
         <span
           className="badge bg-info text-dark ms-2"
           title="Tồn đầu là tồn mở đầu tại ngày chốt nằm trong tháng"
@@ -75,7 +75,7 @@ export default function BangTonKho({ baoCao }) {
               </tr>
             )}
             {baoCao.danhSach.map((dong) =>
-              dong.coDuLieu ? (
+              dong.hasDuLieu ? (
                 <DongTonKho key={dong.maVatTu} dong={dong} />
               ) : (
                 <DongThieuDuLieu key={dong.maVatTu} dong={dong} />

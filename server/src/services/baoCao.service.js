@@ -74,7 +74,7 @@ const tinhDongTonKho = (dong, ky, stt) => {
   if (!ngayChotTon || dong.TonDauKy == null || ngayChotTon >= ky.denNgay) {
     return {
       ...coso,
-      coDuLieu: false,
+      hasDuLieu: false,
       tonDau: null,
       nhapTrongKy: null,
       xuatTrongKy: null,
@@ -88,8 +88,8 @@ const tinhDongTonKho = (dong, ky, stt) => {
   const phatSinh = nhapTrongKy - xuatTrongKy;
   return {
     ...coso,
-    coDuLieu: true,
-    mocChotTrongKy: ngayChotTon > ky.tuNgay,
+    hasDuLieu: true,
+    isMocChotTrongKy: ngayChotTon > ky.tuNgay,
     tonDau,
     nhapTrongKy,
     xuatTrongKy,
@@ -142,7 +142,7 @@ const baoCaoService = {
     const danhSach = dong.map((d, viTri) => tinhDongTonKho(d, ky, viTri + 1));
     return {
       ...ky,
-      soVatTuThieuDuLieu: danhSach.filter((d) => !d.coDuLieu).length,
+      soVatTuThieuDuLieu: danhSach.filter((d) => !d.hasDuLieu).length,
       danhSach,
     };
   },

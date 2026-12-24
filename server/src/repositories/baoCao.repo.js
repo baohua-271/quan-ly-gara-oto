@@ -57,7 +57,7 @@ const CAU_BIEN_DONG_TON_KHO = `
  * Mức cô lập được đặt và trả lại READ COMMITTED ngay trong batch: không dùng sql.Transaction
  * vì tedious đặt mức cô lập cho cả phiên và mssql không đặt lại khi trả kết nối về pool.
  */
-const boc = (cauTruyVan) => `
+const bocTruyVanAnhChup = (cauTruyVan) => `
   IF EXISTS (SELECT 1 FROM sys.databases WHERE database_id = DB_ID() AND snapshot_isolation_state = 1)
     SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
   BEGIN TRY
@@ -79,7 +79,7 @@ const docTrongAnhChup = async (cauTruyVan, { tuNgay, denNgay }) => {
     .request()
     .input('TuNgay', sql.Date, tuNgay)
     .input('DenNgay', sql.Date, denNgay)
-    .query(boc(cauTruyVan));
+    .query(bocTruyVanAnhChup(cauTruyVan));
   return result.recordset;
 };
 

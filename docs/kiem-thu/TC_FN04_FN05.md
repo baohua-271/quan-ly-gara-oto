@@ -29,7 +29,7 @@ Cột **Kết quả** ghi `Đạt`/`Không đạt` + ngày chạy. Kết quả t
 | TC-FN04-11 | Đổi tên chủ xe sau khi thu | Phiếu giữ tên lúc thu | BR-009 | Đạt |
 | TC-FN04-12 | Thu thành công + bị từ chối | Nhật ký `ThanhCong`, `TuChoi`, có nợ trước/sau | Spec 8.3 | Đạt |
 | TC-FN04-13 | Số tiền lẻ/chữ, email sai, khóa sai, ngày 30/02 | Controller từ chối đúng mã, ghi nhật ký | FR-007 | Đạt |
-| TC-FN04-14 | Tạo mới rồi gửi lặp qua controller | 201 rồi 200 (`laGuiLap`) | FR-012 | Đạt |
+| TC-FN04-14 | Tạo mới rồi gửi lặp qua controller | 201 rồi 200 (`isGuiLap`) | FR-012 | Đạt |
 | TC-FN05-01 | Kỳ 11/2026, 12/2025 | [01/11, 01/12); tháng 12 sang 01/01 năm sau | FR-008 | Đạt |
 | TC-FN05-02 | Kỳ tương lai, tháng 0/13, năm 1999 | Từ chối | FR-008 | Đạt |
 | TC-FN05-03 | Toyota 400.000 + Ford 600.000 | 40,00% / 60,00%, tổng 1.000.000, 2 lượt | TC-07, BR-006 | Đạt |

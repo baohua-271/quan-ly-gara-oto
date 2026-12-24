@@ -135,7 +135,7 @@ const thuTienRepo = {
    * Trừ công nợ hồ sơ. Điều kiện TienNo = @NoTruocThu bảo đảm chỉ trừ trên đúng
    * số dư vừa đọc khi khóa. Trả về số dòng bị ảnh hưởng (1 = thành công).
    */
-  async truCongNo(transaction, { maXe, soTienThu, noTruocThu }) {
+  async capNhatCongNo(transaction, { maXe, soTienThu, noTruocThu }) {
     const result = await new sql.Request(transaction)
       .input('MaXe', sql.BigInt, maXe)
       .input('SoTienThu', sql.BigInt, soTienThu)

@@ -66,7 +66,7 @@ Lỗi phân quyền do `auth.middleware.js` trả về: `401` (chưa đăng nh�
 
 **Response**
 
-- `201` – ghi sổ mới. `200` – gửi lặp cùng khóa, cùng nội dung: trả lại đúng phiếu đã lưu, không trừ nợ lần hai (`data.laGuiLap = true`).
+- `201` – ghi sổ mới. `200` – gửi lặp cùng khóa, cùng nội dung: trả lại đúng phiếu đã lưu, không trừ nợ lần hai (`data.isGuiLap = true`).
 
 ```json
 {
@@ -77,7 +77,7 @@ Lỗi phân quyền do `auth.middleware.js` trả về: `401` (chưa đăng nh�
     "soTienThu": 350000, "noTruocThu": 500000, "noSauThu": 150000,
     "bienSoApDung": "51A-123.45", "chuXeApDung": "Nguyễn Thị Lan",
     "dienThoaiApDung": "0909123456", "emailApDung": "lan.nguyen@example.com",
-    "ghiChu": "Thu một phần công nợ", "nguoiThu": "Hứa Gia Bảo (Thu ngân)", "laGuiLap": false
+    "ghiChu": "Thu một phần công nợ", "nguoiThu": "Hứa Gia Bảo (Thu ngân)", "isGuiLap": false
   }
 }
 ```
@@ -155,7 +155,7 @@ Kỳ báo cáo `[tuNgay, denNgay)` = từ ngày 01 đến **trước** ngày 01 
     "danhSach": [
       {
         "stt": 1, "maVatTu": 1, "tenVatTu": "Bugi đánh lửa Iridium", "donViTinh": "Chiếc",
-        "ngayChotTon": "2026-10-01", "trangThaiHoatDong": true, "coDuLieu": true, "mocChotTrongKy": false,
+        "ngayChotTon": "2026-10-01", "trangThaiHoatDong": true, "hasDuLieu": true, "isMocChotTrongKy": false,
         "tonDau": 12, "nhapTrongKy": 5, "xuatTrongKy": 2, "phatSinh": 3, "tonCuoi": 15
       }
     ]
@@ -163,5 +163,5 @@ Kỳ báo cáo `[tuNgay, denNgay)` = từ ngày 01 đến **trước** ngày 01 
 }
 ```
 
-- `coDuLieu = false` khi ngày chốt tồn sau kỳ báo cáo: các số liệu là `null` (không tự điền 0).
-- `mocChotTrongKy = true` khi ngày chốt nằm trong tháng: `tonDau` là tồn mở đầu tại mốc.
+- `hasDuLieu = false` khi ngày chốt tồn sau kỳ báo cáo: các số liệu là `null` (không tự điền 0).
+- `isMocChotTrongKy = true` khi ngày chốt nằm trong tháng: `tonDau` là tồn mở đầu tại mốc.

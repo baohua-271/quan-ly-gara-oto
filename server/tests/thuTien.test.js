@@ -34,7 +34,7 @@ const thuTienRepoGia = {
     nhap.phieuThu.push({ ...phieu, maPhieuThu: ma });
     return { MaPhieuThu: String(ma), NoSauThu: String(phieu.noTruocThu - phieu.soTienThu) };
   },
-  async truCongNo(tx, { maXe, soTienThu, noTruocThu }) {
+  async capNhatCongNo(tx, { maXe, soTienThu, noTruocThu }) {
     const xe = nhap.xe[maXe];
     if (Number(xe.TienNo) !== noTruocThu || Number(xe.TienNo) < soTienThu) return 0;
     xe.TienNo = String(Number(xe.TienNo) - soTienThu);
@@ -108,8 +108,8 @@ beforeEach(() => {
 // --- QĐ4: bảng tình huống Spec 3.4 -------------------------------------------------
 
 test('TC-FN04-01 · nợ 500.000, thu 350.000 → chấp nhận, còn 150.000', async () => {
-  const { phieuThu, laGuiLap } = await thuTienService.lapPhieuThu(THU_NGAN, yeuCau());
-  assert.strictEqual(laGuiLap, false);
+  const { phieuThu, isGuiLap } = await thuTienService.lapPhieuThu(THU_NGAN, yeuCau());
+  assert.strictEqual(isGuiLap, false);
   assert.strictEqual(phieuThu.noTruocThu, 500000);
   assert.strictEqual(phieuThu.noSauThu, 150000);
   assert.strictEqual(duLieu.xe[1].TienNo, '150000');
@@ -176,7 +176,7 @@ test('TC-FN04-08 · gửi lại cùng khóa, cùng nội dung → trả kết qu
   const lan1 = yeuCau();
   const kq1 = await thuTienService.lapPhieuThu(THU_NGAN, lan1);
   const kq2 = await thuTienService.lapPhieuThu(THU_NGAN, { ...lan1 });
-  assert.strictEqual(kq2.laGuiLap, true);
+  assert.strictEqual(kq2.isGuiLap, true);
   assert.strictEqual(kq2.phieuThu.maPhieuThu, kq1.phieuThu.maPhieuThu);
   assert.strictEqual(duLieu.phieuThu.length, 1);
   assert.strictEqual(duLieu.xe[1].TienNo, '150000');
@@ -274,5 +274,5 @@ test('TC-FN04-14 · controller trả 201 khi tạo mới, 200 khi gửi lặp', 
   const lan2 = await goiController(body);
   assert.strictEqual(lan1.phanHoi.ma, 201);
   assert.strictEqual(lan2.phanHoi.ma, 200);
-  assert.strictEqual(lan2.phanHoi.noiDung.data.laGuiLap, true);
+  assert.strictEqual(lan2.phanHoi.noiDung.data.isGuiLap, true);
 });

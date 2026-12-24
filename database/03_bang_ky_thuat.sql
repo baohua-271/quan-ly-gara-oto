@@ -78,3 +78,9 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_PHIEU_NHAP_VAT_TU_MaV
     CREATE INDEX IX_PHIEU_NHAP_VAT_TU_MaVatTu_NgayNhap
         ON PHIEU_NHAP_VAT_TU (MaVatTu, NgayNhap) INCLUDE (SoLuongNhap);
 GO
+
+-- Tra người thu của phiếu từ nhật ký (Spec 10.1: phiếu thu không có cột NguoiThu)
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_NHAT_KY_KIEM_TOAN_DoiTuong')
+    CREATE INDEX IX_NHAT_KY_KIEM_TOAN_DoiTuong
+        ON NHAT_KY_KIEM_TOAN (DoiTuong, MaDoiTuong, ThaoTac) INCLUDE (MaTK, KetQua);
+GO

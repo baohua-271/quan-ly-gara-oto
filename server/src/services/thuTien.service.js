@@ -41,6 +41,7 @@ const anhXaPhieuThu = (dong) => ({
   dienThoaiApDung: dong.DienThoaiApDung,
   emailApDung: dong.EmailApDung,
   ghiChu: dong.GhiChu,
+  nguoiThu: dong.NguoiThu || null,
 });
 
 /**
@@ -216,6 +217,7 @@ const thuTienService = {
   kiemTraSoTienThu,
   tinhNoSauThu,
   tinhMaBamNoiDung,
+  ghiNhatKyThatBai,
 
   async timXeTheoBienSo(bienSo) {
     const danhSach = await thuTienRepo.timXeTheoBienSo(layKhoaSoKhopBienSo(bienSo));

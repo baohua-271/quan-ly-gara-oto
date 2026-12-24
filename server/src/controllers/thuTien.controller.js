@@ -95,7 +95,24 @@ const thuTienController = {
   // POST /api/v1/phieu-thu-tien
   async lapPhieuThu(req, res, next) {
     try {
-      const duLieu = docDuLieuPhieuThu(req.body || {});
+      const body = req.body || {};
+      let duLieu;
+      try {
+        duLieu = docDuLieuPhieuThu(body);
+      } catch (loiDauVao) {
+        // Spec 8.3: yêu cầu bị từ chối cũng được ghi nhật ký (cắt ngắn để không lưu dữ liệu rác).
+        const rutGon = (giaTri) => String(giaTri ?? '').slice(0, 30);
+        await thuTienService.ghiNhatKyThatBai(
+          req.user.maTK,
+          {
+            maXe: rutGon(body.maXe),
+            ngayThuTien: rutGon(body.ngayThuTien),
+            soTienThu: rutGon(body.soTienThu),
+          },
+          loiDauVao
+        );
+        throw loiDauVao;
+      }
       const { phieuThu, laGuiLap } = await thuTienService.lapPhieuThu(req.user, duLieu);
       res.status(laGuiLap ? 200 : 201).json({
         success: true,

@@ -2,7 +2,20 @@ const { sql, poolPromise } = require('../config/db');
 
 const COT_PHIEU_THU = `
   pt.MaPhieuThu, pt.MaXe, pt.NgayThuTien, pt.SoTienThu, pt.NoTruocThu, pt.NoSauThu,
-  pt.BienSoApDung, pt.ChuXeApDung, pt.DienThoaiApDung, pt.EmailApDung, pt.GhiChu
+  pt.BienSoApDung, pt.ChuXeApDung, pt.DienThoaiApDung, pt.EmailApDung, pt.GhiChu,
+  nt.HoTen AS NguoiThu
+`;
+
+// Từ điển PHIEU_THU_TIEN không có cột người thu (Spec 10.1) → lấy từ nhật ký ghi sổ thành công.
+const NGUON_PHIEU_THU = `
+  PHIEU_THU_TIEN pt
+  OUTER APPLY (
+    SELECT TOP 1 tk.HoTen
+    FROM NHAT_KY_KIEM_TOAN nk
+    JOIN TAI_KHOAN tk ON tk.MaTK = nk.MaTK
+    WHERE nk.DoiTuong = 'PHIEU_THU_TIEN' AND nk.ThaoTac = 'LAP_PHIEU_THU'
+      AND nk.KetQua = 'ThanhCong' AND nk.MaDoiTuong = CAST(pt.MaPhieuThu AS VARCHAR(50))
+  ) nt
 `;
 
 const COT_HO_SO_XE = `
@@ -43,7 +56,7 @@ const thuTienRepo = {
     const pool = await poolPromise;
     const result = await pool.request().input('MaXe', sql.BigInt, maXe).query(`
         SELECT ${COT_PHIEU_THU}
-        FROM PHIEU_THU_TIEN pt
+        FROM ${NGUON_PHIEU_THU}
         WHERE pt.MaXe = @MaXe
         ORDER BY pt.NgayThuTien DESC, pt.MaPhieuThu DESC
       `);
@@ -55,7 +68,7 @@ const thuTienRepo = {
     const request = transaction ? new sql.Request(transaction) : (await poolPromise).request();
     const result = await request.input('MaPhieuThu', sql.BigInt, maPhieuThu).query(`
         SELECT ${COT_PHIEU_THU}
-        FROM PHIEU_THU_TIEN pt
+        FROM ${NGUON_PHIEU_THU}
         WHERE pt.MaPhieuThu = @MaPhieuThu
       `);
     return result.recordset[0] || null;

@@ -1,8 +1,5 @@
 const { sql, poolPromise } = require('../config/db');
 
-// SQL Server báo lỗi 3952 khi CSDL chưa bật ALLOW_SNAPSHOT_ISOLATION (xem database/03_bang_ky_thuat.sql).
-const SQL_CHUA_BAT_SNAPSHOT = 3952;
-
 const CAU_DOANH_SO_THEO_HIEU_XE = `
   WITH PhieuTrongKy AS (
     SELECT MaHieuXeApDung, TenHieuXeApDung, TongTien,
@@ -53,34 +50,37 @@ const CAU_BIEN_DONG_TON_KHO = `
   ORDER BY vt.TenVatTu
 `;
 
-const chayTruyVanKy = (request, cauTruyVan, { tuNgay, denNgay }) =>
-  request
+/**
+ * Bọc câu truy vấn báo cáo để đọc dữ liệu đã COMMIT trong một ảnh chụp nhất quán
+ * (SNAPSHOT, không dùng NOLOCK – Spec 8.1). Nếu CSDL chưa bật ALLOW_SNAPSHOT_ISOLATION
+ * (chưa chạy database/03_bang_ky_thuat.sql) thì chạy ở READ COMMITTED.
+ * Mức cô lập được đặt và trả lại READ COMMITTED ngay trong batch: không dùng sql.Transaction
+ * vì tedious đặt mức cô lập cho cả phiên và mssql không đặt lại khi trả kết nối về pool.
+ */
+const boc = (cauTruyVan) => `
+  IF EXISTS (SELECT 1 FROM sys.databases WHERE database_id = DB_ID() AND snapshot_isolation_state = 1)
+    SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+  BEGIN TRY
+    BEGIN TRANSACTION;
+    ${cauTruyVan.trim()};
+    COMMIT TRANSACTION;
+  END TRY
+  BEGIN CATCH
+    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+    THROW;
+  END CATCH;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+`;
+
+const docTrongAnhChup = async (cauTruyVan, { tuNgay, denNgay }) => {
+  const pool = await poolPromise;
+  const result = await pool
+    .request()
     .input('TuNgay', sql.Date, tuNgay)
     .input('DenNgay', sql.Date, denNgay)
-    .query(cauTruyVan)
-    .then((result) => result.recordset);
-
-/**
- * Đọc dữ liệu đã COMMIT trong một ảnh chụp nhất quán (SNAPSHOT, không dùng NOLOCK – Spec 8.1).
- * Nếu CSDL chưa bật snapshot thì chạy câu truy vấn đơn (vẫn chỉ đọc dữ liệu đã COMMIT).
- */
-const docTrongAnhChup = async (cauTruyVan, ky) => {
-  const pool = await poolPromise;
-  const transaction = new sql.Transaction(pool);
-  await transaction.begin(sql.ISOLATION_LEVEL.SNAPSHOT);
-  try {
-    const ketQua = await chayTruyVanKy(new sql.Request(transaction), cauTruyVan, ky);
-    await transaction.commit();
-    return ketQua;
-  } catch (err) {
-    try {
-      await transaction.rollback();
-    } catch {
-      // Giao dịch đã bị hủy, không còn gì để hoàn tác.
-    }
-    if (err.number !== SQL_CHUA_BAT_SNAPSHOT) throw err;
-    return chayTruyVanKy(pool.request(), cauTruyVan, ky);
-  }
+    .query(boc(cauTruyVan));
+  return result.recordset;
 };
 
 const baoCaoRepo = {

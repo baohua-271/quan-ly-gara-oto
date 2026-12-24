@@ -105,8 +105,17 @@ export default function ManHinhPhieuThuTien() {
       return;
     }
     hienThongBao('danger', err.message);
-    if (err.errorCode === 'KHOA_YEU_CAU_DA_DUNG') setKhoaYeuCau(taoKhoaYeuCau());
-    if (err.data?.tienNoHienTai !== undefined) await taiThongTinXe(xe.maXe, true);
+    try {
+      if (err.errorCode === 'KHOA_YEU_CAU_DA_DUNG') {
+        // Lần gửi trước (mất phản hồi) đã ghi sổ: tải lại số nợ và làm mới form + khóa.
+        await taiThongTinXe(xe.maXe);
+      } else if (err.data?.tienNoHienTai !== undefined) {
+        // Số nợ đã đổi do quầy khác vừa thu: cập nhật số nợ, giữ nguyên nội dung đang nhập.
+        await taiThongTinXe(xe.maXe, true);
+      }
+    } catch {
+      // Lỗi tải lại không che thông báo từ chối ở trên.
+    }
   };
 
   const handleLuuPhieuThu = async (e) => {
@@ -126,9 +135,15 @@ export default function ManHinhPhieuThuTien() {
       });
       hienThongBao('success', res.message);
       setPhieuHienThi(res.data);
-      await taiThongTinXe(xe.maXe);
     } catch (err) {
       await xuLyLoiLuu(err);
+      setIsDangLuu(false);
+      return;
+    }
+    try {
+      await taiThongTinXe(xe.maXe);
+    } catch {
+      hienThongBao('warning', 'Đã lưu phiếu thu nhưng chưa tải lại được số nợ. Hãy tìm lại xe.');
     } finally {
       setIsDangLuu(false);
     }

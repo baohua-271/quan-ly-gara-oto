@@ -13,6 +13,7 @@ export default function PhieuThuDaLuu({ phieuThu, onDong }) {
     ['Nợ trước thu', `${dinhDangTien(phieuThu.noTruocThu)} đ`],
     ['Số tiền thu', `${dinhDangTien(phieuThu.soTienThu)} đ`],
     ['Nợ sau thu', `${dinhDangTien(phieuThu.noSauThu)} đ`],
+    ['Người thu', phieuThu.nguoiThu || '—'],
   ];
 
   return (

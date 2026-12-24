@@ -12,7 +12,7 @@
 
 | BCE (Spec 6.2) | FN-04 | FN-05 |
 | - | - | - |
-| Boundary | `client/src/pages/ThuTien/ManHinhPhieuThuTien.jsx` (+ `BangLichSuThu.jsx`, `PhieuThuDaLuu.jsx`) | `client/src/pages/BaoCao/ManHinhBaoCaoThang.jsx` (+ `BangDoanhSo.jsx`, `BangTonKho.jsx`) |
+| Boundary | `client/src/pages/ThuTien/ManHinhPhieuThuTien.jsx` (+ các component `KhungTimXe`, `FormPhieuThu`, `BangLichSuThu`, `PhieuThuDaLuu` và hook `useXeThuTien`, `useLuuPhieuThu`) | `client/src/pages/BaoCao/ManHinhBaoCaoThang.jsx` (+ `FormKyBaoCao.jsx`, `BangDoanhSo.jsx`, `BangTonKho.jsx`, hook `useBaoCaoThang`) |
 | Control | `thuTien.controller.js`, `thuTien.service.js` (`ThuTienController`) | `baoCao.controller.js`, `baoCao.service.js` (`BaoCaoController`) |
 | Entity | `thuTien.repo.js`, `nhatKy.repo.js` → `HO_SO_XE`, `PHIEU_THU_TIEN` | `baoCao.repo.js` → `PHIEU_SUA_CHUA`, `CT_PHIEU_SUA_CHUA`, `VAT_TU_PHU_TUNG`, `PHIEU_NHAP_VAT_TU` |
 

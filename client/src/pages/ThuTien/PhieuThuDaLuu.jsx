@@ -1,5 +1,19 @@
 import { dinhDangNgay, dinhDangTien } from '../../utils/formatters';
 
+const TieuDePhieu = ({ maPhieuThu, onDong }) => (
+  <div className="card-header bg-success text-white d-flex justify-content-between align-items-center">
+    <span className="fw-bold">PHIẾU THU TIỀN (BM4) · Số {maPhieuThu}</span>
+    <div className="d-flex gap-2 d-print-none">
+      <button type="button" className="btn btn-sm btn-light" onClick={() => window.print()}>
+        In phiếu
+      </button>
+      <button type="button" className="btn btn-sm btn-outline-light" onClick={onDong}>
+        Đóng
+      </button>
+    </div>
+  </div>
+);
+
 /** Hiển thị một phiếu thu đã ghi sổ (BM4) – chỉ đọc giá trị chụp trên phiếu. */
 export default function PhieuThuDaLuu({ phieuThu, onDong }) {
   if (!phieuThu) return null;
@@ -18,17 +32,7 @@ export default function PhieuThuDaLuu({ phieuThu, onDong }) {
 
   return (
     <div className="card border-success mb-4" id="phieu-thu-in">
-      <div className="card-header bg-success text-white d-flex justify-content-between align-items-center">
-        <span className="fw-bold">PHIẾU THU TIỀN (BM4) · Số {phieuThu.maPhieuThu}</span>
-        <div className="d-flex gap-2 d-print-none">
-          <button type="button" className="btn btn-sm btn-light" onClick={() => window.print()}>
-            In phiếu
-          </button>
-          <button type="button" className="btn btn-sm btn-outline-light" onClick={onDong}>
-            Đóng
-          </button>
-        </div>
-      </div>
+      <TieuDePhieu maPhieuThu={phieuThu.maPhieuThu} onDong={onDong} />
       <div className="card-body">
         <table className="table table-sm mb-0">
           <tbody>

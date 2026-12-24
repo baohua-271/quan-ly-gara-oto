@@ -15,7 +15,7 @@ Mỗi thành viên tạo **một file cho mỗi module** trong thư mục này, 
 | Hứa Gia Bảo | CV-01, 05, 06, 07 (FN-06), 13, 16 | | | Chưa nộp |
 | Nguyễn Viết Khang | CV-02, 03, 10 (FN-02) | | | Chưa nộp |
 | Nguyễn Lê Hưng | CV-04, 08 (FN-01), 09 (FN-03) | | | Chưa nộp |
-| Phạm Võ Khánh Hà | CV-11 (FN-04), CV-12 (FN-05) | [KhanhHa_FN04_FN05.md](KhanhHa_FN04_FN05.md) | Claude Code (Claude Opus 5.5) | Đã nộp, chờ nhóm duyệt |
+| Phạm Võ Khánh Hà | CV-11 (FN-04), CV-12 (FN-05) | [KhanhHa_FN04_FN05.md](KhanhHa_FN04_FN05.md) | Claude Code (Claude Opus 5.5, 5.6) | Đã nộp, chờ nhóm duyệt |
 
 ## 3. Mẫu file bằng chứng (5 mục bắt buộc)
 

@@ -1,5 +1,31 @@
 import { dinhDangTien, dinhDangTyLe } from '../../utils/formatters';
 
+const ThanBang = ({ danhSach }) => (
+  <tbody>
+    {danhSach.map((dong) => (
+      <tr key={dong.maHieuXe}>
+        <td className="text-end">{dong.stt}</td>
+        <td>{dong.tenHieuXe}</td>
+        <td className="text-end">{dinhDangTien(dong.soLuotSua)}</td>
+        <td className="text-end">{dinhDangTien(dong.thanhTien)}</td>
+        <td className="text-end">{dinhDangTyLe(dong.tyLe)}</td>
+      </tr>
+    ))}
+  </tbody>
+);
+
+const DongTong = ({ baoCao }) => (
+  <tfoot className="fw-bold">
+    <tr>
+      <td />
+      <td>Tổng đối chiếu</td>
+      <td className="text-end">{dinhDangTien(baoCao.tongSoLuotSua)}</td>
+      <td className="text-end">{dinhDangTien(baoCao.tongDoanhThu)}</td>
+      <td className="text-end">{dinhDangTyLe(baoCao.tongTyLe)}</td>
+    </tr>
+  </tfoot>
+);
+
 /** BM5.1 · Báo cáo doanh số sửa chữa theo hiệu xe. */
 export default function BangDoanhSo({ baoCao }) {
   return (
@@ -30,26 +56,8 @@ export default function BangDoanhSo({ baoCao }) {
               <th className="text-end">Tỷ lệ</th>
             </tr>
           </thead>
-          <tbody>
-            {baoCao.danhSach.map((dong) => (
-              <tr key={dong.maHieuXe}>
-                <td className="text-end">{dong.stt}</td>
-                <td>{dong.tenHieuXe}</td>
-                <td className="text-end">{dinhDangTien(dong.soLuotSua)}</td>
-                <td className="text-end">{dinhDangTien(dong.thanhTien)}</td>
-                <td className="text-end">{dinhDangTyLe(dong.tyLe)}</td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot className="fw-bold">
-            <tr>
-              <td />
-              <td>Tổng đối chiếu</td>
-              <td className="text-end">{dinhDangTien(baoCao.tongSoLuotSua)}</td>
-              <td className="text-end">{dinhDangTien(baoCao.tongDoanhThu)}</td>
-              <td className="text-end">{dinhDangTyLe(baoCao.tongTyLe)}</td>
-            </tr>
-          </tfoot>
+          <ThanBang danhSach={baoCao.danhSach} />
+          <DongTong baoCao={baoCao} />
         </table>
       </div>
       <div className="card-footer small text-muted">

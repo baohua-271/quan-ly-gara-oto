@@ -23,13 +23,14 @@ export default function CacTruongPhieuThu({ xe, form, isKhoa, onCapNhat }) {
       />
       <TruongPhieuThu
         nhan="Ngày thu tiền"
+        cot="col-12"
         type="date"
         min={xe.ngayChotNo}
         max={layNgayHomNay()}
         required
         {...taoThuocTinh('ngayThuTien')}
       />
-      <TruongPhieuThu nhan="Số tiền thu (đ)">
+      <TruongPhieuThu nhan="Số tiền thu (đ)" cot="col-12">
         <OSoTienThu
           soTienThu={form.soTienThu}
           tienNo={xe.tienNo}

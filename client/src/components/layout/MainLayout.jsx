@@ -48,7 +48,7 @@ export default function MainLayout({ children }) {
   return (
     <div className="d-flex flex-column min-vh-100">
       {/* Header */}
-      <nav className="navbar navbar-dark bg-dark px-4">
+      <nav className="navbar navbar-dark bg-dark px-4 d-print-none">
         <span className="navbar-brand fw-bold">
           🚗 HỆ THỐNG QUẢN LÝ GARA Ô TÔ
         </span>
@@ -70,7 +70,10 @@ export default function MainLayout({ children }) {
 
       {/* Body: Sidebar + Main Content */}
       <div className="d-flex flex-grow-1">
-        <div className="bg-light border-end p-3" style={{ width: "260px" }}>
+        <div
+          className="bg-light border-end p-3 flex-shrink-0 d-print-none"
+          style={{ width: "260px" }}
+        >
           <div className="fw-bold text-muted small mb-2">
             CHỨC NĂNG NGHIỆP VỤ
           </div>
@@ -92,7 +95,7 @@ export default function MainLayout({ children }) {
         </div>
 
         {/* Nội dung từng trang */}
-        <main className="flex-grow-1 bg-white">{children}</main>
+        <main className="flex-grow-1 bg-white" style={{ minWidth: 0 }}>{children}</main>
       </div>
     </div>
   );

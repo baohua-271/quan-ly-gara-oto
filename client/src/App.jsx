@@ -4,6 +4,9 @@ import Login from "./pages/Login/Login";
 import ManHinhDanhMuc from "./pages/ThayDoiQuyDinh/ManHinhDanhMuc";
 import ManHinhPhieuThuTien from "./pages/ThuTien/ManHinhPhieuThuTien";
 import ManHinhBaoCaoThang from "./pages/BaoCao/ManHinhBaoCaoThang";
+import ManHinhTiepNhanXe from "./pages/TiepNhan/ManHinhTiepNhanXe";
+import ManHinhPhieuSuaChua from "./pages/SuaChua/ManHinhPhieuSuaChua";
+import ManHinhTraCuuXe from "./pages/TraCuu/ManHinhTraCuuXe";
 
 function ProtectedRoute({ children, allowedRoles }) {
   const token = localStorage.getItem("token");
@@ -36,14 +39,6 @@ function DefaultRedirect() {
   return <Navigate to={homeByRole[user.vaiTro] || "/tra-cuu"} replace />;
 }
 
-const ComingSoon = ({ title }) => (
-  <div className="container py-4">
-    <div className="alert alert-info">
-      Chức năng <strong>{title}</strong> đang được phát triển...
-    </div>
-  </div>
-);
-
 export default function App() {
   return (
     <BrowserRouter>
@@ -55,7 +50,7 @@ export default function App() {
           path="/tiep-nhan"
           element={
             <ProtectedRoute allowedRoles={["TiepNhan", "QuanLy"]}>
-              <ComingSoon title="Tiếp nhận bảo trì xe (FN-01)" />
+              <ManHinhTiepNhanXe />
             </ProtectedRoute>
           }
         />
@@ -63,7 +58,7 @@ export default function App() {
           path="/sua-chua"
           element={
             <ProtectedRoute allowedRoles={["KyThuat", "QuanLy"]}>
-              <ComingSoon title="Lập phiếu sửa chữa (FN-02)" />
+              <ManHinhPhieuSuaChua />
             </ProtectedRoute>
           }
         />
@@ -73,7 +68,7 @@ export default function App() {
             <ProtectedRoute
               allowedRoles={["TiepNhan", "KyThuat", "ThuNgan", "QuanLy"]}
             >
-              <ComingSoon title="Tra cứu xe & công nợ (FN-03)" />
+              <ManHinhTraCuuXe />
             </ProtectedRoute>
           }
         />

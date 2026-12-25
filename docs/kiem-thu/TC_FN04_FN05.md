@@ -6,7 +6,7 @@ Liên kết RTM (Spec 11.1): **FN-04** → FR-006, 007, 012, 013 · BR-005, 009 
 Có hai lớp kiểm thử:
 
 1. **Tự động (Control)** – `server/tests/*.test.js`, giả lập tầng repository, chạy `cd server && npm test`.
-2. **Thủ công trên CSDL thật (E2E)** – chạy sau `01_init_schema.sql` + `03_bang_ky_thuat.sql`, tài khoản mật khẩu `123456`.
+2. **Thủ công trên CSDL thật (E2E)** – chạy sau `01_init_schema.sql` + `02_seed_data.sql` + `03_bang_ky_thuat.sql`, tài khoản mật khẩu `123456`.
 
 Cột **Kết quả** ghi `Đạt`/`Không đạt` + ngày chạy. Kết quả tự động là lần chạy 24/12/2026 (24/24 đạt). Kết quả E2E là lần chạy 25/12/2026 (20/20 đạt) trên SQL Server 2022 (16.0.4335.5, Developer, Linux), **do AI (Claude Code) chạy** bằng Chromium tự động trên CSDL vừa khởi tạo lại. Khánh Hà chưa tự chạy lại.
 
@@ -71,12 +71,12 @@ Dữ liệu mẫu ban đầu: xe `51A-123.45` (chị Lan) nợ 150.000; xe `51H-
 | Mã | Bước thực hiện | Kết quả mong đợi | Kết quả |
 | - | - | - | - |
 | E2E-05-01 | `admin` → "5. Báo cáo tháng" → 11/2026 → BM5.1 | Toyota 1 lượt 400.000 (40,00%), Ford 1 lượt 600.000 (60,00%), tổng 1.000.000 | Đạt ([ảnh](anh/E2E-05-01_BM51.png)) |
-| E2E-05-02 | Chọn 10/2026 → BM5.1 | Không có phiếu: thông báo, tổng 0, 0,00% | Đạt |
-| E2E-05-03 | 11/2026 → BM5.2 | Bugi: tồn đầu 14, phát sinh +3 (nhập 5, xuất 2), tồn cuối 17 *(theo dữ liệu mẫu hiện tại – xem ghi chú)* | Đạt ([ảnh](anh/E2E-05-03_BM52.png)) |
+| E2E-05-02 | Chọn 09/2026 → BM5.1 | Không có phiếu: thông báo, tổng 0, 0,00% | Đạt |
+| E2E-05-03 | 11/2026 → BM5.2 | Bugi: tồn đầu 12, phát sinh +3 (nhập 5, xuất 2), tồn cuối 15 | Đạt ([ảnh](anh/E2E-05-03_BM52.png)) |
 | E2E-05-04 | Chọn tháng sau tháng hiện tại | Báo "kỳ trong tương lai" | Đạt (chọn 01/2027: ô Năm chặn ở giao diện, API trả `KY_BAO_CAO_TUONG_LAI`) |
 | E2E-05-05 | Sau E2E-04-03 (thu tiền), lập lại BM5.1 tháng hiện tại | Doanh số không thay đổi vì thu tiền (doanh số ≠ thực thu) | Đạt |
 | E2E-05-06 | `thungan1` gõ `/bao-cao` / gọi API | Giao diện báo không có quyền; API 403 | Đạt |
 | E2E-05-07 | Thêm vật tư mới ở FN-06 với ngày chốt hôm nay, lập BM5.2 tháng trước | Dòng vật tư đó hiện "Thiếu dữ liệu tồn đầu kỳ" | Đạt ([ảnh](anh/E2E-05-07_thieu-moc.png); thêm vật tư qua API FN-06) |
 | E2E-05-08 | Lập BM5.1 khi một giao dịch khác đang sửa phiếu nhưng chưa COMMIT | Không chờ khóa, không đọc dữ liệu chưa COMMIT | Đạt |
 
-**Ghi chú dữ liệu mẫu:** trong `01_init_schema.sql`, bugi có `TonDauKy = 10`, nhập 4 (T10) + 5 (T11), chỉ có 1 dòng sửa xuất 2 chiếc → tồn cuối tháng 11 theo chứng từ là **17**, trong khi `SoLuongTon = 15`. Báo cáo tính theo chứng từ nên ra 17; đã báo người phụ trách CSDL để thống nhất dữ liệu mẫu.
+**Ghi chú dữ liệu mẫu:** `01_init_schema.sql` thiếu chứng từ xuất 2 bugi trong tháng 10 nên tồn theo chứng từ (17) lệch `SoLuongTon` (15). `02_seed_data.sql` đã bổ sung phiếu sửa và phiếu thu ngày 20/10/2026, hai số nay khớp nhau. Sau thay đổi này, E2E-05-02 chuyển sang tháng 09/2026, E2E-05-03 đổi số mong đợi và đã chạy lại đủ 20 ca ngày 25/12/2026: 20/20 đạt.

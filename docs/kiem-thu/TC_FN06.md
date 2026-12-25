@@ -41,4 +41,8 @@ Do AI (Claude Code) chạy ngày 25/12/2026 trên SQL Server 2022, ứng dụng 
 
 **HTTPS:** chạy với chứng chỉ tự ký; giao diện và API trả 200 qua HTTPS, HTTP thường bị từ chối.
 
-**Còn tồn tại:** đăng nhập sai nhiều lần chưa bị khóa tạm.
+| Mã | Tình huống bổ sung | Kết quả |
+| - | - | - |
+| E2E-DN-01 | Sai 5 lần thì chặn 15 phút, kể cả gửi 20 yêu cầu cùng lúc; tài khoản khác và phiên đang mở không ảnh hưởng | Đạt |
+| E2E-QT-02 | Đường dẫn sai về trang chính; API sai và JSON hỏng có thông báo rõ | Đạt |
+| E2E-UI-03 | Không có lỗi JavaScript | Đạt |

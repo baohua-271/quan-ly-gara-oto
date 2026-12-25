@@ -118,3 +118,9 @@ test('TC-FN02-05 · giá vật tư hoặc tiền công đã đổi → yêu cầ
   assert.throws(() => kiemTra('135000', '60000'), loi('GIA_DA_THAY_DOI'));
   assert.throws(() => kiemTra('120000', '70000'), loi('GIA_DA_THAY_DOI'));
 });
+
+test('TC-FN02-06 · trạng thái lượt: chưa có phiếu → có phiếu → đã xác nhận', () => {
+  assert.equal(suaChua.kiemTraTrangThai({ SoPhieu: 0, IsHoanTat: false }), 'ChoSua');
+  assert.equal(suaChua.kiemTraTrangThai({ SoPhieu: 2, IsHoanTat: false }), 'DangSua');
+  assert.equal(suaChua.kiemTraTrangThai({ SoPhieu: 2, IsHoanTat: true }), 'HoanTat');
+});

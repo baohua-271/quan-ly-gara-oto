@@ -17,6 +17,7 @@ Kết quả là lần chạy 25/12/2026 **do AI (Claude Code) chạy**: tự đ�
 | TC-FN02-03 | Gom vật tư theo mã tăng dần để khóa đúng thứ tự | Đạt |
 | TC-FN02-04 | Vật tư ngừng dùng, ngày sửa trước ngày chốt tồn → từ chối | Đạt |
 | TC-FN02-05 | Giá vật tư hoặc tiền công đã đổi → yêu cầu xác nhận lại | Đạt |
+| TC-FN02-06 | Trạng thái lượt: chưa có phiếu, có phiếu, đã xác nhận | Đạt |
 
 ## 2. Trên SQL Server thật (E2E)
 
@@ -39,6 +40,10 @@ Kết quả là lần chạy 25/12/2026 **do AI (Claude Code) chạy**: tự đ�
 | E2E-02-07 | Gây lỗi ở bước trừ kho → ROLLBACK toàn bộ, có nhật ký lỗi | Đạt |
 | E2E-02-08 | Gửi lặp cùng khóa → 1 phiếu, trừ kho 1 lần | Đạt |
 | E2E-02-09 | Quản lý chỉ xem; vai trò khác nhận 403 | Đạt |
+| E2E-02-10 | Chờ sửa → Đang sửa → Hoàn tất trên giao diện; có nhật ký; bấm hủy thì không đổi | Đạt |
+| E2E-02-11 | Từ chối: chưa có phiếu, xác nhận lần hai, lập phiếu sau hoàn tất, sai vai trò | Đạt |
+| E2E-02-12 | Gửi lặp phiếu cũ sau khi hoàn tất vẫn trả kết quả cũ | Đạt |
+| E2E-02-13 | Hoàn tất và lập phiếu cùng lúc: không có phiếu nào ghi sau hoàn tất | Đạt |
 | E2E-03-01 | Toyota + tên có "Lan" → không lẫn xe Ford của chị Lan | Đạt ([ảnh](anh/E2E-03-01_loc-and.png)) |
 | E2E-03-02 | 21 kết quả → trang đầu 20 dòng, trang sau 1 dòng, STT 21; client không đổi được cỡ trang | Đạt ([ảnh](anh/E2E-03-02_phan-trang.png)) |
 | E2E-03-03 | Không có xe khớp → báo không tìm thấy; xe hết nợ hiện 0; `%`, `_` không phải ký tự đại diện | Đạt |

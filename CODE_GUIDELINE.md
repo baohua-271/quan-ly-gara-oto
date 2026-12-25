@@ -33,7 +33,7 @@ quan-ly-gara-oto/
 ├── database/                  # Script SQL Server 2022
 │   ├── 01_init_schema.sql     # Tạo CSDL, 10 bảng nghiệp vụ, bảng tài khoản, ràng buộc
 │   ├── 02_seed_data.sql       # Dữ liệu mẫu
-│   ├── 03_bang_ky_thuat.sql   # Bảng chống gửi lặp, nhật ký, chỉ mục
+│   ├── 03_bang_ky_thuat.sql   # Bảng chống gửi lặp, nhật ký, hoàn tất lượt sửa, chỉ mục
 │   ├── 04_tai_khoan_ung_dung.sql # Tài khoản CSDL quyền tối thiểu
 │   └── 05_phuc_hoi.sql        # Phục hồi từ bản sao lưu
 ├── server/                    # Backend: Node.js + Express, 3-Layer

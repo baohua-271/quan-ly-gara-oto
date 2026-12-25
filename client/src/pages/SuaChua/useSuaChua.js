@@ -14,6 +14,7 @@ const useDuLieuSuaChua = () => {
   const taiLuot = useCallback(async (bienSo) => {
     const res = await suaChuaApi.layLuotTiepNhan(bienSo);
     setDanhSachLuot(res.data);
+    return res.data;
   }, []);
   const taiDanhMuc = useCallback(async () => {
     const res = await suaChuaApi.layDanhMuc();
@@ -62,6 +63,14 @@ export default function useSuaChua() {
       lamMoiPhieu();
       await taiPhieuCuaLuot(luotMoi.maTiepNhan);
     });
+  /** Tải lại các lượt và cập nhật trạng thái của lượt đang chọn. */
+  const taiLaiLuot = async () => {
+    const timLuotDangChon = (ds) => ds.find((l) => l.maTiepNhan === luot.maTiepNhan);
+    const luotMoi =
+      timLuotDangChon(await taiLuot(bienSo)) ||
+      timLuotDangChon((await suaChuaApi.layLuotTiepNhan(luot.bienSo)).data);
+    if (luotMoi) setLuot(luotMoi);
+  };
   const xemPhieu = (maPhieu) =>
     doc(async () => setPhieuHienThi((await suaChuaApi.layPhieu(maPhieu)).data));
 
@@ -79,11 +88,11 @@ export default function useSuaChua() {
     if (data) {
       setPhieuHienThi(data);
       lamMoiPhieu();
-      await doc(() =>
-        Promise.all([taiPhieuCuaLuot(luot.maTiepNhan), taiDanhMuc(), taiLuot(bienSo)])
-      );
+      await doc(() => Promise.all([taiPhieuCuaLuot(luot.maTiepNhan), taiDanhMuc(), taiLaiLuot()]));
     } else if (LOI_CAN_TAI_LAI_DANH_MUC.includes(loi.errorCode)) {
       await doc(taiDanhMuc);
+    } else if (loi.errorCode === 'LUOT_DA_HOAN_TAT') {
+      await doc(taiLaiLuot);
     }
   };
 
@@ -105,6 +114,8 @@ export default function useSuaChua() {
     chonLuot,
     xemPhieu,
     lapPhieu,
+    hienThongBao,
+    taiLaiLuot: () => doc(taiLaiLuot),
     dongPhieu: () => setPhieuHienThi(null),
   };
 }

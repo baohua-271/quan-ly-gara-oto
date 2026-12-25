@@ -107,8 +107,8 @@
 
 ## 5. Nhận xét, đánh giá và phê duyệt của nhóm
 
-*(Nhóm điền khi review PR)*
+Khánh Hà báo lại kết quả duyệt.
 
 | Người review | Nhận xét | Quyết định | Ngày |
 | - | - | - | - |
-| | | | |
+| Hứa Gia Bảo | | Duyệt | 25/12/2026 |

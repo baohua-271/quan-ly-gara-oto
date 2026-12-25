@@ -52,7 +52,7 @@ const ghiNhatKyThatBai = async ({ maTK, thaoTac, doiTuong, tomTat }, loi) => {
 };
 
 /**
- * Khung ghi sổ dùng chung cho FN-01 và FN-02 (Spec 8.1–8.3).
+ * Khung ghi sổ dùng chung cho FN-01, FN-02 và nhập kho (Spec 8.1–8.3).
  * Khóa yêu cầu → chạy nghiệp vụ → ghi nhật ký và khóa yêu cầu → COMMIT; có lỗi thì ROLLBACK tất cả.
  * @param {{maTK:number, thaoTac:string, doiTuong:string, khoaYeuCau:string, noiDung:object, tomTat:object}} yeuCau
  * @param {(transaction) => Promise<{ma:number, giaTriTruoc:object|null, giaTriSau:object}>} ghiNghiepVu
@@ -91,4 +91,48 @@ const thucHienGhiSo = async (yeuCau, ghiNghiepVu) => {
   }
 };
 
-module.exports = { thucHienGhiSo };
+/**
+ * Khung cập nhật danh mục, tham số, tài khoản: thay đổi và nhật ký cùng COMMIT (Spec 4.4, 8.3).
+ * @param {{maTK:number, thaoTac:string, doiTuong:string, tomTat:object}} yeuCau
+ * @param {(transaction) => Promise<{ma:number|string, giaTriTruoc:object|null, giaTriSau:object}>} capNhat
+ */
+const thucHienCapNhat = async (yeuCau, capNhat) => {
+  const { maTK, thaoTac, doiTuong } = yeuCau;
+  const transaction = await moGiaoDich();
+  try {
+    const { ma, giaTriTruoc, giaTriSau } = await capNhat(transaction);
+    await nhatKyRepo.ghiNhatKy(
+      { maTK, thaoTac, doiTuong, maDoiTuong: ma, ketQua: 'ThanhCong', giaTriTruoc, giaTriSau },
+      transaction
+    );
+    await transaction.commit();
+    return ma;
+  } catch (err) {
+    await hoanTacAnToan(transaction);
+    const loi = chuyenLoiSql(err);
+    await ghiNhatKyThatBai(yeuCau, loi);
+    throw loi;
+  }
+};
+
+const DO_DAI_TOM_TAT = 50;
+
+/**
+ * Đọc dữ liệu đầu vào của một yêu cầu ghi; sai định dạng thì ghi nhật ký từ chối rồi ném lại lỗi.
+ * @param {{maTK:number, thaoTac:string, doiTuong:string, tomTat:object}} yeuCau
+ * @param {() => object} docDuLieu
+ */
+const docHoacTuChoi = async (yeuCau, docDuLieu) => {
+  try {
+    return docDuLieu();
+  } catch (loi) {
+    // Cắt ngắn vì đây là dữ liệu chưa qua kiểm tra.
+    const tomTat = Object.fromEntries(
+      Object.entries(yeuCau.tomTat).map(([k, v]) => [k, String(v ?? '').slice(0, DO_DAI_TOM_TAT)])
+    );
+    await ghiNhatKyThatBai({ ...yeuCau, tomTat }, loi);
+    throw loi;
+  }
+};
+
+module.exports = { thucHienGhiSo, thucHienCapNhat, docHoacTuChoi };

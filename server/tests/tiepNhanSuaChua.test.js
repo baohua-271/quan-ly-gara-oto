@@ -33,23 +33,23 @@ test('TC-FN01-01 · một biển số gõ nhiều kiểu → cùng một dạng 
 });
 
 test('TC-FN01-02 · trần 30: xe thứ 30 được nhận, xe thứ 31 bị từ chối', () => {
-  tiepNhan.kiemTraLuotTiepNhan({ soLuot: 29, soLuotCuaXe: 0, gioiHan: 30 });
+  tiepNhan.kiemTraGioiHanNgay({ soLuot: 29, soLuotCuaXe: 0, gioiHan: 30 });
   assert.throws(
-    () => tiepNhan.kiemTraLuotTiepNhan({ soLuot: 30, soLuotCuaXe: 0, gioiHan: 30 }),
+    () => tiepNhan.kiemTraGioiHanNgay({ soLuot: 30, soLuotCuaXe: 0, gioiHan: 30 }),
     loi('VUOT_GIOI_HAN_TIEP_NHAN')
   );
 });
 
 test('TC-FN01-03 · hạ trần dưới số đã nhận → không nhận thêm', () => {
   assert.throws(
-    () => tiepNhan.kiemTraLuotTiepNhan({ soLuot: 28, soLuotCuaXe: 0, gioiHan: 25 }),
+    () => tiepNhan.kiemTraGioiHanNgay({ soLuot: 28, soLuotCuaXe: 0, gioiHan: 25 }),
     loi('VUOT_GIOI_HAN_TIEP_NHAN')
   );
 });
 
 test('TC-FN01-04 · cùng xe cùng ngày bị chặn dù còn chỗ', () => {
   assert.throws(
-    () => tiepNhan.kiemTraLuotTiepNhan({ soLuot: 1, soLuotCuaXe: 1, gioiHan: 30 }),
+    () => tiepNhan.kiemTraGioiHanNgay({ soLuot: 1, soLuotCuaXe: 1, gioiHan: 30 }),
     loi('XE_DA_TIEP_NHAN_TRONG_NGAY')
   );
 });

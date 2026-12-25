@@ -6,6 +6,7 @@ import KhungTimXe from './KhungTimXe';
 import PhieuThuDaLuu from './PhieuThuDaLuu';
 import useLuuPhieuThu from './useLuuPhieuThu';
 import useXeThuTien from './useXeThuTien';
+import { layNguoiDung } from '../../utils/phien';
 
 const TieuDe = ({ canLapPhieu, thongBao }) => (
   <>
@@ -78,7 +79,7 @@ const usePhieuThuTien = () => {
 };
 
 export default function ManHinhPhieuThuTien() {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user = layNguoiDung();
   const canLapPhieu = user.vaiTro === 'ThuNgan'; // Quản lý chỉ được xem FN-04
   const manHinh = usePhieuThuTien();
   const { thongTin } = manHinh;

@@ -145,13 +145,14 @@ const suaChuaRepo = {
       .query('UPDATE HO_SO_XE SET TienNo = TienNo + @SoTien WHERE MaXe = @MaXe');
   },
 
-  async truTon(transaction, maVatTu, soLuong) {
+  /** soLuong âm khi xuất kho, dương khi nhập. */
+  async capNhatTonKho(transaction, maVatTu, soLuong) {
     const request = await taoRequest(transaction);
     await request
       .input('MaVatTu', sql.Int, maVatTu)
       .input('SoLuong', sql.Int, soLuong)
       .query(
-        'UPDATE VAT_TU_PHU_TUNG SET SoLuongTon = SoLuongTon - @SoLuong WHERE MaVatTu = @MaVatTu'
+        'UPDATE VAT_TU_PHU_TUNG SET SoLuongTon = SoLuongTon + @SoLuong WHERE MaVatTu = @MaVatTu'
       );
   },
 };

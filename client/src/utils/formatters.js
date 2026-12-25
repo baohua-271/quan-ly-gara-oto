@@ -32,3 +32,15 @@ export const layNgayHomNay = () => {
   const ngay = String(homNay.getDate()).padStart(2, '0');
   return `${homNay.getFullYear()}-${thang}-${ngay}`;
 };
+
+/** Tên hiển thị của bốn vai trò. */
+export const VAI_TRO = {
+  TiepNhan: 'Nhân viên Tiếp nhận',
+  KyThuat: 'Nhân viên Kỹ thuật',
+  ThuNgan: 'Thu ngân',
+  QuanLy: 'Quản lý',
+};
+
+/** Thời điểm UTC từ máy chủ → 'HH:mm:ss dd/MM/yyyy' theo giờ tại gara. */
+export const dinhDangThoiDiem = (thoiDiem) =>
+  new Date(thoiDiem).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });

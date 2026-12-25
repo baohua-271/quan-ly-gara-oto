@@ -1,10 +1,10 @@
-# 🚗 Hệ thống Quản lý Gara Ô tô (Car Garage Management System)
+# Hệ thống Quản lý Gara Ô tô (Car Garage Management System)
 
 Ứng dụng Web hỗ trợ số hóa quy trình vận hành tại gara ô tô: từ tiếp nhận bảo trì xe, lập phiếu sửa chữa, quản lý tồn kho vật tư, tra cứu công nợ, thu tiền đến xuất báo cáo doanh thu định kỳ và tùy chỉnh quy định gara.
 
 ---
 
-## 🛠️ Công nghệ sử dụng (Tech Stack)
+## Công nghệ sử dụng (Tech Stack)
 
 * **Frontend:** ReactJS (Vite), Bootstrap 5, Axios, React Router DOM
 * **Backend:** Node.js, Express.js (Kiến trúc 3-Layer), JSON Web Token (JWT), `bcryptjs`
@@ -13,21 +13,21 @@
 
 ---
 
-## 📂 Cấu trúc dự án
+## Cấu trúc dự án
 
 ```text
 quan-ly-gara-oto/
 ├── database/          # Script tạo bảng (01), dữ liệu mẫu bổ sung (02), bảng kỹ thuật và chỉ mục (03)
 ├── server/            # Mã nguồn Backend (Node.js + Express theo mô hình 3-Layer)
 ├── client/            # Mã nguồn Frontend (ReactJS + Vite + Bootstrap 5)
-├── docs/              # Tài liệu API Contract, Postman Collection
+├── docs/              # API, hướng dẫn sử dụng, kiểm thử, design-to-code, nhật ký AI
 ├── CODE_GUIDELINE.md  # Quy ước đặt tên, định dạng code và quy trình Git của nhóm
 └── README.md          # Tài liệu hướng dẫn cài đặt & chạy dự án
 ```
 
 ---
 
-## 🚀 Hướng dẫn cài đặt và chạy dự án (Local Setup)
+## Hướng dẫn cài đặt và chạy dự án (Local Setup)
 
 ### Bước 1: Tải mã nguồn về máy
 ```bash
@@ -85,7 +85,7 @@ npm run dev
 
 ---
 
-## 🔑 Tài khoản đăng nhập mẫu
+## Tài khoản đăng nhập mẫu
 
 | Vai trò | Tên đăng nhập | Mật khẩu mẫu | Quyền hạn |
 | :--- | :--- | :--- | :--- |
@@ -96,7 +96,7 @@ npm run dev
 
 ---
 
-## 🧪 Kiểm thử
+## Kiểm thử
 
 ```bash
 cd server && npm test        # kiểm thử tự động, không cần SQL Server
@@ -107,7 +107,7 @@ Kịch bản và kết quả kiểm thử trên SQL Server: [`docs/kiem-thu`](./
 
 ---
 
-## 👥 Phân công & Quy tắc làm việc nhóm
+## Phân công & Quy tắc làm việc nhóm
 
 * Vui lòng đọc kỹ file [`CODE_GUIDELINE.md`](./CODE_GUIDELINE.md) trước khi bắt đầu viết code.
 * Tuyệt đối **không push trực tiếp lên nhánh `main` hoặc `develop`**. Mọi tính năng mới phải tạo nhánh `feature/<ten-chuc-nang>` từ `develop` và tạo Pull Request để review trước khi gộp code.

@@ -55,7 +55,7 @@ quan-ly-gara-oto/
 │   │   ├── App.jsx            # Định tuyến và phân quyền màn hình
 │   │   └── main.jsx
 │   └── .env.example
-├── docs/                      # API, hướng dẫn sử dụng, kiểm thử, design-to-code, nhật ký AI
+├── docs/                      # API, hướng dẫn sử dụng, kiểm thử, design-to-code
 ├── CODE_GUIDELINE.md
 └── README.md
 ```

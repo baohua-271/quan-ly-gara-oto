@@ -20,7 +20,7 @@ quan-ly-gara-oto/
 ├── database/          # Script tạo bảng (01), dữ liệu mẫu bổ sung (02), bảng kỹ thuật và chỉ mục (03)
 ├── server/            # Mã nguồn Backend (Node.js + Express theo mô hình 3-Layer)
 ├── client/            # Mã nguồn Frontend (ReactJS + Vite + Bootstrap 5)
-├── docs/              # API, hướng dẫn sử dụng, kiểm thử, design-to-code, nhật ký AI
+├── docs/              # API, hướng dẫn sử dụng, kiểm thử, design-to-code
 ├── CODE_GUIDELINE.md  # Quy ước đặt tên, định dạng code và quy trình Git của nhóm
 └── README.md          # Tài liệu hướng dẫn cài đặt & chạy dự án
 ```

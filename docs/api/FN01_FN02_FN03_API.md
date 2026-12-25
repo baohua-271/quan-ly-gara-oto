@@ -1,6 +1,6 @@
 # API · FN-01, FN-02, FN-03
 
-Tiền tố `/api/v1`, header `Authorization: Bearer <token>`. Kết quả đúng: `{ success: true, data, message }`; lỗi: `{ success: false, errorCode, message }`.
+Tiền tố `/api/v1`, phiên trong cookie `gara_phien` (HttpOnly) do `POST /auth/login` đặt, trình duyệt tự gửi kèm. Kết quả đúng: `{ success: true, data, message }`; lỗi: `{ success: false, errorCode, message }`.
 
 | Method | Đường dẫn | Vai trò | Việc |
 | - | - | - | - |

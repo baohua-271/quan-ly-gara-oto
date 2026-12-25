@@ -33,11 +33,13 @@ quan-ly-gara-oto/
 ├── database/                  # Script SQL Server 2022
 │   ├── 01_init_schema.sql     # Tạo CSDL, 10 bảng nghiệp vụ, bảng tài khoản, ràng buộc
 │   ├── 02_seed_data.sql       # Dữ liệu mẫu
-│   └── 03_bang_ky_thuat.sql   # Bảng chống gửi lặp, nhật ký, chỉ mục
+│   ├── 03_bang_ky_thuat.sql   # Bảng chống gửi lặp, nhật ký, chỉ mục
+│   ├── 04_tai_khoan_ung_dung.sql # Tài khoản CSDL quyền tối thiểu
+│   └── 05_phuc_hoi.sql        # Phục hồi từ bản sao lưu
 ├── server/                    # Backend: Node.js + Express, 3-Layer
 │   ├── src/
-│   │   ├── config/            # Kết nối CSDL
-│   │   ├── middlewares/       # Xác thực JWT, kiểm tra vai trò
+│   │   ├── config/            # Kết nối CSDL, cookie phiên
+│   │   ├── middlewares/       # Xác thực phiên, kiểm tra vai trò
 │   │   ├── routes/            # Khai báo endpoint /api/v1/...
 │   │   ├── controllers/       # Nhận request, kiểm tra đầu vào, trả response
 │   │   ├── services/          # Quy tắc nghiệp vụ
@@ -54,7 +56,7 @@ quan-ly-gara-oto/
 │   │   ├── utils/             # Định dạng tiền, ngày; hook dùng chung
 │   │   ├── App.jsx            # Định tuyến và phân quyền màn hình
 │   │   └── main.jsx
-│   └── .env.example
+│   └── vite.config.js         # Chuyển /api về máy chủ
 ├── docs/                      # API, hướng dẫn sử dụng, kiểm thử, design-to-code
 ├── CODE_GUIDELINE.md
 └── README.md

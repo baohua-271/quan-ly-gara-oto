@@ -17,7 +17,7 @@
 
 ```text
 quan-ly-gara-oto/
-├── database/          # Script tạo bảng (01), dữ liệu mẫu bổ sung (02), bảng kỹ thuật và chỉ mục (03)
+├── database/          # Script tạo bảng (01), dữ liệu mẫu (02), bảng kỹ thuật (03), tài khoản CSDL (04), phục hồi (05)
 ├── server/            # Mã nguồn Backend (Node.js + Express theo mô hình 3-Layer)
 ├── client/            # Mã nguồn Frontend (ReactJS + Vite + Bootstrap 5)
 ├── docs/              # API, hướng dẫn sử dụng, kiểm thử, design-to-code
@@ -39,7 +39,10 @@ cd quan-ly-gara-oto
 1. Mở **SQL Server Management Studio (SSMS)** và kết nối tới SQL Server 2022 trên máy.
 2. Mở file `database/01_init_schema.sql` và nhấn **Execute (F5)** để tạo cơ sở dữ liệu `QuanLyGaraOto`, 10 bảng nghiệp vụ, bảng tài khoản và dữ liệu ví dụ. **Lưu ý:** script này xóa cơ sở dữ liệu `QuanLyGaraOto` cũ nếu có.
 3. Mở file `database/02_seed_data.sql` và nhấn **Execute (F5)** để nâng danh mục lên 10 hiệu xe, 200 vật tư, 100 loại tiền công và bổ sung chứng từ mẫu tháng 10.
-4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-01, FN-02, FN-04 ghi sổ được.
+4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-01, FN-02, FN-04, FN-06 ghi sổ được.
+5. Mở file `database/04_tai_khoan_ung_dung.sql` và nhấn **Execute (F5)** để tạo tài khoản `gara_app` mà ứng dụng dùng để kết nối. Tài khoản này không xóa được dữ liệu và không sửa được nhật ký. SQL Server phải bật chế độ **SQL Server and Windows Authentication**.
+
+File `05_phuc_hoi.sql` chỉ dùng khi cần phục hồi, không chạy lúc cài đặt.
 
 ### Bước 3: Cài đặt và chạy Backend (`server/`)
 ```bash
@@ -52,11 +55,14 @@ cp .env.example .env
 Mở file `server/.env` và điền thông tin kết nối SQL Server trên máy của bạn:
 ```env
 PORT=5000
-DB_USER=sa
-DB_PASSWORD=MatKhauSqlServerCuaBan
+DB_USER=gara_app
+DB_PASSWORD=GaraApp@2026     # đúng mật khẩu trong script 04
 DB_SERVER=localhost          # hoặc localhost\SQLEXPRESS
 DB_NAME=QuanLyGaraOto
-JWT_SECRET=gara_oto_secret_key_2026
+JWT_SECRET=ThayBangChuoiNgauNhienDaiItNhat32KyTu
+SAO_LUU_THU_MUC=             # thư mục sao lưu tự động, để trống thì không sao lưu
+HTTPS_KEY=                   # để trống khi chạy trên một máy
+HTTPS_CERT=
 ```
 Khởi chạy Backend:
 ```bash
@@ -69,19 +75,19 @@ Mở một cửa sổ Terminal mới:
 ```bash
 cd client
 npm install
-
-# Tạo file cấu hình môi trường
-cp .env.example .env
-```
-Đảm bảo file `client/.env` trỏ đúng về địa chỉ Backend:
-```env
-VITE_API_BASE_URL=http://localhost:5000/api/v1
-```
-Khởi chạy Frontend:
-```bash
 npm run dev
 ```
-*(Truy cập ứng dụng trên trình duyệt tại địa chỉ: `http://localhost:5173`)*
+*(Truy cập ứng dụng bằng Chrome, Edge hoặc Firefox tại địa chỉ: `http://localhost:5173`. Vite tự chuyển `/api` về cổng 5000.)*
+
+---
+
+## Triển khai cho nhiều máy trạm
+
+1. **HTTPS:** xin chứng chỉ cho tên máy chủ, ghi đường dẫn vào `HTTPS_KEY` và `HTTPS_CERT`. Khi chưa có chứng chỉ, máy chủ chỉ nhận kết nối từ chính máy đó.
+2. **Giao diện:** chạy `npm run build` trong `client/`, rồi `npm start` trong `server/`. Máy trạm mở `https://<ten-may-chu>:5000`.
+3. **Sao lưu:** đặt `SAO_LUU_THU_MUC` là ổ mạng ngoài máy chủ CSDL mà dịch vụ SQL Server ghi được. Máy chủ ứng dụng kiểm tra mỗi giờ và tự sao lưu khi bản gần nhất đã đủ 23 giờ.
+4. **Phục hồi:** quản lý chạy `database/05_phuc_hoi.sql`. Mặc định script phục hồi ra CSDL riêng để kiểm tra trước.
+5. **Mật khẩu:** đổi mật khẩu trong script 04, `JWT_SECRET` và mật khẩu các tài khoản mẫu (menu Tài khoản).
 
 ---
 
@@ -89,7 +95,7 @@ npm run dev
 
 | Vai trò | Tên đăng nhập | Mật khẩu mẫu | Quyền hạn |
 | :--- | :--- | :--- | :--- |
-| **Quản lý** | `admin` | `123456` | FN-05 Báo cáo tháng, FN-06 Danh mục và quy định; chỉ xem FN-01 đến FN-04 |
+| **Quản lý** | `admin` | `123456` | FN-05 Báo cáo tháng, FN-06 Danh mục và quy định, tài khoản, nhật ký kiểm toán; chỉ xem FN-01 đến FN-04 |
 | **Nhân viên tiếp nhận** | `tiepnhan1` | `123456` | FN-01 Tiếp nhận xe, FN-03 Tra cứu |
 | **Nhân viên kỹ thuật** | `kythuat1` | `123456` | FN-02 Lập phiếu sửa chữa, FN-03 Tra cứu |
 | **Thu ngân** | `thungan1` | `123456` | FN-04 Lập phiếu thu tiền, FN-03 Tra cứu |

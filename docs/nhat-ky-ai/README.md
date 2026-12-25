@@ -6,7 +6,7 @@ Theo nguyên tắc trong bảng phân công: **người trực tiếp dùng AI t
 
 ## 1. Cách nộp bằng chứng
 
-Mỗi thành viên tạo **một file cho mỗi module** trong thư mục này, đặt tên `<Ten>_<FN>.md` (ví dụ `KhanhHa_FN04_FN05.md`), theo mẫu ở mục 3. Nộp qua cùng PR với code của module.
+Mỗi thành viên tạo **một file cho mỗi module** trong thư mục này, đặt tên `<FN>.md` (ví dụ `FN04_FN05.md`), theo mẫu ở mục 3. Nộp qua cùng PR với code của module.
 
 ## 2. Bảng tổng hợp
 
@@ -15,8 +15,8 @@ Mỗi thành viên tạo **một file cho mỗi module** trong thư mục này, 
 | Hứa Gia Bảo | CV-01, 05, 06, 07 (FN-06), 13, 16 | | | Chưa nộp |
 | Nguyễn Viết Khang | CV-02, 03 | | | Chưa nộp |
 | Nguyễn Lê Hưng | CV-04 | | | Chưa nộp |
-| Phạm Võ Khánh Hà (dùng AI làm thay) | CV-08 (FN-01), CV-09 (FN-03) của Hưng; CV-10 (FN-02) của Khang | [KhanhHa_FN01_FN02_FN03.md](KhanhHa_FN01_FN02_FN03.md) | Claude Code (Claude Opus 5.6) | Đã nộp; Hưng, Khang đã duyệt (Khánh Hà báo lại 25/12/2026) |
-| Phạm Võ Khánh Hà | CV-11 (FN-04), CV-12 (FN-05) | [KhanhHa_FN04_FN05.md](KhanhHa_FN04_FN05.md) | Claude Code (Claude Opus 5.5, 5.6) | Đã nộp; Bảo đã duyệt (Khánh Hà báo lại 25/12/2026) |
+| Phạm Võ Khánh Hà (dùng AI làm thay) | CV-08 (FN-01), CV-09 (FN-03) của Hưng; CV-10 (FN-02) của Khang | [FN01_FN02_FN03.md](FN01_FN02_FN03.md) | Claude Code (Claude Opus 5.6) | Đã nộp; Hưng, Khang đã duyệt (Khánh Hà báo lại 25/12/2026) |
+| Phạm Võ Khánh Hà | CV-11 (FN-04), CV-12 (FN-05) | [FN04_FN05.md](FN04_FN05.md) | Claude Code (Claude Opus 5.5, 5.6) | Đã nộp; Bảo đã duyệt (Khánh Hà báo lại 25/12/2026) |
 
 ## 3. Mẫu file bằng chứng (5 mục bắt buộc)
 

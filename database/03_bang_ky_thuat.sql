@@ -58,6 +58,24 @@ END
 GO
 
 -- ----------------------------------------------------------------------------
+-- HOAN_TAT_SUA_CHUA: lượt tiếp nhận đã được kỹ thuật viên xác nhận sửa xong.
+-- Từ điển TIEP_NHAN_XE không có cột trạng thái (Spec 5.3, 10.1) nên lưu riêng:
+-- chưa có phiếu = Chờ sửa, có phiếu = Đang sửa, có dòng ở bảng này = Hoàn tất.
+-- ----------------------------------------------------------------------------
+IF OBJECT_ID(N'dbo.HOAN_TAT_SUA_CHUA', N'U') IS NULL
+BEGIN
+    CREATE TABLE HOAN_TAT_SUA_CHUA (
+        MaTiepNhan BIGINT NOT NULL,
+        MaTK INT NOT NULL,
+        ThoiDiem DATETIME2(0) NOT NULL CONSTRAINT DF_HOAN_TAT_SUA_CHUA_ThoiDiem DEFAULT SYSUTCDATETIME(),
+        CONSTRAINT PK_HOAN_TAT_SUA_CHUA PRIMARY KEY (MaTiepNhan),
+        CONSTRAINT FK_HOAN_TAT_SUA_CHUA_TIEP_NHAN_XE FOREIGN KEY (MaTiepNhan) REFERENCES TIEP_NHAN_XE(MaTiepNhan),
+        CONSTRAINT FK_HOAN_TAT_SUA_CHUA_TAI_KHOAN FOREIGN KEY (MaTK) REFERENCES TAI_KHOAN(MaTK)
+    );
+END
+GO
+
+-- ----------------------------------------------------------------------------
 -- Chỉ mục phục vụ FN-04 và FN-05 theo Spec mục 7.5
 -- ----------------------------------------------------------------------------
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_PHIEU_THU_TIEN_MaXe_NgayThuTien')

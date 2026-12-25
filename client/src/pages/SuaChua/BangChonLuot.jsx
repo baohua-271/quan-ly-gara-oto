@@ -56,7 +56,9 @@ export default function BangChonLuot({ bienSo, danhSach, maDangChon, onNhap, onT
             ))}
           </tbody>
         </table>
-        {danhSach.length === 0 && <div className="p-3 text-muted">Không có lượt tiếp nhận nào.</div>}
+        {danhSach.length === 0 && (
+          <div className="p-3 text-muted">Không có lượt tiếp nhận nào.</div>
+        )}
       </div>
     </div>
   );

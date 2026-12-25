@@ -75,8 +75,11 @@ const suaChuaRepo = {
 
   async khoaVatTu(transaction, danhSachMa) {
     const request = await taoRequest(transaction);
-    const result = await request.input('DanhSachMa', sql.NVarChar(sql.MAX), JSON.stringify(danhSachMa))
-      .query(`
+    const result = await request.input(
+      'DanhSachMa',
+      sql.NVarChar(sql.MAX),
+      JSON.stringify(danhSachMa)
+    ).query(`
         SELECT MaVatTu, TenVatTu, DonGiaHienHanh, NgayChotTon, SoLuongTon, TrangThaiHoatDong
         FROM VAT_TU_PHU_TUNG WITH (UPDLOCK, HOLDLOCK)
         WHERE MaVatTu IN ${NGUON_MA} ORDER BY MaVatTu
@@ -86,8 +89,11 @@ const suaChuaRepo = {
 
   async khoaTienCong(transaction, danhSachMa) {
     const request = await taoRequest(transaction);
-    const result = await request.input('DanhSachMa', sql.NVarChar(sql.MAX), JSON.stringify(danhSachMa))
-      .query(`
+    const result = await request.input(
+      'DanhSachMa',
+      sql.NVarChar(sql.MAX),
+      JSON.stringify(danhSachMa)
+    ).query(`
         SELECT MaTienCong, TenLoaiTienCong, DonGiaTienCong, TrangThaiHoatDong
         FROM TIEN_CONG WITH (UPDLOCK, HOLDLOCK)
         WHERE MaTienCong IN ${NGUON_MA} ORDER BY MaTienCong

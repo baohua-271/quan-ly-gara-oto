@@ -41,10 +41,7 @@ export default function DongChiTiet({ stt, dong, danhMuc, isDongDuyNhat, onCapNh
       </td>
       <td className="text-end">{vatTu ? dinhDangTien(vatTu.donGia) : '—'}</td>
       <td>
-        <select
-          className="form-select form-select-sm"
-          {...taoThuocTinh('maTienCong', 'Tiền công')}
-        >
+        <select className="form-select form-select-sm" {...taoThuocTinh('maTienCong', 'Tiền công')}>
           <option value="">-- Chọn loại công --</option>
           {danhMuc.tienCong.map((t) => (
             <option key={t.maTienCong} value={t.maTienCong}>

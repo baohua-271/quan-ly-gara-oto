@@ -84,9 +84,9 @@
 | Phải chạy `03_bang_ky_thuat.sql` | Cả nhóm | Đã thêm bước 4 vào README. Đưa vào checklist cài đặt CV-16 |
 | Bảng `YEU_CAU_GHI_SO` và `NHAT_KY_KIEM_TOAN` dùng chung | FN-01 (Hưng), FN-02 (Khang), FN-06 (Bảo) | Dùng `nhatKy.repo.js`; giá trị `ThaoTac` đặt theo mẫu `LAP_PHIEU_THU`, `TIEP_NHAN_XE`, `LAP_PHIEU_SUA`, `CAP_NHAT_THAM_SO` |
 | Quy tắc chuẩn hóa biển số | FN-01, FN-03 (Hưng) | Thống nhất một hàm dùng chung |
-| Dữ liệu mẫu bugi: chứng từ cho tồn cuối T11 = 17, `SoLuongTon` = 15 | CSDL (Khang) | Thêm 1 phiếu sửa tháng 10 xuất 2 bugi, hoặc sửa `SoLuongTon` = 17 |
+| Dữ liệu mẫu bugi: chứng từ cho tồn cuối T11 = 17, `SoLuongTon` = 15 | CSDL (Khang) | Đã xử lý trong `02_seed_data.sql`: thêm phiếu sửa tháng 10 xuất 2 bugi, tồn cuối T11 = 15. Chờ Khang xem lại |
 | Thông báo dùng alert Bootstrap thay `ToastAlert` | UI chung (Hưng, CV-04) | Đổi sang `ToastAlert` khi component có |
-| In phiếu/báo cáo còn in cả menu | `MainLayout` (Hưng) | Thêm `d-print-none` cho header/sidebar |
+| In phiếu/báo cáo còn in cả menu | `MainLayout` (Hưng) | Đã thêm `d-print-none` cho header và sidebar. Chờ Hưng xem lại |
 
 ## 5. Ma trận truy vết phần FN-04/FN-05 (đóng góp cho bảng tổng hợp của Gia Bảo)
 

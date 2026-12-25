@@ -18,3 +18,5 @@ Tiền tố `/api/v1`. Kết quả đúng: `{ success: true, data, message }`; l
 | GET | `/nhat-ky?trang=&ngay=&tenDangNhap=&ketQua=` | QuanLy | Nhật ký, 20 dòng mỗi trang |
 
 PATCH chỉ đổi các trường gửi lên. Mã lỗi riêng: `PHIEN_BAN_DA_THAY_DOI` (409, tham số vừa bị người khác đổi), `TEN_DA_TON_TAI`, `NGAY_NHAP_TRUOC_MOC`, `NGAY_TRONG_TUONG_LAI`, `KHONG_TU_KHOA` (400), `KHONG_TIM_THAY` (404).
+
+Đăng nhập sai 5 lần từ cùng một máy: `TAM_CHAN_DANG_NHAP` (429) trong 15 phút.

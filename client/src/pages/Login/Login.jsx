@@ -43,7 +43,6 @@ export default function Login() {
             <input
               type="password"
               className="form-control"
-              placeholder="123456"
               value={matKhau}
               onChange={(e) => setMatKhau(e.target.value)}
               required

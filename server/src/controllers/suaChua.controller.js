@@ -84,6 +84,25 @@ const suaChuaController = {
       next(err);
     }
   },
+
+  // POST /api/v1/phieu-sua-chua/luot-tiep-nhan/:maTiepNhan/hoan-tat
+  async xacNhanHoanTat(req, res, next) {
+    try {
+      const yeuCau = {
+        maTK: req.user.maTK,
+        thaoTac: 'HOAN_TAT_SUA_CHUA',
+        doiTuong: 'TIEP_NHAN_XE',
+        tomTat: { maTiepNhan: req.params.maTiepNhan },
+      };
+      const maTiepNhan = await docHoacTuChoi(yeuCau, () =>
+        docMa(req.params.maTiepNhan, 'Lượt tiếp nhận')
+      );
+      await suaChuaService.xacNhanHoanTat(req.user, maTiepNhan);
+      res.json({ success: true, message: 'Đã xác nhận hoàn tất lượt sửa!' });
+    } catch (err) {
+      next(err);
+    }
+  },
 };
 
 module.exports = suaChuaController;

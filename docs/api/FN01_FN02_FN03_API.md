@@ -8,10 +8,11 @@ Tiền tố `/api/v1`, phiên trong cookie `gara_phien` (HttpOnly) do `POST /aut
 | GET | `/tiep-nhan/xe?bienSo=` | TiepNhan, QuanLy | Tìm hồ sơ xe cũ |
 | POST | `/tiep-nhan` | TiepNhan | Ghi lượt tiếp nhận |
 | GET | `/phieu-sua-chua/danh-muc` | KyThuat, QuanLy | Vật tư, tiền công đang dùng |
-| GET | `/phieu-sua-chua/luot-tiep-nhan?bienSo=` | KyThuat, QuanLy | Các lượt để chọn |
+| GET | `/phieu-sua-chua/luot-tiep-nhan?bienSo=` | KyThuat, QuanLy | Các lượt để chọn, kèm `trangThai`: `ChoSua`, `DangSua`, `HoanTat` |
 | GET | `/phieu-sua-chua?maTiepNhan=` | KyThuat, QuanLy | Các phiếu của một lượt |
 | GET | `/phieu-sua-chua/:maPhieu` | KyThuat, QuanLy | Một phiếu và chi tiết |
 | POST | `/phieu-sua-chua` | KyThuat | Ghi phiếu, cộng nợ, trừ kho |
+| POST | `/phieu-sua-chua/luot-tiep-nhan/:maTiepNhan/hoan-tat` | KyThuat | Xác nhận hoàn tất lượt sửa |
 | GET | `/tra-cuu/xe?bienSo=&maHieuXe=&tenChuXe=&conNo=&trang=` | Cả bốn vai trò | Tra cứu, 20 dòng mỗi trang |
 
 ## Body của POST
@@ -40,3 +41,5 @@ Ghi mới trả 201. Gửi lại cùng khóa và cùng nội dung trả 200 vớ
 | FN-01 | `XE_DA_TIEP_NHAN_TRONG_NGAY`, `VUOT_GIOI_HAN_TIEP_NHAN`, `HIEU_XE_KHONG_HOP_LE` |
 | FN-02 | `PHIEU_RONG`, `NGAY_SUA_TRUOC_NGAY_NHAN`, `NGAY_SUA_TRUOC_MOC`, `DANH_MUC_KHONG_HOP_LE`, `KHONG_DU_TON_KHO`, `GIA_DA_THAY_DOI`, `SO_TIEN_QUA_LON`, `KHONG_TIM_THAY_LUOT`, `KHONG_TIM_THAY_PHIEU` |
 | Ghi sổ | `KHOA_YEU_CAU_DA_DUNG`, `GIAO_DICH_XUNG_DOT` |
+
+Trạng thái lượt sửa (409): `CHUA_CO_PHIEU` khi xác nhận hoàn tất lượt chưa có phiếu; `LUOT_DA_HOAN_TAT` khi lập thêm phiếu hoặc xác nhận lại.

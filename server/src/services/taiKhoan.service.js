@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken');
 const taiKhoanRepo = require('../repositories/taiKhoan.repo');
 const { thucHienCapNhat } = require('./ghiSo.service');
 const { taoLoiNghiepVu } = require('../utils/taoLoi');
+const { choPhepThu, xoaLanSai } = require('../utils/chanDangNhap');
 
 const SO_VONG_BAM = 10;
 const THOI_HAN_PHIEN_GIAY = 8 * 60 * 60;
@@ -32,12 +33,24 @@ const khoaHoacBaoLoi = async (transaction, maTK) => {
 const taiKhoanService = {
   THOI_HAN_PHIEN_GIAY,
 
-  /** Trả thông tin người dùng và mã phiên có thời hạn; sai thông tin thì báo chung một lỗi. */
-  async dangNhap(tenDangNhap, matKhau) {
+  /**
+   * Trả thông tin người dùng và mã phiên có thời hạn; sai thông tin thì báo chung một lỗi.
+   * Sai 5 lần liên tiếp từ cùng một máy thì tạm chặn 15 phút.
+   */
+  async dangNhap(tenDangNhap, matKhau, diaChi) {
+    const khoaChan = `${diaChi}|${tenDangNhap.toLowerCase().slice(0, 50)}`;
+    if (!choPhepThu(khoaChan)) {
+      throw taoLoiNghiepVu(
+        429,
+        'TAM_CHAN_DANG_NHAP',
+        'Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút!'
+      );
+    }
     const dong = await taiKhoanRepo.timDeDangNhap(tenDangNhap);
     if (!dong || !(await bcrypt.compare(matKhau, dong.MatKhauHash))) {
       throw taoLoiNghiepVu(401, 'SAI_THONG_TIN', 'Sai tên đăng nhập hoặc mật khẩu!');
     }
+    xoaLanSai(khoaChan);
     const token = jwt.sign({ maTK: dong.MaTK }, process.env.JWT_SECRET, {
       expiresIn: THOI_HAN_PHIEN_GIAY,
     });

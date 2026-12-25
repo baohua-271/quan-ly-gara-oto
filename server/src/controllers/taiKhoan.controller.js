@@ -57,7 +57,7 @@ const taiKhoanController = {
       if (typeof tenDangNhap !== 'string' || typeof matKhau !== 'string') {
         throw baoSai('Vui lòng nhập tên đăng nhập và mật khẩu!');
       }
-      const { token, user } = await taiKhoanService.dangNhap(tenDangNhap, matKhau);
+      const { token, user } = await taiKhoanService.dangNhap(tenDangNhap, matKhau, req.ip);
       res.cookie(TEN_COOKIE, token, {
         ...TUY_CHON_COOKIE,
         maxAge: taiKhoanService.THOI_HAN_PHIEN_GIAY * 1000,

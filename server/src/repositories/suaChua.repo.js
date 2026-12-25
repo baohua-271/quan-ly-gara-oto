@@ -6,14 +6,19 @@ const taoRequest = async (transaction) =>
 /** Truyền danh sách mã INT qua JSON để vẫn dùng truy vấn có tham số. */
 const NGUON_MA = `(SELECT CAST(value AS INT) AS Ma FROM OPENJSON(@DanhSachMa))`;
 
+/** Số phiếu và việc đã xác nhận hoàn tất của lượt `tn`, dùng để suy ra trạng thái. */
+const COT_TRANG_THAI = `
+  (SELECT COUNT(*) FROM PHIEU_SUA_CHUA p WHERE p.MaTiepNhan = tn.MaTiepNhan) AS SoPhieu,
+  CAST(IIF(EXISTS (SELECT 1 FROM HOAN_TAT_SUA_CHUA ht WHERE ht.MaTiepNhan = tn.MaTiepNhan), 1, 0)
+    AS BIT) AS IsHoanTat`;
+
 const suaChuaRepo = {
   /** Các lượt tiếp nhận gần nhất, lọc theo biển số nếu có, kèm số phiếu đã lập. */
   async layLuotTiepNhan(khoaSoKhop) {
     const request = await taoRequest();
     const result = await request.input('KhoaSoKhop', sql.VarChar(20), khoaSoKhop || null).query(`
       SELECT TOP 20 tn.MaTiepNhan, tn.NgayTiepNhan, tn.GhiChu, x.BienSo, x.TenChuXe, hx.TenHieuXe,
-        x.TienNo,
-        (SELECT COUNT(*) FROM PHIEU_SUA_CHUA p WHERE p.MaTiepNhan = tn.MaTiepNhan) AS SoPhieu
+        x.TienNo, ${COT_TRANG_THAI}
       FROM TIEP_NHAN_XE tn
       JOIN HO_SO_XE x ON x.MaXe = tn.MaXe
       JOIN HIEU_XE hx ON hx.MaHieuXe = x.MaHieuXe
@@ -71,6 +76,23 @@ const suaChuaRepo = {
       WHERE tn.MaTiepNhan = @MaTiepNhan
     `);
     return result.recordset[0] || null;
+  },
+
+  /** Gọi sau khoaXeTheoLuot: mọi thao tác trên lượt đều khóa hồ sơ xe trước nên số liệu đã ổn định. */
+  async layTrangThaiLuot(transaction, maTiepNhan) {
+    const request = await taoRequest(transaction);
+    const result = await request
+      .input('MaTiepNhan', sql.BigInt, maTiepNhan)
+      .query(`SELECT ${COT_TRANG_THAI} FROM TIEP_NHAN_XE tn WHERE tn.MaTiepNhan = @MaTiepNhan`);
+    return result.recordset[0];
+  },
+
+  async themHoanTat(transaction, maTiepNhan, maTK) {
+    const request = await taoRequest(transaction);
+    await request
+      .input('MaTiepNhan', sql.BigInt, maTiepNhan)
+      .input('MaTK', sql.Int, maTK)
+      .query('INSERT INTO HOAN_TAT_SUA_CHUA (MaTiepNhan, MaTK) VALUES (@MaTiepNhan, @MaTK)');
   },
 
   async khoaVatTu(transaction, danhSachMa) {

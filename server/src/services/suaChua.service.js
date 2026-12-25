@@ -1,5 +1,5 @@
 const suaChuaRepo = require('../repositories/suaChua.repo');
-const { thucHienGhiSo } = require('./ghiSo.service');
+const { thucHienGhiSo, thucHienCapNhat } = require('./ghiSo.service');
 const { taoLoiNghiepVu } = require('../utils/taoLoi');
 const { layNgayHomNay, dinhDangNgaySql } = require('../utils/ngayNghiepVu');
 const { layKhoaSoKhopBienSo } = require('../utils/bienSo');
@@ -109,9 +109,25 @@ const capNhatCongNoVaTonKho = async (transaction, { maXe, tongTien, tongSoLuong 
   }
 };
 
-const ghiPhieu = async (transaction, duLieu) => {
-  const luot = await suaChuaRepo.khoaXeTheoLuot(transaction, duLieu.maTiepNhan);
+/** Vòng đời lượt sửa: Chờ sửa → Đang sửa (đã có phiếu) → Hoàn tất (đã xác nhận). Spec 5.3. */
+const kiemTraTrangThai = ({ SoPhieu, IsHoanTat }) => {
+  if (IsHoanTat) return 'HoanTat';
+  return SoPhieu > 0 ? 'DangSua' : 'ChoSua';
+};
+
+/** Khóa hồ sơ xe rồi đọc trạng thái, nên lập phiếu và xác nhận hoàn tất được xét lần lượt. */
+const khoaLuotChuaHoanTat = async (transaction, maTiepNhan) => {
+  const luot = await suaChuaRepo.khoaXeTheoLuot(transaction, maTiepNhan);
   if (!luot) throw taoLoiNghiepVu(404, 'KHONG_TIM_THAY_LUOT', 'Không tìm thấy lượt tiếp nhận!');
+  const trangThai = kiemTraTrangThai(await suaChuaRepo.layTrangThaiLuot(transaction, maTiepNhan));
+  if (trangThai === 'HoanTat') {
+    throw taoLoiNghiepVu(409, 'LUOT_DA_HOAN_TAT', 'Lượt sửa này đã được xác nhận hoàn tất!');
+  }
+  return { luot, trangThai };
+};
+
+const ghiPhieu = async (transaction, duLieu) => {
+  const { luot } = await khoaLuotChuaHoanTat(transaction, duLieu.maTiepNhan);
   kiemTraNgaySua(duLieu.ngaySuaChua, luot);
   const tongSoLuong = await khoaVaKiemTraDanhMuc(transaction, duLieu);
 
@@ -161,6 +177,7 @@ const suaChuaService = {
   gomSoLuongVatTu,
   kiemTraTonKho,
   kiemTraGia,
+  kiemTraTrangThai,
 
   async layLuotTiepNhan(bienSo) {
     const danhSach = await suaChuaRepo.layLuotTiepNhan(layKhoaSoKhopBienSo(bienSo));
@@ -173,6 +190,7 @@ const suaChuaService = {
       tenHieuXe: dong.TenHieuXe,
       tienNo: Number(dong.TienNo),
       soPhieu: dong.SoPhieu,
+      trangThai: kiemTraTrangThai(dong),
     }));
   },
 
@@ -240,6 +258,27 @@ const suaChuaService = {
     };
     const { ma, isGuiLap } = await thucHienGhiSo(yeuCau, (gd) => ghiPhieu(gd, duLieu));
     return { phieu: await suaChuaService.layPhieu(ma), isGuiLap };
+  },
+
+  /**
+   * FN-02 · xacNhanHoanTat(): kết thúc lượt sửa, sau đó không lập thêm phiếu cho lượt này.
+   * @throws 404 KHONG_TIM_THAY_LUOT | 409 LUOT_DA_HOAN_TAT | 409 CHUA_CO_PHIEU
+   */
+  xacNhanHoanTat(nguoiDung, maTiepNhan) {
+    const yeuCau = {
+      maTK: nguoiDung.maTK,
+      thaoTac: 'HOAN_TAT_SUA_CHUA',
+      doiTuong: 'TIEP_NHAN_XE',
+      tomTat: { maTiepNhan },
+    };
+    return thucHienCapNhat(yeuCau, async (transaction) => {
+      const { trangThai } = await khoaLuotChuaHoanTat(transaction, maTiepNhan);
+      if (trangThai === 'ChoSua') {
+        throw taoLoiNghiepVu(409, 'CHUA_CO_PHIEU', 'Lượt này chưa có phiếu sửa chữa nào!');
+      }
+      await suaChuaRepo.themHoanTat(transaction, maTiepNhan, nguoiDung.maTK);
+      return { ma: maTiepNhan, giaTriTruoc: { trangThai }, giaTriSau: { trangThai: 'HoanTat' } };
+    });
   },
 };
 

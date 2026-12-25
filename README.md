@@ -39,10 +39,12 @@ cd quan-ly-gara-oto
 1. Mở **SQL Server Management Studio (SSMS)** và kết nối tới SQL Server 2022 trên máy.
 2. Mở file `database/01_init_schema.sql` và nhấn **Execute (F5)** để tạo cơ sở dữ liệu `QuanLyGaraOto`, 10 bảng nghiệp vụ, bảng tài khoản và dữ liệu ví dụ. **Lưu ý:** script này xóa cơ sở dữ liệu `QuanLyGaraOto` cũ nếu có.
 3. Mở file `database/02_seed_data.sql` và nhấn **Execute (F5)** để nâng danh mục lên 10 hiệu xe, 200 vật tư, 100 loại tiền công và bổ sung chứng từ mẫu tháng 10.
-4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-01, FN-02, FN-04, FN-06 ghi sổ được.
+4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), xác nhận hoàn tất lượt sửa (`HOAN_TAT_SUA_CHUA`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-01, FN-02, FN-04, FN-06 ghi sổ được.
 5. Mở file `database/04_tai_khoan_ung_dung.sql` và nhấn **Execute (F5)** để tạo tài khoản `gara_app` mà ứng dụng dùng để kết nối. Tài khoản này không xóa được dữ liệu và không sửa được nhật ký. SQL Server phải bật chế độ **SQL Server and Windows Authentication**.
 
 File `05_phuc_hoi.sql` chỉ dùng khi cần phục hồi, không chạy lúc cài đặt.
+
+Máy đã cài bản cũ chỉ cần chạy lại script 03 rồi 04, dữ liệu đang có được giữ nguyên.
 
 ### Bước 3: Cài đặt và chạy Backend (`server/`)
 ```bash

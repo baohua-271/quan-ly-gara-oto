@@ -32,7 +32,8 @@ export default function ManHinhPhieuSuaChua() {
     <div className="container-fluid py-4">
       <h4 className="fw-bold mb-1">Lập phiếu sửa chữa (FN-02 · BM2)</h4>
       <p className="text-muted d-print-none">
-        Tiền dòng = Số lượng × Đơn giá vật tư + Tiền công. Lưu phiếu sẽ cộng nợ của xe và trừ tồn kho.
+        Tiền dòng = Số lượng × Đơn giá vật tư + Tiền công. Lưu phiếu sẽ cộng nợ của xe và trừ tồn
+        kho.
         {!canLapPhieu && ' Bạn đang ở chế độ chỉ xem.'}
       </p>
       <ThongBao thongBao={manHinh.thongBao} />

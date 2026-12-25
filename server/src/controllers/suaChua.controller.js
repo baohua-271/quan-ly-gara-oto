@@ -1,12 +1,6 @@
 const suaChuaService = require('../services/suaChua.service');
 const { taoLoiNghiepVu } = require('../utils/taoLoi');
-const {
-  docMa,
-  docSoKhongAm,
-  docChuoi,
-  docNgay,
-  docKhoaYeuCau,
-} = require('../utils/kiemTraDauVao');
+const { docMa, docSoKhongAm, docChuoi, docNgay, docKhoaYeuCau } = require('../utils/kiemTraDauVao');
 
 const SO_DONG_TOI_DA = 100;
 const SO_LUONG_TOI_DA = 1000000;

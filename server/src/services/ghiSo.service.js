@@ -1,10 +1,6 @@
 const crypto = require('crypto');
 // Ba thao tác giao dịch và khóa yêu cầu không phụ thuộc nghiệp vụ, dùng chung với FN-04.
-const {
-  moGiaoDich,
-  khoaYeuCauDaXuLy,
-  ghiYeuCauDaXuLy,
-} = require('../repositories/thuTien.repo');
+const { moGiaoDich, khoaYeuCauDaXuLy, ghiYeuCauDaXuLy } = require('../repositories/thuTien.repo');
 const nhatKyRepo = require('../repositories/nhatKy.repo');
 const { taoLoiNghiepVu } = require('../utils/taoLoi');
 
@@ -13,7 +9,11 @@ const SQL_TRUNG_KHOA = [2601, 2627];
 
 const chuyenLoiSql = (err) => {
   if (err.statusCode) return err;
-  if (err.number === SQL_DEADLOCK || err.code === 'ETIMEOUT' || SQL_TRUNG_KHOA.includes(err.number)) {
+  if (
+    err.number === SQL_DEADLOCK ||
+    err.code === 'ETIMEOUT' ||
+    SQL_TRUNG_KHOA.includes(err.number)
+  ) {
     return taoLoiNghiepVu(
       409,
       'GIAO_DICH_XUNG_DOT',

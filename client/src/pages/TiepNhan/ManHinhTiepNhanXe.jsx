@@ -49,7 +49,9 @@ export default function ManHinhTiepNhanXe() {
           </div>
         </div>
       ) : (
-        <div className="text-muted">Chưa có dữ liệu của ngày này. Nếu chờ lâu, hãy tải lại trang.</div>
+        <div className="text-muted">
+          Chưa có dữ liệu của ngày này. Nếu chờ lâu, hãy tải lại trang.
+        </div>
       )}
     </div>
   );

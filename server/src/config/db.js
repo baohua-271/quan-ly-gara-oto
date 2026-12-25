@@ -1,5 +1,5 @@
-const sql = require("mssql");
-require("dotenv").config();
+const sql = require('mssql');
+require('dotenv').config();
 
 const dbConfig = {
   user: process.env.DB_USER,
@@ -15,11 +15,11 @@ const dbConfig = {
 const poolPromise = new sql.ConnectionPool(dbConfig)
   .connect()
   .then((pool) => {
-    console.log("✅ Đã kết nối thành công SQL Server 2022");
+    console.log('✅ Đã kết nối thành công SQL Server 2022');
     return pool;
   })
   .catch((err) => {
-    console.error("❌ Lỗi kết nối CSDL:", err);
+    console.error('❌ Lỗi kết nối CSDL:', err);
     throw err;
   });
 

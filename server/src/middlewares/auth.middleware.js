@@ -1,13 +1,11 @@
-const jwt = require("jsonwebtoken");
+const jwt = require('jsonwebtoken');
 
 // Kiểm tra đã đăng nhập (có JWT Token hợp lệ)
 const verifyToken = (req, res, next) => {
   const authHeader = req.headers.authorization;
-  const token = authHeader && authHeader.split(" ")[1];
+  const token = authHeader && authHeader.split(' ')[1];
   if (!token) {
-    return res
-      .status(401)
-      .json({ success: false, message: "Vui lòng đăng nhập!" });
+    return res.status(401).json({ success: false, message: 'Vui lòng đăng nhập!' });
   }
 
   try {
@@ -15,9 +13,7 @@ const verifyToken = (req, res, next) => {
     req.user = decoded; // Lưu { maTK, tenDangNhap, hoTen, vaiTro }
     next();
   } catch (err) {
-    return res
-      .status(401)
-      .json({ success: false, message: "Phiên đăng nhập hết hạn!" });
+    return res.status(401).json({ success: false, message: 'Phiên đăng nhập hết hạn!' });
   }
 };
 
@@ -26,7 +22,7 @@ const requireRole = (roles) => (req, res, next) => {
   if (!roles.includes(req.user.vaiTro)) {
     return res.status(403).json({
       success: false,
-      message: "Bạn không có quyền thực hiện chức năng này!",
+      message: 'Bạn không có quyền thực hiện chức năng này!',
     });
   }
   next();

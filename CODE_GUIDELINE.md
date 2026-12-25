@@ -9,39 +9,18 @@
 
 Thống nhất sử dụng tiếng Việt không dấu (hoặc tiếng Anh chuyên ngành ngắn gọn) theo đúng từ điển nghiệp vụ của gara để đồng bộ từ Database lên tới Giao diện.
 
-| Đối tượng            | Quy tắc viết | Lưu ý & Ví dụ chuẩn                            |
-| :------------------- | :----------- | :--------------------------------------------- |
-| **Biến (Variables)** | `camelCase`  | Danh từ rõ nghĩa, tránh viết tắt khó hiểu.<br> |
-
-✅ `bienSo`, `tongTien`, `soLuongTon`, `danhSachXe`<br>
-❌ `bs`, `tt`, `data1`, `arr` |
-
-| **Biến Boolean (Đúng/Sai)** | `camelCase` + tiền tố `is / has / can` |
-✅ `isLoading`, `isAuthenticated`, `hasDebt`, `canEdit`<br>
-❌ `loading`, `check`, `status` |
-
-| **Hàm / Phương thức** | `camelCase` + **Động từ đứng đầu** |
-✅ `layDanhSachXe()`, `taoPhieuSuaChua()`, `tinhThanhTien()`, `kiemTraTonKho()`<br>
-❌ `phieuSuaChua()`, `xuLy()` |
-
-| **Hằng số & Mã lỗi** | `UPPER_SNAKE_CASE` |
-✅ `MAX_CARS_EXCEEDED`, `API_BASE_URL`, `DEFAULT_PAGE_SIZE` (FN-03 = 20) |
-
-| **React Component & File UI** | `PascalCase` | Tên file trùng khớp 100% với tên Component bên trong.<br>
-✅ `MainLayout.jsx`, `CurrencyInput.jsx`, `PhieuSuaChua.jsx`<br>
-❌ `mainLayout.jsx`, `phieu_sua_chua.jsx` |
-
-| **File Backend (3-Layer)** | `camelCase` + hậu tố tầng |
-✅ `tiepNhan.routes.js`, `suaChua.controller.js`, `thuTien.service.js`, `xe.repo.js` |
-
-| **File API & Utils (Frontend)** | `camelCase` |
-✅ `axiosClient.js`, `tiepNhanApi.js`, `formatters.js` |
-
-| **Bảng & Cột Database (SQL)** | Bảng `UPPER_SNAKE_CASE`; cột `PascalCase` không dấu | Tên phải khớp tuyệt đối với `01_init_schema.sql`.<br>
-✅ Bảng: `HO_SO_XE`, `PHIEU_SUA_CHUA`; cột: `MaXe`, `BienSo`, `NgaySuaChua`, `TongTien` |
-
-| **Biến JSON (API Payload)** | `camelCase` | Tầng Repository/Service chịu trách nhiệm ánh xạ cột SQL sang JSON chuẩn `camelCase`.<br>
-✅ `{ "bienSo": "51G-123.45", "tongTien": 1500000 }` |
+| Đối tượng | Quy tắc viết | Nên viết | Không nên viết |
+| :--- | :--- | :--- | :--- |
+| Biến | `camelCase`, danh từ rõ nghĩa, không viết tắt | `bienSo`, `tongTien`, `soLuongTon`, `danhSachXe` | `bs`, `tt`, `data1`, `arr` |
+| Biến đúng/sai | `camelCase`, tiền tố `is`, `has` hoặc `can` | `isLoading`, `isDangLuu`, `hasDebt`, `canLapPhieu` | `loading`, `check`, `status` |
+| Hàm, phương thức | `camelCase`, động từ đứng đầu | `lapPhieuThu()`, `kiemTraTonKho()`, `tinhTongTien()` | `phieuSuaChua()`, `xuLy()` |
+| Hằng số, mã lỗi | `UPPER_SNAKE_CASE` | `DEFAULT_PAGE_SIZE`, `KHONG_DU_TON_KHO` | `pageSize`, `loi1` |
+| React component và file giao diện | `PascalCase`, tên file trùng tên component | `MainLayout.jsx`, `FormPhieuSua.jsx` | `mainLayout.jsx`, `phieu_sua_chua.jsx` |
+| Hook dùng riêng | `camelCase`, tiền tố `use` | `useSuaChua.js`, `useGhiSo.js` | `SuaChuaHook.js` |
+| File backend | `camelCase` kèm hậu tố tầng | `tiepNhan.routes.js`, `suaChua.controller.js`, `thuTien.service.js`, `traCuu.repo.js` | `ThuTien.js` |
+| File API và tiện ích ở frontend | `camelCase` | `axiosClient.js`, `tiepNhanApi.js`, `formatters.js` | `AxiosClient.js` |
+| Bảng, cột CSDL | Bảng `UPPER_SNAKE_CASE`, cột `PascalCase` không dấu, khớp `01_init_schema.sql` | `HO_SO_XE`, `PHIEU_SUA_CHUA`; `MaXe`, `NgaySuaChua` | `hoSoXe`, `ma_xe` |
+| Trường JSON của API | `camelCase`; tầng Repository hoặc Service ánh xạ từ cột SQL | `{ "bienSo": "51G-123.45", "tongTien": 1500000 }` | `{ "BienSo": "..." }` |
 
 ---
 
@@ -51,47 +30,34 @@ Dự án tổ chức theo mô hình **Monorepo** (1 Repository chung trên GitHu
 
 ```text
 quan-ly-gara-oto/
-│
-├── database/                         # Kịch bản SQL Server 2022
-│   ├── 01_init_schema.sql            # Tạo DB, 10 bảng, PK/FK, ràng buộc
-│   ├── 02_seed_data.sql              # Dữ liệu mẫu (Tài khoản, Hiệu xe, Vật tư...)
-│   └── README_DB.md                  # Hướng dẫn chạy script & chuỗi kết nối
-│
-├── server/                           # BACKEND (Node.js + Express - 3-Layer)
+├── database/                  # Script SQL Server 2022
+│   ├── 01_init_schema.sql     # Tạo CSDL, 10 bảng nghiệp vụ, bảng tài khoản, ràng buộc
+│   ├── 02_seed_data.sql       # Dữ liệu mẫu
+│   └── 03_bang_ky_thuat.sql   # Bảng chống gửi lặp, nhật ký, chỉ mục
+├── server/                    # Backend: Node.js + Express, 3-Layer
 │   ├── src/
-│   │   ├── config/                   # Cấu hình DB (db.js) & biến môi trường (env.js)
-│   │   ├── middlewares/              # auth.middleware.js (JWT: TiepNhan, KyThuat, ThuNgan, QuanLy), error.middleware.js
-│   │   ├── routes/                   # Khai báo URL Endpoints (/api/v1/...), gắn middleware và controller
-│   │   ├── controllers/              # Control: nhận Request, validate đầu vào và trả Response
-│   │   ├── services/                 # Control: xử lý logic và quy tắc nghiệp vụ
-│   │   ├── repositories/             # Entity: truy vấn SQL Server và thao tác dữ liệu/Transaction
-│   │   ├── utils/                    # Hàm tiện ích (format ngày, tạo mã lỗi chuẩn)
-│   │   └── app.js                    # Khởi tạo Express & gắn middlewares
-│   ├── server.js                     # Entry point lắng nghe Port
-│   ├── .env.example                  # Mẫu cấu hình biến môi trường (đẩy lên Git)
-│   ├── .gitignore                    # Chặn node_modules, .env
-│   └── package.json
-│
-├── client/                           # FRONTEND (ReactJS + Vite + Bootstrap 5)
-│   ├── public/                       # Tài nguyên tĩnh (favicon, logo)
+│   │   ├── config/            # Kết nối CSDL
+│   │   ├── middlewares/       # Xác thực JWT, kiểm tra vai trò
+│   │   ├── routes/            # Khai báo endpoint /api/v1/...
+│   │   ├── controllers/       # Nhận request, kiểm tra đầu vào, trả response
+│   │   ├── services/          # Quy tắc nghiệp vụ
+│   │   ├── repositories/      # Truy vấn SQL Server
+│   │   └── utils/             # Hàm dùng chung
+│   ├── tests/                 # Kiểm thử tự động
+│   ├── server.js              # Điểm khởi chạy
+│   └── .env.example
+├── client/                    # Frontend: React + Vite + Bootstrap 5
 │   ├── src/
-│   │   ├── api/                      # axiosClient.js & các file gọi API theo chức năng
-│   │   ├── components/
-│   │   │   ├── layout/               # MainLayout.jsx, Header.jsx, Sidebar.jsx, Footer.jsx
-│   │   │   └── common/               # ProtectedRoute, DataTable, ConfirmModal, ToastAlert, CurrencyInput
-│   │   ├── context/                  # AuthContext.jsx (lưu thông tin user & vai trò)
-│   │   ├── pages/                    # Các màn hình (Login, Dashboard, TiepNhanXe, PhieuSuaChua...)
-│   │   ├── routes/                   # AppRoutes.jsx (định tuyến & phân quyền route)
-│   │   ├── utils/                    # formatters.js (định dạng tiền tệ VND, ngày tháng)
-│   │   ├── App.jsx
-│   │   └── main.jsx                  # Import CSS Bootstrap 5
-│   ├── .env.example
-│   ├── .gitignore
-│   └── package.json
-│
-├── docs/                             # Postman Collection & tài liệu kỹ thuật
-├── CODE_GUIDELINE.md                 # Tài liệu quy tắc lập trình này
-└── README.md                         # Hướng dẫn cài đặt & chạy dự án
+│   │   ├── api/               # axiosClient.js và các file gọi API
+│   │   ├── components/        # layout/ và common/
+│   │   ├── pages/             # Mỗi chức năng một thư mục
+│   │   ├── utils/             # Định dạng tiền, ngày; hook dùng chung
+│   │   ├── App.jsx            # Định tuyến và phân quyền màn hình
+│   │   └── main.jsx
+│   └── .env.example
+├── docs/                      # API, hướng dẫn sử dụng, kiểm thử, design-to-code, nhật ký AI
+├── CODE_GUIDELINE.md
+└── README.md
 ```
 
 ### 2.1. Ánh xạ BCE ↔ 3-Layer (Bắt buộc thống nhất cách gọi)
@@ -138,7 +104,7 @@ Trong Spec, kiến trúc được gọi theo BCE (**Boundary – Control – Ent
 4.  **Giới hạn độ dài:** Mỗi hàm chỉ làm một nhiệm vụ duy nhất (không quá 40–50 dòng). Nếu dài hơn phải tách thành hàm phụ.
 5.  **Xử lý lỗi (Error Handling):**
     - **Backend:** Mọi hàm `async` ở Controller phải bọc `try { ... } catch (err) { next(err); }`. Tại `Service`, lỗi nghiệp vụ phải gắn kèm `statusCode` và `errorCode` đúng theo API Contract. Các nghiệp vụ ghi nhiều bảng FN-01, FN-02, FN-04 và FN-06 bắt buộc dùng `sql.Transaction`.
-    - **Frontend:** Mọi lời gọi API đều phải có `try/catch` để bắt lỗi và hiển thị thông báo tiếng Việt thân thiện qua `ToastAlert` (không dùng `alert()` mặc định của trình duyệt).
+    - **Frontend:** Mọi lời gọi API đều phải có `try/catch` để bắt lỗi và hiển thị thông báo tiếng Việt thân thiện qua component `ThongBao` (không dùng `alert()` mặc định của trình duyệt).
 6.  **Dọn dẹp code thừa:** Xóa hết `console.log()` dùng để debug và các biến/import không sử dụng trước khi tạo Pull Request.
 
 ---
@@ -191,12 +157,11 @@ Viết ngắn gọn, không dấu (hoặc tiếng Anh), bắt đầu bằng ti�
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "files.eol": "
-"
+  "files.eol": "\n"
 }
 ```
 
-### 5.2. Quy tắc ESLint bắt buộc (`.eslintrc.cjs` hoặc `eslint.config.js`)
+### 5.2. Quy tắc ESLint bắt buộc (`client/eslint.config.js`)
 
 - `no-unused-vars`: **Báo lỗi (Error)** nếu khai báo biến hoặc `import` thư viện nhưng không sử dụng.
 - `no-var`: **Báo lỗi (Error)** nếu dùng từ khóa `var` (bắt buộc dùng `const` hoặc `let`).
@@ -209,11 +174,11 @@ Viết ngắn gọn, không dấu (hoặc tiếng Anh), bắt đầu bằng ti�
 
 | Thành phần             | Quy tắc chuẩn                                                                                                                             | Ví dụ áp dụng trong dự án                                                                                   |
 | :--------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
-| **URL API Endpoint**   | `kebab-case`, danh từ không dấu, không chứa động từ (`get`, `create`, `delete`) vì đã có HTTP Method (`GET`, `POST`, `DELETE`) đảm nhiệm. | ✅ `POST /api/v1/phieu-sua-chua`<br>✅ `GET /api/v1/bao-cao/doanh-thu`<br>❌ `POST /api/v1/taoPhieuSuaChua` |
-| **Query Parameters**   | `camelCase`                                                                                                                               | ✅ `/api/v1/tra-cuu/xe?maHieuXe=1&conNo=true`                                                               |
-| **Khóa chính SQL**     | `PK_<TenBang>`                                                                                                                            | ✅ `PK_HO_SO_XE`, `PK_PHIEU_SUA_CHUA`                                                                       |
-| **Khóa ngoại SQL**     | `FK_<BangCon>_<BangCha>`                                                                                                                  | ✅ `FK_TIEP_NHAN_XE_HO_SO_XE`, `FK_CT_PHIEU_SUA_CHUA_VAT_TU_PHU_TUNG`                                        |
-| **Ràng buộc kiểm tra** | `CK_<TenBang>_<TenCot>`                                                                                                                   | ✅ `CK_HO_SO_XE_TienNo` (`TienNo >= 0`)                                                                      |
+| **URL API Endpoint**   | `kebab-case`, danh từ không dấu, không chứa động từ (`get`, `create`, `delete`) vì đã có HTTP Method (`GET`, `POST`, `DELETE`) đảm nhiệm. | `POST /api/v1/phieu-sua-chua`<br>`GET /api/v1/bao-cao/doanh-thu`<br>Không dùng: `POST /api/v1/taoPhieuSuaChua` |
+| **Query Parameters**   | `camelCase`                                                                                                                               | `/api/v1/tra-cuu/xe?maHieuXe=1&conNo=true`                                                               |
+| **Khóa chính SQL**     | `PK_<TenBang>`                                                                                                                            | `PK_HO_SO_XE`, `PK_PHIEU_SUA_CHUA`                                                                       |
+| **Khóa ngoại SQL**     | `FK_<BangCon>_<BangCha>`                                                                                                                  | `FK_TIEP_NHAN_XE_HO_SO_XE`, `FK_CT_PHIEU_SUA_CHUA_VAT_TU_PHU_TUNG`                                        |
+| **Ràng buộc kiểm tra** | `CK_<TenBang>_<TenCot>`                                                                                                                   | `CK_HO_SO_XE_TienNo` (`TienNo >= 0`)                                                                      |
 
 
 ### 6.1. Danh mục 10 bảng CSDL chuẩn Spec (70 cột)

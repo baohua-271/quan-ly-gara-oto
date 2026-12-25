@@ -71,14 +71,29 @@ test('TC-FN02-02 · hai dòng cần 2 và 3 cùng mã, kho có 4 → chặn', ()
 });
 
 test('TC-FN02-03 · gom vật tư theo mã tăng dần để khóa đúng thứ tự', () => {
-  const tong = suaChua.gomSoLuongVatTu([dong({ maVatTu: 9 }), dong({ maVatTu: 2 }), dong({ maVatTu: 9 })]);
-  assert.deepEqual([...tong], [[2, 2], [9, 4]]);
+  const tong = suaChua.gomSoLuongVatTu([
+    dong({ maVatTu: 9 }),
+    dong({ maVatTu: 2 }),
+    dong({ maVatTu: 9 }),
+  ]);
+  assert.deepEqual(
+    [...tong],
+    [
+      [2, 2],
+      [9, 4],
+    ]
+  );
 });
 
 test('TC-FN02-04 · vật tư ngừng dùng hoặc ngày sửa trước ngày chốt tồn → từ chối', () => {
   const tong = new Map([[1, 1]]);
   assert.throws(
-    () => suaChua.kiemTraTonKho(tong, new Map([[1, vatTu({ TrangThaiHoatDong: false })]]), '2026-11-10'),
+    () =>
+      suaChua.kiemTraTonKho(
+        tong,
+        new Map([[1, vatTu({ TrangThaiHoatDong: false })]]),
+        '2026-11-10'
+      ),
     loi('DANH_MUC_KHONG_HOP_LE')
   );
   assert.throws(
@@ -88,7 +103,11 @@ test('TC-FN02-04 · vật tư ngừng dùng hoặc ngày sửa trước ngày ch
 });
 
 test('TC-FN02-05 · giá vật tư hoặc tiền công đã đổi → yêu cầu xác nhận lại', () => {
-  const tienCong = { TenLoaiTienCong: 'Thay bugi', DonGiaTienCong: '60000', TrangThaiHoatDong: true };
+  const tienCong = {
+    TenLoaiTienCong: 'Thay bugi',
+    DonGiaTienCong: '60000',
+    TrangThaiHoatDong: true,
+  };
   const kiemTra = (giaVatTu, giaCong) =>
     suaChua.kiemTraGia(
       [dong()],

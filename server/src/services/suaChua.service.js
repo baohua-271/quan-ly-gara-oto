@@ -200,7 +200,8 @@ const suaChuaService = {
 
   async layPhieu(maPhieu) {
     const ketQua = await suaChuaRepo.layPhieuTheoMa(maPhieu);
-    if (!ketQua) throw taoLoiNghiepVu(404, 'KHONG_TIM_THAY_PHIEU', 'Không tìm thấy phiếu sửa chữa!');
+    if (!ketQua)
+      throw taoLoiNghiepVu(404, 'KHONG_TIM_THAY_PHIEU', 'Không tìm thấy phiếu sửa chữa!');
     const { phieu, chiTiet } = ketQua;
     return {
       maPhieuSuaChua: Number(phieu.MaPhieuSuaChua),

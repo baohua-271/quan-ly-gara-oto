@@ -57,7 +57,13 @@ export default function FormTiepNhan({
         </div>
         <TruongNhap nhan="Tên chủ xe" maxLength={100} required {...taoThuocTinh('tenChuXe')} />
         <TruongNhap nhan="Điện thoại" maxLength={20} required {...taoThuocTinh('dienThoai')} />
-        <TruongNhap nhan="Địa chỉ" cot="col-12" maxLength={255} required {...taoThuocTinh('diaChi')} />
+        <TruongNhap
+          nhan="Địa chỉ"
+          cot="col-12"
+          maxLength={255}
+          required
+          {...taoThuocTinh('diaChi')}
+        />
         <TruongNhap nhan="Email" type="email" maxLength={254} {...taoThuocTinh('email')} />
         <TruongNhap nhan="Ghi chú" maxLength={500} {...taoThuocTinh('ghiChu')} />
         <div className="col-12">

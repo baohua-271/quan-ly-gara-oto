@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import quyDinhApi from '../../api/quyDinhApi';
+import quanLyDanhMucApi from '../../api/quanLyDanhMucApi';
 import ThongBao from '../../components/common/ThongBao';
 import BangKetQua from './BangKetQua';
 import FormTraCuu from './FormTraCuu';
@@ -11,8 +11,8 @@ export default function ManHinhTraCuuXe() {
   const { ketQua, loi, isDangTai, timXe, chuyenTrang } = useTraCuu();
 
   useEffect(() => {
-    quyDinhApi
-      .getAll()
+    quanLyDanhMucApi
+      .layTatCa()
       .then((res) => setHieuXe(res.data.hieuXe.map((h) => ({ ma: h.MaHieuXe, ten: h.TenHieuXe }))))
       .catch(() => setHieuXe([]));
   }, []);

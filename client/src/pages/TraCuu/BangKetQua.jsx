@@ -1,28 +1,5 @@
+import PhanTrang from '../../components/common/PhanTrang';
 import { dinhDangTien } from '../../utils/formatters';
-
-const PhanTrang = ({ trang, tongTrang, isDangTai, onChuyenTrang }) => (
-  <div className="d-flex justify-content-end align-items-center gap-2">
-    <button
-      type="button"
-      className="btn btn-sm btn-outline-secondary"
-      disabled={isDangTai || trang <= 1}
-      onClick={() => onChuyenTrang(trang - 1)}
-    >
-      Trang trước
-    </button>
-    <span>
-      Trang {trang} / {tongTrang}
-    </span>
-    <button
-      type="button"
-      className="btn btn-sm btn-outline-secondary"
-      disabled={isDangTai || trang >= tongTrang}
-      onClick={() => onChuyenTrang(trang + 1)}
-    >
-      Trang sau
-    </button>
-  </div>
-);
 
 /** Bảng BM3 đúng năm cột: STT, biển số, hiệu xe, chủ xe, tiền nợ. */
 export default function BangKetQua({ ketQua, isDangTai, onChuyenTrang }) {

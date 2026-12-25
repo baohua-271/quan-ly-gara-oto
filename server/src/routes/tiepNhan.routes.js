@@ -8,7 +8,7 @@ const router = express.Router();
 const xem = requireRole(['TiepNhan', 'QuanLy']);
 
 router.get('/', verifyToken, xem, tiepNhanController.layThongTinNgay);
-router.get('/xe', verifyToken, xem, tiepNhanController.timXe);
+router.get('/xe', verifyToken, xem, tiepNhanController.timHoSoTheoBienSo);
 router.post('/', verifyToken, requireRole(['TiepNhan']), tiepNhanController.tiepNhanXe);
 
 module.exports = router;

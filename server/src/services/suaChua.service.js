@@ -101,6 +101,14 @@ const khoaVaKiemTraDanhMuc = async (transaction, { chiTiet, ngaySuaChua }) => {
   return tongSoLuong;
 };
 
+/** Cộng tiền phiếu vào nợ của xe và trừ tồn từng vật tư, theo thứ tự mã đã khóa. */
+const capNhatCongNoVaTonKho = async (transaction, { maXe, tongTien, tongSoLuong }) => {
+  await suaChuaRepo.congNo(transaction, maXe, tongTien);
+  for (const [maVatTu, soLuong] of tongSoLuong) {
+    await suaChuaRepo.capNhatTonKho(transaction, maVatTu, -soLuong);
+  }
+};
+
 const ghiPhieu = async (transaction, duLieu) => {
   const luot = await suaChuaRepo.khoaXeTheoLuot(transaction, duLieu.maTiepNhan);
   if (!luot) throw taoLoiNghiepVu(404, 'KHONG_TIM_THAY_LUOT', 'Không tìm thấy lượt tiếp nhận!');
@@ -121,10 +129,7 @@ const ghiPhieu = async (transaction, duLieu) => {
     tongTien,
   });
   for (const dong of duLieu.chiTiet) await suaChuaRepo.themChiTiet(transaction, ma, dong);
-  await suaChuaRepo.congNo(transaction, luot.MaXe, tongTien);
-  for (const [maVatTu, soLuong] of tongSoLuong) {
-    await suaChuaRepo.truTon(transaction, maVatTu, soLuong);
-  }
+  await capNhatCongNoVaTonKho(transaction, { maXe: luot.MaXe, tongTien, tongSoLuong });
   return {
     ma,
     giaTriTruoc: { maXe: Number(luot.MaXe), tienNo: noTruoc },

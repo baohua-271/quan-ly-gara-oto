@@ -49,7 +49,7 @@ export default function useTiepNhan() {
   const timHoSo = async () => {
     if (!form.bienSo.trim()) return;
     try {
-      const { data: xe } = await tiepNhanApi.timXe(form.bienSo);
+      const { data: xe } = await tiepNhanApi.timHoSoTheoBienSo(form.bienSo);
       setHoSoCu(xe);
       if (!xe) return;
       setForm((cu) => ({

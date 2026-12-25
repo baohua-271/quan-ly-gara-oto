@@ -3,8 +3,12 @@ const { layKhoaSoKhopBienSo } = require('../utils/bienSo');
 
 const DEFAULT_PAGE_SIZE = 20;
 
+/** Nợ hiện tại đọc thẳng từ hồ sơ xe, không cộng lại từ phiếu. */
+const layCongNoHienTai = (hoSoXe) => Number(hoSoXe.TienNo);
+
 const traCuuService = {
   DEFAULT_PAGE_SIZE,
+  layCongNoHienTai,
 
   /** FN-03 · traCuuXe(): chỉ đọc; luôn 20 dòng/trang, client không đổi được cỡ trang. */
   async traCuuXe({ bienSo, maHieuXe, tenChuXe, conNo, trang }) {
@@ -27,7 +31,7 @@ const traCuuService = {
         bienSo: dong.BienSo,
         tenHieuXe: dong.TenHieuXe,
         tenChuXe: dong.TenChuXe,
-        tienNo: Number(dong.TienNo),
+        tienNo: layCongNoHienTai(dong),
       })),
     };
   },

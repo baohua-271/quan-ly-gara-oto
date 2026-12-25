@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axiosClient from '../../api/axiosClient';
+import phienApi from '../../api/phienApi';
+import { luuNguoiDung } from '../../utils/phien';
 
 export default function Login() {
   const [tenDangNhap, setTenDangNhap] = useState('');
@@ -12,12 +13,8 @@ export default function Login() {
     e.preventDefault();
     setLoi('');
     try {
-      const res = await axiosClient.post('/auth/login', {
-        tenDangNhap,
-        matKhau,
-      });
-      localStorage.setItem('token', res.data.token);
-      localStorage.setItem('user', JSON.stringify(res.data.user));
+      const res = await phienApi.dangNhap({ tenDangNhap, matKhau });
+      luuNguoiDung(res.data.user);
       navigate('/');
     } catch (err) {
       setLoi(err.message || 'Đăng nhập thất bại!');

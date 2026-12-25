@@ -1,7 +1,7 @@
 # API Contract · FN-04 Lập phiếu thu tiền & FN-05 Báo cáo tháng
 
 **Người phụ trách:** Phạm Võ Khánh Hà (23520414) · CV-11, CV-12
-**Base URL:** `http://localhost:5000/api/v1` · **Header bắt buộc:** `Authorization: Bearer <JWT>`
+**Base URL:** `http://localhost:5000/api/v1` · **Phiên:** cookie `gara_phien` (HttpOnly) do `POST /auth/login` đặt
 
 Mọi phản hồi theo khuôn chung:
 

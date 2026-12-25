@@ -59,7 +59,7 @@ const tiepNhanRepo = {
     return result.recordset[0] || null;
   },
 
-  async timXeTheoBienSo(khoaSoKhop) {
+  async timHoSoTheoBienSo(khoaSoKhop) {
     const request = await taoRequest();
     const result = await request.input('KhoaSoKhop', sql.VarChar(20), khoaSoKhop).query(`
       SELECT ${COT_XE}
@@ -124,7 +124,7 @@ const tiepNhanRepo = {
   },
 
   /** Cập nhật thông tin liên hệ của hồ sơ cũ. Không đụng tới biển số và công nợ. */
-  async capNhatHoSoXe(transaction, maXe, xe) {
+  async capNhatThongTinChuXe(transaction, maXe, xe) {
     const request = ganThongTinXe(await taoRequest(transaction), xe);
     await request.input('MaXe', sql.BigInt, maXe).query(`
       UPDATE HO_SO_XE

@@ -1,13 +1,25 @@
+import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import phienApi from '../../api/phienApi';
+import ThongBao from '../common/ThongBao';
+import { VAI_TRO } from '../../utils/formatters';
+import { layNguoiDung, xoaNguoiDung } from '../../utils/phien';
 
 export default function MainLayout({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user = layNguoiDung();
+  const [loiDangXuat, setLoiDangXuat] = useState('');
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+  const handleLogout = async () => {
+    try {
+      await phienApi.dangXuat();
+    } catch {
+      // JavaScript không xóa được cookie HttpOnly nên phải báo khi máy chủ chưa xóa.
+      setLoiDangXuat('Chưa đăng xuất được vì mất kết nối. Vui lòng thử lại!');
+      return;
+    }
+    xoaNguoiDung();
     navigate('/login');
   };
 
@@ -35,15 +47,9 @@ export default function MainLayout({ children }) {
     },
     { path: '/bao-cao', label: '5. Báo cáo tháng', roles: ['QuanLy'] },
     { path: '/quy-dinh', label: '6. Danh mục & Quy định', roles: ['QuanLy'] },
+    { path: '/tai-khoan', label: 'Tài khoản', roles: ['QuanLy'] },
+    { path: '/nhat-ky', label: 'Nhật ký kiểm toán', roles: ['QuanLy'] },
   ];
-
-  // Tên hiển thị tiếng Việt cho từng vai trò
-  const roleLabels = {
-    TiepNhan: 'Nhân viên Tiếp nhận',
-    KyThuat: 'Nhân viên Kỹ thuật',
-    ThuNgan: 'Thu ngân',
-    QuanLy: 'Quản lý',
-  };
 
   return (
     <div className="d-flex flex-column min-vh-100">
@@ -53,15 +59,15 @@ export default function MainLayout({ children }) {
         <div className="d-flex align-items-center text-white gap-3">
           <span>
             Xin chào, <strong>{user.hoTen}</strong>{' '}
-            <span className="badge bg-info text-dark">
-              {roleLabels[user.vaiTro] || user.vaiTro}
-            </span>
+            <span className="badge bg-info text-dark">{VAI_TRO[user.vaiTro] || user.vaiTro}</span>
           </span>
           <button onClick={handleLogout} className="btn btn-sm btn-outline-light">
             Đăng xuất
           </button>
         </div>
       </nav>
+
+      <ThongBao thongBao={{ type: 'danger', text: loiDangXuat }} />
 
       {/* Body: Sidebar + Main Content */}
       <div className="d-flex flex-grow-1">

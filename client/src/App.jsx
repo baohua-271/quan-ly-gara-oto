@@ -1,18 +1,20 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from './components/layout/MainLayout';
 import Login from './pages/Login/Login';
-import ManHinhDanhMuc from './pages/ThayDoiQuyDinh/ManHinhDanhMuc';
+import ManHinhQuanLyDanhMuc from './pages/QuanLyDanhMuc/ManHinhQuanLyDanhMuc';
+import ManHinhTaiKhoan from './pages/TaiKhoan/ManHinhTaiKhoan';
+import ManHinhNhatKy from './pages/NhatKy/ManHinhNhatKy';
 import ManHinhPhieuThuTien from './pages/ThuTien/ManHinhPhieuThuTien';
 import ManHinhBaoCaoThang from './pages/BaoCao/ManHinhBaoCaoThang';
 import ManHinhTiepNhanXe from './pages/TiepNhan/ManHinhTiepNhanXe';
 import ManHinhPhieuSuaChua from './pages/SuaChua/ManHinhPhieuSuaChua';
 import ManHinhTraCuuXe from './pages/TraCuu/ManHinhTraCuuXe';
+import { layNguoiDung } from './utils/phien';
 
 function ProtectedRoute({ children, allowedRoles }) {
-  const token = localStorage.getItem('token');
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user = layNguoiDung();
 
-  if (!token) return <Navigate to="/login" replace />;
+  if (!user.vaiTro) return <Navigate to="/login" replace />;
   if (allowedRoles && !allowedRoles.includes(user.vaiTro)) {
     return (
       <MainLayout>
@@ -29,7 +31,7 @@ function ProtectedRoute({ children, allowedRoles }) {
 
 // Tự động điều hướng về đúng trang đầu tiên của từng vai trò sau khi đăng nhập
 function DefaultRedirect() {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user = layNguoiDung();
   const homeByRole = {
     TiepNhan: '/tiep-nhan',
     KyThuat: '/sua-chua',
@@ -90,7 +92,23 @@ export default function App() {
           path="/quy-dinh"
           element={
             <ProtectedRoute allowedRoles={['QuanLy']}>
-              <ManHinhDanhMuc />
+              <ManHinhQuanLyDanhMuc />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/tai-khoan"
+          element={
+            <ProtectedRoute allowedRoles={['QuanLy']}>
+              <ManHinhTaiKhoan />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/nhat-ky"
+          element={
+            <ProtectedRoute allowedRoles={['QuanLy']}>
+              <ManHinhNhatKy />
             </ProtectedRoute>
           }
         />

@@ -1,4 +1,5 @@
 const tiepNhanService = require('../services/tiepNhan.service');
+const { docHoacTuChoi } = require('../services/ghiSo.service');
 const { taoLoiNghiepVu } = require('../utils/taoLoi');
 const { layNgayHomNay } = require('../utils/ngayNghiepVu');
 const { layKhoaSoKhopBienSo } = require('../utils/bienSo');
@@ -47,9 +48,12 @@ const tiepNhanController = {
   },
 
   // GET /api/v1/tiep-nhan/xe?bienSo=51A-123.45 (data = null khi chưa có hồ sơ)
-  async timXe(req, res, next) {
+  async timHoSoTheoBienSo(req, res, next) {
     try {
-      res.json({ success: true, data: await tiepNhanService.timXe(docBienSo(req.query.bienSo)) });
+      res.json({
+        success: true,
+        data: await tiepNhanService.timHoSoTheoBienSo(docBienSo(req.query.bienSo)),
+      });
     } catch (err) {
       next(err);
     }
@@ -59,12 +63,18 @@ const tiepNhanController = {
   async tiepNhanXe(req, res, next) {
     try {
       const body = req.body || {};
-      const duLieu = {
+      const yeuCau = {
+        maTK: req.user.maTK,
+        thaoTac: 'TIEP_NHAN_XE',
+        doiTuong: 'TIEP_NHAN_XE',
+        tomTat: { bienSo: body.bienSo, ngayTiepNhan: body.ngayTiepNhan },
+      };
+      const duLieu = await docHoacTuChoi(yeuCau, () => ({
         khoaYeuCau: docKhoaYeuCau(body.khoaYeuCau),
         ngayTiepNhan: docNgay(body.ngayTiepNhan, 'Ngày tiếp nhận'),
         ghiChu: docChuoi(body.ghiChu, 'Ghi chú', { toiDa: 500 }),
         xe: docThongTinXe(body),
-      };
+      }));
       const { luot, isGuiLap } = await tiepNhanService.tiepNhanXe(req.user, duLieu);
       res.status(isGuiLap ? 200 : 201).json({
         success: true,

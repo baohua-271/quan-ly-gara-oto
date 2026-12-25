@@ -17,4 +17,28 @@ Do AI (Claude Code) chạy ngày 25/12/2026. Kết quả 12/12 đạt **sau khi 
 | E2E-06-11 | Giới hạn xe mỗi ngày bằng −1 | Từ chối | Đạt | Đạt |
 | E2E-06-12 | Đăng nhập thiếu mật khẩu | 400 | Đạt | Lỗi: 500 |
 
-**Còn tồn tại:** đổi trạng thái một mã không có vẫn báo thành công; nhập kho chưa chống gửi lặp; đăng nhập sai nhiều lần chưa bị khóa tạm.
+## Bổ sung sau đợt sửa theo Spec
+
+Do AI (Claude Code) chạy ngày 25/12/2026 trên SQL Server 2022, ứng dụng kết nối bằng `gara_app`. Kết quả 13/13 đạt; 12 ca ở trên chạy lại vẫn đạt.
+
+| Mã | Tình huống | Kết quả |
+| - | - | - |
+| E2E-PH-01 | Cookie có Secure, HttpOnly, SameSite=Strict; JavaScript và phản hồi API không có mã phiên | Đạt |
+| E2E-PH-02 | Gửi mã phiên qua header bị từ chối; đăng xuất xóa cookie | Đạt |
+| E2E-06-13 | Hai quản lý cùng sửa tham số, người lưu sau bị chặn và thấy giá trị mới | Đạt |
+| E2E-06-14 | 8 yêu cầu đồng thời cùng phiên bản: 1 thành công, 7 bị từ chối | Đạt |
+| E2E-06-15 | Thêm, sửa tên, sửa giá, ngừng dùng; nhật ký có giá trị trước và sau | Đạt |
+| E2E-06-16 | 4 yêu cầu nhập kho cùng khóa: tồn cộng một lần | Đạt |
+| E2E-06-17 | Nhập kho mất phản hồi, bấm lại: tồn cộng một lần | Đạt |
+| E2E-NK-01 | FN-01, FN-02, FN-06 sai định dạng và thao tác trái quyền đều có nhật ký | Đạt |
+| E2E-NK-02 | Lọc và phân trang nhật ký; không có API sửa, xóa | Đạt |
+| E2E-TK-01 | Thêm tài khoản, đặt lại mật khẩu, khóa có hiệu lực ngay; nhật ký không chứa mật khẩu | Đạt |
+| E2E-TK-02 | Không tự khóa, không trùng tên, mật khẩu từ 8 ký tự, vai trò khác nhận 403 | Đạt |
+| E2E-QT-01 | `gara_app` không sửa, xóa được nhật ký và không xóa được dữ liệu | Đạt |
+| E2E-UI-02 | Không có lỗi JavaScript | Đạt |
+
+**Sao lưu, phục hồi:** máy chủ tự tạo tệp `.bak` khi khởi động lần đầu. Phục hồi ra CSDL riêng mất 2 giây, đủ 200 vật tư, 100 tiền công, 4 tài khoản, 3 phiếu sửa. Chế độ ghi đè cũng đạt.
+
+**HTTPS:** chạy với chứng chỉ tự ký; giao diện và API trả 200 qua HTTPS, HTTP thường bị từ chối.
+
+**Còn tồn tại:** đăng nhập sai nhiều lần chưa bị khóa tạm.

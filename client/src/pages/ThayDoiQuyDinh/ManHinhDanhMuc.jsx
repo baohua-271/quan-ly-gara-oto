@@ -36,6 +36,11 @@ export default function ManHinhDanhMuc() {
   });
   const [thongBao, setThongBao] = useState({ type: "", text: "" });
 
+  const hienThongBao = (type, text) => {
+    setThongBao({ type, text });
+    setTimeout(() => setThongBao({ type: "", text: "" }), 4000);
+  };
+
   const loadData = async () => {
     try {
       const res = await quyDinhApi.getAll();
@@ -49,14 +54,12 @@ export default function ManHinhDanhMuc() {
     }
   };
 
+  // Chỉ tải một lần khi mở màn hình; các thao tác lưu tự gọi lại loadData.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const hienThongBao = (type, text) => {
-    setThongBao({ type, text });
-    setTimeout(() => setThongBao({ type: "", text: "" }), 4000);
-  };
 
   const handleCapNhatQD1 = async (e) => {
     e.preventDefault();

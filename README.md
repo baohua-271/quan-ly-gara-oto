@@ -17,7 +17,7 @@
 
 ```text
 quan-ly-gara-oto/
-├── database/          # Kịch bản khởi tạo bảng (01_init_schema.sql) và dữ liệu mẫu (02_seed_data.sql)
+├── database/          # Script tạo bảng (01), dữ liệu mẫu bổ sung (02), bảng kỹ thuật và chỉ mục (03)
 ├── server/            # Mã nguồn Backend (Node.js + Express theo mô hình 3-Layer)
 ├── client/            # Mã nguồn Frontend (ReactJS + Vite + Bootstrap 5)
 ├── docs/              # Tài liệu API Contract, Postman Collection
@@ -31,15 +31,15 @@ quan-ly-gara-oto/
 
 ### Bước 1: Tải mã nguồn về máy
 ```bash
-git clone [<LINK_REPO_GITHUB_CUA_NHOM>](https://github.com/baohua-271/quan-ly-gara-oto.git)
+git clone https://github.com/baohua-271/quan-ly-gara-oto.git
 cd quan-ly-gara-oto
 ```
 
 ### Bước 2: Khởi tạo Cơ sở dữ liệu (SQL Server 2022)
 1. Mở **SQL Server Management Studio (SSMS)** và kết nối tới SQL Server 2022 trên máy.
-2. Mở file `database/01_init_schema.sql` và nhấn **Execute (F5)** để tạo cơ sở dữ liệu `QuanLyGaraOto` cùng 10 bảng nghiệp vụ.
-3. Mở file `database/02_seed_data.sql` và nhấn **Execute (F5)** để nạp dữ liệu mẫu (tài khoản, hiệu xe, vật tư, tiền công).
-4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-04 lưu được phiếu thu.
+2. Mở file `database/01_init_schema.sql` và nhấn **Execute (F5)** để tạo cơ sở dữ liệu `QuanLyGaraOto`, 10 bảng nghiệp vụ, bảng tài khoản và dữ liệu ví dụ. **Lưu ý:** script này xóa cơ sở dữ liệu `QuanLyGaraOto` cũ nếu có.
+3. Mở file `database/02_seed_data.sql` và nhấn **Execute (F5)** để nâng danh mục lên 10 hiệu xe, 200 vật tư, 100 loại tiền công và bổ sung chứng từ mẫu tháng 10.
+4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-01, FN-02, FN-04 ghi sổ được.
 
 ### Bước 3: Cài đặt và chạy Backend (`server/`)
 ```bash
@@ -54,8 +54,8 @@ Mở file `server/.env` và điền thông tin kết nối SQL Server trên máy
 PORT=5000
 DB_USER=sa
 DB_PASSWORD=MatKhauSqlServerCuaBan
-DB_SERVER=localhost
-DB_DATABASE=QuanLyGaraOto
+DB_SERVER=localhost          # hoặc localhost\SQLEXPRESS
+DB_NAME=QuanLyGaraOto
 JWT_SECRET=gara_oto_secret_key_2026
 ```
 Khởi chạy Backend:
@@ -89,8 +89,21 @@ npm run dev
 
 | Vai trò | Tên đăng nhập | Mật khẩu mẫu | Quyền hạn |
 | :--- | :--- | :--- | :--- |
-| **Quản lý** | `admin` | `123456` | Toàn quyền (bao gồm Báo cáo tháng & Thay đổi quy định) |
-| **Nhân viên** | `nhanvien1` | `123456` | Tiếp nhận xe, Lập phiếu sửa chữa, Tra cứu xe, Lập phiếu thu tiền |
+| **Quản lý** | `admin` | `123456` | FN-05 Báo cáo tháng, FN-06 Danh mục và quy định; chỉ xem FN-01 đến FN-04 |
+| **Nhân viên tiếp nhận** | `tiepnhan1` | `123456` | FN-01 Tiếp nhận xe, FN-03 Tra cứu |
+| **Nhân viên kỹ thuật** | `kythuat1` | `123456` | FN-02 Lập phiếu sửa chữa, FN-03 Tra cứu |
+| **Thu ngân** | `thungan1` | `123456` | FN-04 Lập phiếu thu tiền, FN-03 Tra cứu |
+
+---
+
+## 🧪 Kiểm thử
+
+```bash
+cd server && npm test        # kiểm thử tự động, không cần SQL Server
+cd client && npm run lint    # kiểm tra quy tắc ESLint
+```
+
+Kịch bản và kết quả kiểm thử trên SQL Server: [`docs/kiem-thu`](./docs/kiem-thu). Hướng dẫn sử dụng: [`docs/huong-dan-su-dung`](./docs/huong-dan-su-dung).
 
 ---
 

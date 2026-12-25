@@ -84,3 +84,19 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_NHAT_KY_KIEM_TOAN_Doi
     CREATE INDEX IX_NHAT_KY_KIEM_TOAN_DoiTuong
         ON NHAT_KY_KIEM_TOAN (DoiTuong, MaDoiTuong, ThaoTac) INCLUDE (MaTK, KetQua);
 GO
+
+-- ----------------------------------------------------------------------------
+-- Chỉ mục phục vụ FN-01, FN-02, FN-03 theo Spec mục 7.5
+-- ----------------------------------------------------------------------------
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_TIEP_NHAN_XE_NgayTiepNhan_MaXe')
+    CREATE INDEX IX_TIEP_NHAN_XE_NgayTiepNhan_MaXe ON TIEP_NHAN_XE (NgayTiepNhan, MaXe);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_CT_PHIEU_SUA_CHUA_MaPhieu')
+    CREATE INDEX IX_CT_PHIEU_SUA_CHUA_MaPhieu ON CT_PHIEU_SUA_CHUA (MaPhieuSuaChua);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_HO_SO_XE_MaHieuXe_TenChuXe')
+    CREATE INDEX IX_HO_SO_XE_MaHieuXe_TenChuXe
+        ON HO_SO_XE (MaHieuXe, TenChuXe, MaXe) INCLUDE (BienSo, TienNo);
+GO

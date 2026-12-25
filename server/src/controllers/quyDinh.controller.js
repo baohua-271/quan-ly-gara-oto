@@ -21,7 +21,16 @@ const quyDinhController = {
             message: "Giá trị tham số phải là số nguyên dương (> 0)!",
           });
       }
-      await quyDinhRepo.updateThamSo(tenThamSo, Number(giaTri));
+      const daCapNhat = await quyDinhRepo.updateThamSo(
+        tenThamSo,
+        Number(giaTri),
+        req.user.maTK,
+      );
+      if (!daCapNhat) {
+        return res
+          .status(404)
+          .json({ success: false, message: "Không tìm thấy tham số!" });
+      }
       res.json({
         success: true,
         message: "Cập nhật tham số quy định thành công!",

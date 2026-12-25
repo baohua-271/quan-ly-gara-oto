@@ -1,4 +1,5 @@
 const { sql, poolPromise } = require("../config/db");
+const nhatKyRepo = require("./nhatKy.repo");
 
 const quyDinhRepo = {
   // Lấy toàn bộ tham số, danh mục & lịch sử phiếu nhập kho
@@ -33,16 +34,40 @@ const quyDinhRepo = {
   },
 
   // Cập nhật tham số quy định (QĐ1: SoXeTiepNhanToiDa)
-  async updateThamSo(tenThamSo, giaTri) {
-    const pool = await poolPromise;
-    await pool
-      .request()
-      .input("TenThamSo", sql.VarChar(50), tenThamSo)
-      .input("GiaTri", sql.Int, giaTri).query(`
-        UPDATE THAM_SO 
-        SET GiaTri = @GiaTri, CapNhatLuc = SYSUTCDATETIME() 
-        WHERE TenThamSo = @TenThamSo
-      `);
+  // Ghi nhật ký giá trị trước/sau trong cùng giao dịch (Spec 8.3). Trả false nếu không có tham số.
+  async updateThamSo(tenThamSo, giaTri, maTK) {
+    const transaction = new sql.Transaction(await poolPromise);
+    await transaction.begin();
+    try {
+      const result = await new sql.Request(transaction)
+        .input("TenThamSo", sql.VarChar(50), tenThamSo)
+        .input("GiaTri", sql.Int, giaTri).query(`
+          UPDATE THAM_SO
+          SET GiaTri = @GiaTri, CapNhatLuc = SYSUTCDATETIME()
+          OUTPUT DELETED.GiaTri AS GiaTriCu
+          WHERE TenThamSo = @TenThamSo
+        `);
+      const dongCu = result.recordset[0];
+      if (dongCu) {
+        await nhatKyRepo.ghiNhatKy(
+          {
+            maTK,
+            thaoTac: "CAP_NHAT_THAM_SO",
+            doiTuong: "THAM_SO",
+            maDoiTuong: tenThamSo,
+            ketQua: "ThanhCong",
+            giaTriTruoc: { giaTri: dongCu.GiaTriCu },
+            giaTriSau: { giaTri },
+          },
+          transaction,
+        );
+      }
+      await transaction.commit();
+      return Boolean(dongCu);
+    } catch (err) {
+      await transaction.rollback();
+      throw err;
+    }
   },
 
   // --- HIỆU XE (Thêm, Cập nhật tên, Bật/Ngừng sử dụng) ---

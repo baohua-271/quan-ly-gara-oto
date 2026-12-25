@@ -2,7 +2,7 @@ const { sql, poolPromise } = require('../config/db');
 
 // Mỗi tiêu chí bỏ trống thì không lọc; các tiêu chí đã nhập ghép bằng AND (Spec 3.3).
 const DIEU_KIEN = `
-  (@KhoaSoKhop IS NULL OR REPLACE(REPLACE(x.BienSo, '-', ''), '.', '') LIKE '%' + @KhoaSoKhop + '%')
+  (@KhoaSoKhop IS NULL OR REPLACE(REPLACE(x.BienSo, '-', ''), '.', '') LIKE @KhoaSoKhop ESCAPE '!')
   AND (@MaHieuXe IS NULL OR x.MaHieuXe = @MaHieuXe)
   AND (@TenChuXe IS NULL OR x.TenChuXe LIKE @TenChuXe ESCAPE '!')
   AND (@ConNo = 0 OR x.TienNo > 0)
@@ -16,7 +16,7 @@ const traCuuRepo = {
     const pool = await poolPromise;
     const result = await pool
       .request()
-      .input('KhoaSoKhop', sql.VarChar(20), khoaSoKhop)
+      .input('KhoaSoKhop', sql.VarChar(50), taoMauLike(khoaSoKhop))
       .input('MaHieuXe', sql.Int, maHieuXe)
       .input('TenChuXe', sql.NVarChar(210), taoMauLike(tenChuXe))
       .input('ConNo', sql.Bit, conNo)

@@ -8,6 +8,12 @@ const router = express.Router();
 router.post("/login", async (req, res, next) => {
   try {
     const { tenDangNhap, matKhau } = req.body;
+    if (typeof tenDangNhap !== "string" || typeof matKhau !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "Vui lòng nhập tên đăng nhập và mật khẩu!",
+      });
+    }
     const pool = await poolPromise;
     const result = await pool
       .request()

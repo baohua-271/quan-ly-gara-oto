@@ -27,7 +27,8 @@ app.use((err, req, res, next) => {
   res.status(err.statusCode || 500).json({
     success: false,
     errorCode: err.errorCode || "INTERNAL_ERROR",
-    message: err.message || "Lỗi hệ thống phía máy chủ!",
+    // Lỗi ngoài dự kiến chỉ ghi ở máy chủ, không trả chi tiết CSDL cho người dùng.
+    message: err.statusCode ? err.message : "Lỗi hệ thống phía máy chủ!",
     ...(err.chiTiet && { data: err.chiTiet }),
   });
 });

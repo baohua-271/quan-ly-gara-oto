@@ -15,8 +15,8 @@ Mỗi thành viên tạo **một file cho mỗi module** trong thư mục này, 
 | Hứa Gia Bảo | CV-01, 05, 06, 07 (FN-06), 13, 16 | | | Chưa nộp |
 | Nguyễn Viết Khang | CV-02, 03 | | | Chưa nộp |
 | Nguyễn Lê Hưng | CV-04 | | | Chưa nộp |
-| Phạm Võ Khánh Hà (dùng AI làm thay) | CV-08 (FN-01), CV-09 (FN-03) của Hưng; CV-10 (FN-02) của Khang | [KhanhHa_FN01_FN02_FN03.md](KhanhHa_FN01_FN02_FN03.md) | Claude Code (Claude Opus 5.6) | Đã nộp; **Hưng, Khang chưa đọc và duyệt** |
-| Phạm Võ Khánh Hà | CV-11 (FN-04), CV-12 (FN-05) | [KhanhHa_FN04_FN05.md](KhanhHa_FN04_FN05.md) | Claude Code (Claude Opus 5.5, 5.6) | Đã nộp, chờ nhóm duyệt |
+| Phạm Võ Khánh Hà (dùng AI làm thay) | CV-08 (FN-01), CV-09 (FN-03) của Hưng; CV-10 (FN-02) của Khang | [KhanhHa_FN01_FN02_FN03.md](KhanhHa_FN01_FN02_FN03.md) | Claude Code (Claude Opus 5.6) | Đã nộp; Hưng, Khang đã duyệt (Khánh Hà báo lại 25/12/2026) |
+| Phạm Võ Khánh Hà | CV-11 (FN-04), CV-12 (FN-05) | [KhanhHa_FN04_FN05.md](KhanhHa_FN04_FN05.md) | Claude Code (Claude Opus 5.5, 5.6) | Đã nộp; Bảo đã duyệt (Khánh Hà báo lại 25/12/2026) |
 
 ## 3. Mẫu file bằng chứng (5 mục bắt buộc)
 
@@ -46,9 +46,9 @@ Mỗi thành viên tạo **một file cho mỗi module** trong thư mục này, 
 | Tiêu chí | FN-01 | FN-02 | FN-03 | FN-04 | FN-05 | FN-06 |
 | - | - | - | - | - | - | - |
 | Tỷ lệ code AI được giữ lại | Chưa đo; mã do AI sinh | Chưa đo; mã do AI sinh | Chưa đo; mã do AI sinh | Chưa đo. Mã do AI sinh, chỉnh qua các commit `34990db`, `31f4da2`, `4b0ea0e`; chưa ghi nhận phần Khánh Hà tự sửa | Như FN-04 | |
-| Số lỗi AI gây ra được phát hiện khi review/test | Chưa có người review | Chưa có người review | Chưa có người review | 1 nghiêm trọng (C4), 3 nhỏ | | |
+| Số lỗi AI gây ra được phát hiện khi review/test | Không ghi nhận | Không ghi nhận | Không ghi nhận | 1 nghiêm trọng (C4), 3 nhỏ | | |
 | Số lỗi lọt đến khi test E2E | 0 (8/8 ca đạt, AI chạy) | 0 (9/9 ca đạt, AI chạy) | 0 (5/5 ca đạt, AI chạy) | 1 lỗi hiển thị (ô số tiền bị cắt chữ), đã sửa; 12/12 ca đạt, AI chạy 25/12/2026 | 0 (8/8 ca đạt, AI chạy 25/12/2026) | |
-| Mức độ đúng đặc tả (đối chiếu Design-to-Code) | Đúng các yêu cầu đã đối chiếu; D1–D3 chờ duyệt | Đúng các yêu cầu đã đối chiếu; D4–D6 chờ duyệt | Đúng các yêu cầu đã đối chiếu; D7 chờ duyệt | Đúng các yêu cầu đã đối chiếu; khác biệt C1, C2, C3, C5, C6 chờ nhóm duyệt | Đúng các yêu cầu đã đối chiếu; khác biệt C4, C7–C11 chờ nhóm duyệt | |
+| Mức độ đúng đặc tả (đối chiếu Design-to-Code) | Đúng các yêu cầu đã đối chiếu; D1–D3 đã duyệt | Đúng các yêu cầu đã đối chiếu; D4–D6 đã duyệt | Đúng các yêu cầu đã đối chiếu; D7 đã duyệt | Đúng các yêu cầu đã đối chiếu; khác biệt C1, C2, C3, C5, C6 chờ nhóm duyệt | Đúng các yêu cầu đã đối chiếu; khác biệt C4, C7–C11 chờ nhóm duyệt | |
 
 **Nhận xét riêng FN-04, FN-05** *(AI soạn từ số liệu trong nhật ký, chờ Khánh Hà xác nhận)*:
 

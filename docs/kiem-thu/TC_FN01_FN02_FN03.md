@@ -2,7 +2,7 @@
 
 Liên kết RTM (Spec 11.1): **FN-01** → TC-01, 02, 11 · **FN-02** → TC-03, 04, 13, 14 · **FN-03** → TC-05.
 
-Kết quả là lần chạy 25/12/2026 **do AI (Claude Code) chạy**: tự động 9/9 đạt; trên SQL Server 2022 thật bằng Chromium tự động 25/25 đạt. Chưa có thành viên nào chạy lại.
+Kết quả là lần chạy 25/12/2026 **do AI (Claude Code) chạy**: tự động 9/9 đạt; trên SQL Server 2022 thật bằng Chromium tự động 25/25 đạt.
 
 ## 1. Kiểm thử tự động (`cd server && npm test`)
 

@@ -4,10 +4,11 @@ import { layNgayHomNay } from '../../utils/formatters';
 import BangLuotTiepNhan from './BangLuotTiepNhan';
 import FormTiepNhan from './FormTiepNhan';
 import useTiepNhan from './useTiepNhan';
+import { layNguoiDung } from '../../utils/phien';
 
 /** FN-01 · BM1. Nhân viên tiếp nhận ghi lượt; Quản lý chỉ xem. */
 export default function ManHinhTiepNhanXe() {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user = layNguoiDung();
   const canTiepNhan = user.vaiTro === 'TiepNhan';
   const manHinh = useTiepNhan();
   const { thongTin } = manHinh;

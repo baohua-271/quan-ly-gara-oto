@@ -27,7 +27,7 @@ const anhXaLuot = (dong) => ({
  * QĐ1: mỗi xe tối đa một lượt mỗi ngày và tổng số lượt trong ngày không vượt trần.
  * @throws 409 XE_DA_TIEP_NHAN_TRONG_NGAY | 409 VUOT_GIOI_HAN_TIEP_NHAN
  */
-const kiemTraLuotTiepNhan = ({ soLuot, soLuotCuaXe, gioiHan }) => {
+const kiemTraGioiHanNgay = ({ soLuot, soLuotCuaXe, gioiHan }) => {
   if (soLuotCuaXe > 0) {
     throw taoLoiNghiepVu(
       409,
@@ -58,7 +58,7 @@ const luuHoSo = async (transaction, xeCu, duLieu) => {
     const xeMoi = { ...duLieu.xe, bienSo: dinhDangBienSoLuu(duLieu.xe.bienSo) };
     return tiepNhanRepo.themHoSoXe(transaction, xeMoi, duLieu.ngayTiepNhan);
   }
-  await tiepNhanRepo.capNhatHoSoXe(transaction, xeCu.MaXe, duLieu.xe);
+  await tiepNhanRepo.capNhatThongTinChuXe(transaction, xeCu.MaXe, duLieu.xe);
   return Number(xeCu.MaXe);
 };
 
@@ -71,7 +71,7 @@ const ghiTiepNhan = async (transaction, duLieu) => {
   const xeCu = await tiepNhanRepo.khoaXeTheoBienSo(transaction, layKhoaSoKhopBienSo(xe.bienSo));
   await kiemTraHieuXe(transaction, xe.maHieuXe, xeCu);
   const dem = await tiepNhanRepo.demLuotTrongNgay(transaction, ngayTiepNhan, xeCu?.MaXe ?? 0);
-  kiemTraLuotTiepNhan({ soLuot: dem.SoLuot, soLuotCuaXe: dem.SoLuotCuaXe, gioiHan });
+  kiemTraGioiHanNgay({ soLuot: dem.SoLuot, soLuotCuaXe: dem.SoLuotCuaXe, gioiHan });
 
   const maXe = await luuHoSo(transaction, xeCu, duLieu);
   const ma = await tiepNhanRepo.themLuotTiepNhan(transaction, { maXe, ngayTiepNhan, ghiChu });
@@ -83,7 +83,7 @@ const ghiTiepNhan = async (transaction, duLieu) => {
 };
 
 const tiepNhanService = {
-  kiemTraLuotTiepNhan,
+  kiemTraGioiHanNgay,
 
   /** Dữ liệu mở màn hình BM1: hiệu xe đang dùng, trần hiện hành và các lượt trong ngày. */
   async layThongTinNgay(ngay) {
@@ -101,8 +101,8 @@ const tiepNhanService = {
     };
   },
 
-  async timXe(bienSo) {
-    const xe = await tiepNhanRepo.timXeTheoBienSo(layKhoaSoKhopBienSo(bienSo));
+  async timHoSoTheoBienSo(bienSo) {
+    const xe = await tiepNhanRepo.timHoSoTheoBienSo(layKhoaSoKhopBienSo(bienSo));
     return xe ? anhXaXe(xe) : null;
   },
 

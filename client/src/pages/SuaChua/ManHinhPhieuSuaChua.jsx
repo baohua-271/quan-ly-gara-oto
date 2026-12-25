@@ -4,6 +4,7 @@ import BangChonLuot from './BangChonLuot';
 import FormPhieuSua from './FormPhieuSua';
 import PhieuSuaDaLuu from './PhieuSuaDaLuu';
 import useSuaChua from './useSuaChua';
+import { layNguoiDung } from '../../utils/phien';
 
 const PhieuCuaLuot = ({ danhSach, onXem }) =>
   danhSach.length > 0 && (
@@ -24,7 +25,7 @@ const PhieuCuaLuot = ({ danhSach, onXem }) =>
 
 /** FN-02 · BM2. Nhân viên kỹ thuật lập phiếu; Quản lý chỉ xem. */
 export default function ManHinhPhieuSuaChua() {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user = layNguoiDung();
   const canLapPhieu = user.vaiTro === 'KyThuat';
   const manHinh = useSuaChua();
 

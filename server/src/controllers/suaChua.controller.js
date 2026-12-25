@@ -1,4 +1,5 @@
 const suaChuaService = require('../services/suaChua.service');
+const { docHoacTuChoi } = require('../services/ghiSo.service');
 const { taoLoiNghiepVu } = require('../utils/taoLoi');
 const { docMa, docSoKhongAm, docChuoi, docNgay, docKhoaYeuCau } = require('../utils/kiemTraDauVao');
 
@@ -58,13 +59,20 @@ const suaChuaController = {
   async lapPhieuSuaChua(req, res, next) {
     try {
       const body = req.body || {};
-      const { phieu, isGuiLap } = await suaChuaService.lapPhieuSuaChua(req.user, {
+      const yeuCau = {
+        maTK: req.user.maTK,
+        thaoTac: 'LAP_PHIEU_SUA',
+        doiTuong: 'PHIEU_SUA_CHUA',
+        tomTat: { maTiepNhan: body.maTiepNhan, ngaySuaChua: body.ngaySuaChua },
+      };
+      const duLieu = await docHoacTuChoi(yeuCau, () => ({
         khoaYeuCau: docKhoaYeuCau(body.khoaYeuCau),
         maTiepNhan: docMa(body.maTiepNhan, 'Lượt tiếp nhận'),
         ngaySuaChua: docNgay(body.ngaySuaChua, 'Ngày sửa chữa'),
         ghiChu: docChuoi(body.ghiChu, 'Ghi chú', { toiDa: 500 }),
         chiTiet: docChiTiet(body.chiTiet),
-      });
+      }));
+      const { phieu, isGuiLap } = await suaChuaService.lapPhieuSuaChua(req.user, duLieu);
       res.status(isGuiLap ? 200 : 201).json({
         success: true,
         message: isGuiLap

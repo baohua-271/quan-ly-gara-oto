@@ -44,9 +44,15 @@ Mỗi thành viên tạo **một file cho mỗi module** trong thư mục này, 
 
 | Tiêu chí | FN-01 | FN-02 | FN-03 | FN-04 | FN-05 | FN-06 |
 | - | - | - | - | - | - | - |
-| Tỷ lệ code AI được giữ lại | | | | | | |
+| Tỷ lệ code AI được giữ lại | | | | Chưa đo. Mã do AI sinh, chỉnh qua các commit `34990db`, `31f4da2`, `4b0ea0e`; chưa ghi nhận phần Khánh Hà tự sửa | Như FN-04 | |
 | Số lỗi AI gây ra được phát hiện khi review/test | | | | 1 nghiêm trọng (C4), 3 nhỏ | | |
-| Số lỗi lọt đến khi test E2E | | | | Chưa chạy E2E | | |
-| Mức độ đúng đặc tả (đối chiếu Design-to-Code) | | | | | | |
+| Số lỗi lọt đến khi test E2E | | | | 1 lỗi hiển thị (ô số tiền bị cắt chữ), đã sửa; 12/12 ca đạt, AI chạy 25/12/2026 | 0 (8/8 ca đạt, AI chạy 25/12/2026) | |
+| Mức độ đúng đặc tả (đối chiếu Design-to-Code) | | | | Đúng các yêu cầu đã đối chiếu; khác biệt C1, C2, C3, C5, C6 chờ nhóm duyệt | Đúng các yêu cầu đã đối chiếu; khác biệt C4, C7–C11 chờ nhóm duyệt | |
+
+**Nhận xét riêng FN-04, FN-05** *(AI soạn từ số liệu trong nhật ký, chờ Khánh Hà xác nhận)*:
+
+- Hữu ích: dựng nhanh đủ các tầng theo đặc tả, kèm test cho các tình huống dễ bỏ sót như hai quầy cùng thu, gửi lặp và ROLLBACK.
+- Hạn chế: bản đầu để rò rỉ mức cô lập SNAPSHOT trên kết nối dùng chung, đặt tên chưa đúng guideline, component quá dài và tự đoán nghĩa một số NFR. Các lỗi này chỉ lộ ra khi được yêu cầu rà soát lại.
+- Bài học: test giả lập chưa đủ, cần chạy trên SQL Server thật để kiểm chứng khóa và giao dịch; người phụ trách vẫn phải tự đọc và chạy lại.
 
 **Nhận xét chung:** *(người tổng hợp viết sau khi có đủ dữ liệu của 4 thành viên)*

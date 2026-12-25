@@ -52,4 +52,4 @@ E2E-LC-02 không xét nợ của `51H-678.90` và tồn của vật tư mã 2, v
 
 ## 3. Hiệu năng tra cứu (Spec 6.4: ít nhất 95% trong 3 giây)
 
-Dữ liệu 10.029 hồ sơ xe, 100.010 phiếu sửa; 5 người dùng đồng thời, 1.000 lượt gọi API với 5 kiểu lọc. Kết quả: trung vị 75 ms, 95% trong 278 ms, chậm nhất 624 ms, không lỗi. Đo trên một máy ảo, client và server cùng máy nên chưa tính độ trễ mạng.
+Dữ liệu 10.002 hồ sơ xe, 100.003 phiếu sửa; 5 người dùng đồng thời, 1.000 lượt gọi API với 5 kiểu lọc. Kết quả: trung vị 71 ms, 95% trong 150 ms, chậm nhất 235 ms, không lỗi. Đo trên một máy ảo, client và server cùng máy nên chưa tính độ trễ mạng.

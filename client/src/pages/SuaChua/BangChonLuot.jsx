@@ -1,5 +1,8 @@
 import { dinhDangNgay } from '../../utils/formatters';
 
+const tenTrangThai = ({ trangThai, soPhieu }) =>
+  ({ ChoSua: 'Chờ sửa', DangSua: `Đang sửa (${soPhieu} phiếu)`, HoanTat: 'Hoàn tất' })[trangThai];
+
 /** Tìm và chọn một lượt tiếp nhận để lập phiếu. */
 export default function BangChonLuot({ bienSo, danhSach, maDangChon, onNhap, onTim, onChon }) {
   const handleTim = (e) => {
@@ -42,7 +45,7 @@ export default function BangChonLuot({ bienSo, danhSach, maDangChon, onNhap, onT
                 <td className="fw-semibold">{luot.bienSo}</td>
                 <td>{luot.tenHieuXe}</td>
                 <td>{luot.tenChuXe}</td>
-                <td>{luot.soPhieu ? `Đã lập ${luot.soPhieu} phiếu` : 'Chờ sửa'}</td>
+                <td>{tenTrangThai(luot)}</td>
                 <td className="text-end">
                   <button
                     type="button"

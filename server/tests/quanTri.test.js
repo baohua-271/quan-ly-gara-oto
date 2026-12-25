@@ -164,3 +164,24 @@ test('TC-SL-01 - chỉ sao lưu khi chưa có bản nào hoặc bản cuối đ�
   assert.equal(saoLuu.canSaoLuu(new Date('2026-12-24T11:00:00Z'), bayGio), true);
   assert.equal(saoLuu.taoTenTep(bayGio), 'QuanLyGaraOto_20261225_100000.bak');
 });
+
+test('TC-DN-01 · sai 5 lần thì tạm chặn, hết 15 phút thử lại được, đúng thì xóa bộ đếm', () => {
+  const { choPhepThu, xoaLanSai } = napLai('utils/chanDangNhap.js');
+  const thu = (n, luc) => Array.from({ length: n }, () => choPhepThu('may|admin', luc));
+  assert.deepEqual(thu(6, 0), [true, true, true, true, true, false]);
+  assert.equal(choPhepThu('may-khac|admin', 0), true);
+  assert.equal(choPhepThu('may|admin', 15 * 60 * 1000), true);
+  xoaLanSai('may|admin');
+  assert.equal(thu(5, 0).includes(false), false);
+});
+
+test('TC-DN-02 · bị chặn thì mật khẩu đúng cũng nhận 429', async () => {
+  const sai = () => taiKhoanService.dangNhap('admin', 'sai', 'may-x').catch((e) => e.statusCode);
+  const ketQua = [];
+  for (let i = 0; i < 6; i++) ketQua.push(await sai());
+  assert.deepEqual(ketQua, [401, 401, 401, 401, 401, 429]);
+  await assert.rejects(taiKhoanService.dangNhap('admin', 'mat-khau-1', 'may-x'), {
+    statusCode: 429,
+  });
+  assert.ok((await taiKhoanService.dangNhap('admin', 'mat-khau-1', 'may-y')).token);
+});

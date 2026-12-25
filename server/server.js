@@ -28,6 +28,13 @@ app.use('/api/v1/bao-cao', baoCaoRoutes);
 app.use('/api/v1/tiep-nhan', tiepNhanRoutes);
 app.use('/api/v1/phieu-sua-chua', suaChuaRoutes);
 app.use('/api/v1/tra-cuu', traCuuRoutes);
+app.use('/api', (req, res) =>
+  res.status(404).json({
+    success: false,
+    errorCode: 'KHONG_TIM_THAY',
+    message: 'Không tìm thấy chức năng được yêu cầu!',
+  })
+);
 
 // Khi đã build giao diện, máy chủ phục vụ luôn để máy trạm chỉ dùng một địa chỉ.
 const THU_MUC_GIAO_DIEN = path.join(__dirname, '..', 'client', 'dist');
@@ -39,12 +46,17 @@ if (fs.existsSync(path.join(THU_MUC_GIAO_DIEN, 'index.html'))) {
 app.use((err, req, res, next) => {
   // Lỗi do thư viện đọc body (JSON hỏng, quá lớn) có sẵn mã 4xx.
   const status = err.statusCode || 500;
+  const isLoiDocBody = !err.errorCode && status < 500;
   if (status >= 500) console.error(err);
   res.status(status).json({
     success: false,
-    errorCode: err.errorCode || 'INTERNAL_ERROR',
+    errorCode: err.errorCode || (isLoiDocBody ? 'DU_LIEU_KHONG_HOP_LE' : 'INTERNAL_ERROR'),
     // Lỗi ngoài dự kiến chỉ ghi ở máy chủ, không trả chi tiết CSDL cho người dùng.
-    message: err.errorCode ? err.message : 'Lỗi hệ thống phía máy chủ!',
+    message: err.errorCode
+      ? err.message
+      : isLoiDocBody
+        ? 'Dữ liệu gửi lên không đọc được!'
+        : 'Lỗi hệ thống phía máy chủ!',
     ...(err.chiTiet && { data: err.chiTiet }),
   });
 });

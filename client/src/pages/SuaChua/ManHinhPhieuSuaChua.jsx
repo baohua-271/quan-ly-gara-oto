@@ -2,6 +2,7 @@ import ThongBao from '../../components/common/ThongBao';
 import { dinhDangNgay, dinhDangTien } from '../../utils/formatters';
 import BangChonLuot from './BangChonLuot';
 import FormPhieuSua from './FormPhieuSua';
+import KhungHoanTat from './KhungHoanTat';
 import PhieuSuaDaLuu from './PhieuSuaDaLuu';
 import useSuaChua from './useSuaChua';
 import { layNguoiDung } from '../../utils/phien';
@@ -48,7 +49,14 @@ export default function ManHinhPhieuSuaChua() {
         onChon={manHinh.chonLuot}
       />
       <PhieuCuaLuot danhSach={manHinh.phieuCuaLuot} onXem={manHinh.xemPhieu} />
-      {canLapPhieu && manHinh.luot && manHinh.danhMuc && (
+      {canLapPhieu && manHinh.luot && manHinh.luot.trangThai !== 'ChoSua' && (
+        <KhungHoanTat
+          luot={manHinh.luot}
+          onThongBao={manHinh.hienThongBao}
+          onXong={manHinh.taiLaiLuot}
+        />
+      )}
+      {canLapPhieu && manHinh.luot && manHinh.luot.trangThai !== 'HoanTat' && manHinh.danhMuc && (
         <FormPhieuSua
           luot={manHinh.luot}
           danhMuc={manHinh.danhMuc}

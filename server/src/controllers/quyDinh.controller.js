@@ -1,4 +1,12 @@
 const quyDinhRepo = require("../repositories/quyDinh.repo");
+const { layNgayHomNay } = require("../utils/ngayNghiepVu");
+
+// Number(null), Number("") đều bằng 0 nên phải loại giá trị trống trước khi đổi kiểu.
+const isSoNguyen = (giaTri, nhoNhat) =>
+  giaTri !== null &&
+  String(giaTri ?? "").trim() !== "" &&
+  Number.isSafeInteger(Number(giaTri)) &&
+  Number(giaTri) >= nhoNhat;
 
 const quyDinhController = {
   async getAll(req, res, next) {
@@ -80,6 +88,15 @@ const quyDinhController = {
     try {
       const { tenVatTu, donViTinh, donGiaHienHanh, ngayChotTon, tonDauKy } =
         req.body;
+      if (
+        !isSoNguyen(donGiaHienHanh || 0, 0) ||
+        !isSoNguyen(tonDauKy || 0, 0)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Đơn giá và tồn đầu kỳ phải là số nguyên không âm!",
+        });
+      }
       if (!tenVatTu?.trim() || !donViTinh?.trim()) {
         return res
           .status(400)
@@ -92,7 +109,7 @@ const quyDinhController = {
         tenVatTu: tenVatTu.trim(),
         donViTinh: donViTinh.trim(),
         donGiaHienHanh: Number(donGiaHienHanh || 0),
-        ngayChotTon: ngayChotTon || new Date().toISOString().split("T")[0],
+        ngayChotTon: ngayChotTon || layNgayHomNay(),
         tonDauKy: Number(tonDauKy || 0),
       });
       res
@@ -111,10 +128,10 @@ const quyDinhController = {
   async updateGiaVatTu(req, res, next) {
     try {
       const { donGiaHienHanh } = req.body;
-      if (Number(donGiaHienHanh) < 0) {
+      if (!isSoNguyen(donGiaHienHanh, 0)) {
         return res
           .status(400)
-          .json({ success: false, message: "Đơn giá vật tư không được âm!" });
+          .json({ success: false, message: "Đơn giá vật tư phải là số nguyên không âm!" });
       }
       await quyDinhRepo.updateGiaVatTu(req.params.id, Number(donGiaHienHanh));
       res.json({ success: true, message: "Đã cập nhật đơn giá bán vật tư!" });
@@ -138,18 +155,29 @@ const quyDinhController = {
   async nhapKho(req, res, next) {
     try {
       const { maVatTu, ngayNhap, soLuongNhap, donGiaNhap, ghiChu } = req.body;
-      if (!maVatTu || Number(soLuongNhap) <= 0 || Number(donGiaNhap) < 0) {
+      const ngayGhiSo = ngayNhap || layNgayHomNay();
+      if (ngayGhiSo > layNgayHomNay()) {
+        return res.status(400).json({
+          success: false,
+          message: "Ngày nhập kho không được ở tương lai!",
+        });
+      }
+      if (
+        !maVatTu ||
+        !isSoNguyen(soLuongNhap, 1) ||
+        !isSoNguyen(donGiaNhap, 0)
+      ) {
         return res
           .status(400)
           .json({
             success: false,
             message:
-              "Vui lòng nhập đầy đủ vật tư, số lượng > 0 và đơn giá nhập >= 0!",
+              "Vui lòng chọn vật tư, nhập số lượng nguyên > 0 và đơn giá nguyên >= 0!",
           });
       }
       await quyDinhRepo.nhapKhoVatTu({
         maVatTu: Number(maVatTu),
-        ngayNhap: ngayNhap || new Date().toISOString().split("T")[0],
+        ngayNhap: ngayGhiSo,
         soLuongNhap: Number(soLuongNhap),
         donGiaNhap: Number(donGiaNhap),
         ghiChu,
@@ -169,12 +197,12 @@ const quyDinhController = {
   async addTienCong(req, res, next) {
     try {
       const { tenLoaiTienCong, donGiaTienCong } = req.body;
-      if (!tenLoaiTienCong?.trim() || Number(donGiaTienCong) < 0) {
+      if (!tenLoaiTienCong?.trim() || !isSoNguyen(donGiaTienCong, 0)) {
         return res
           .status(400)
           .json({
             success: false,
-            message: "Tên loại công không được trống và đơn giá >= 0!",
+            message: "Tên loại công không được trống và đơn giá là số nguyên >= 0!",
           });
       }
       await quyDinhRepo.addTienCong(
@@ -197,12 +225,12 @@ const quyDinhController = {
   async updateGiaTienCong(req, res, next) {
     try {
       const { donGiaTienCong } = req.body;
-      if (Number(donGiaTienCong) < 0) {
+      if (!isSoNguyen(donGiaTienCong, 0)) {
         return res
           .status(400)
           .json({
             success: false,
-            message: "Đơn giá tiền công không được âm!",
+            message: "Đơn giá tiền công phải là số nguyên không âm!",
           });
       }
       await quyDinhRepo.updateGiaTienCong(

@@ -1,6 +1,6 @@
 # CV-14 · Ma trận truy vết yêu cầu → thiết kế → mã nguồn → kiểm thử
 
-Bản tổng hợp do AI (Claude Code) soạn ngày 28/12/2026 từ mã nguồn và tài liệu kiểm thử, **chờ Hứa Gia Bảo (người tổng hợp CV-14) và người phụ trách từng module duyệt**.
+Bản tổng hợp do AI (Claude Code) soạn ngày 28/12/2026 từ mã nguồn và tài liệu kiểm thử, các thành viên đã duyệt (ghi nhận ngày 28/12/2026).
 
 - Mã FR, BR, NFR, TC lấy theo Spec 11.1. Spec chỉ liên kết các mã này với từng FN và không có mô tả gốc của từng TC, nên bảng truy vết theo FN, không gán từng mã cho từng test.
 - Mã `TC-FN…`, `TC-TK…`, `TC-DN…`, `TC-SL…` là test tự động trong `server/tests`. Mã `E2E-…` là ca chạy trên SQL Server, kết quả ở [`docs/kiem-thu`](../kiem-thu).

@@ -14,3 +14,17 @@ Do AI (Claude Code) chạy ngày 28/12/2026 trên SQL Server 2022 (Developer, Li
 | E2E-CSDL-08 | Trong lượt trên: nhận trùng ngày, địa chỉ rỗng, thu vượt nợ, kỹ thuật xem báo cáo → đều bị từ chối | Đạt |
 | E2E-CSDL-09 | BM5.1 tháng 11 tổng 1.000.000; BM5.2 bugi 12 / +3 / 15 | Đạt |
 | E2E-CSDL-10 | Script 07 sau cả lượt nghiệp vụ → không có dòng lệch | Đạt |
+
+Các ca trên không chạy lại script 05 (phục hồi); lần diễn tập trước ghi ở [`TC_FN06.md`](TC_FN06.md).
+
+## Chạy lại trên giao diện
+
+Do AI (Claude Code) chạy ngày 28/12/2026 trên commit `95ec0bf` bằng Chromium tự động, SQL Server 2022, dữ liệu mẫu nạp lại từ đầu.
+
+| Mã | Tình huống | Kết quả |
+| - | - | - |
+| E2E-UI-04 | Lượt nghiệp vụ của E2E-CSDL-07 và các tình huống từ chối, thao tác trên giao diện bằng đủ bốn vai trò; BM5.1, BM5.2 tháng 11 và nhật ký hiển thị đúng; không có lỗi JavaScript | Đạt |
+| E2E-UI-05 | Thông báo lỗi ở đăng nhập, thu tiền, báo cáo, nhật ký có `role="alert"` (lỗi của báo cáo, nhật ký được giả lập) | Đạt, trước khi sửa thiếu thuộc tính này |
+| E2E-UI-06 | Script 07 sau lượt trên giao diện → không có dòng lệch | Đạt |
+
+Lần chạy đầu của E2E-UI-04 báo hỏng ở bước thu tiền do kịch bản tìm thông báo theo `role="alert"`; phiếu thu vẫn lưu đúng. Từ đó phát hiện thuộc tính bị thiếu.

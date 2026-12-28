@@ -17,7 +17,7 @@
 
 ```text
 quan-ly-gara-oto/
-├── database/          # Script tạo bảng (01), dữ liệu mẫu (02), bảng kỹ thuật (03), tài khoản CSDL (04), phục hồi (05)
+├── database/          # Script tạo bảng (01), dữ liệu mẫu (02), bảng kỹ thuật (03), tài khoản CSDL (04), phục hồi (05), ràng buộc bổ sung (06), đối soát (07)
 ├── server/            # Mã nguồn Backend (Node.js + Express theo mô hình 3-Layer)
 ├── client/            # Mã nguồn Frontend (ReactJS + Vite + Bootstrap 5)
 ├── docs/              # API, hướng dẫn sử dụng, kiểm thử, design-to-code
@@ -41,10 +41,13 @@ cd quan-ly-gara-oto
 3. Mở file `database/02_seed_data.sql` và nhấn **Execute (F5)** để nâng danh mục lên 10 hiệu xe, 200 vật tư, 100 loại tiền công và bổ sung chứng từ mẫu tháng 10.
 4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), xác nhận hoàn tất lượt sửa (`HOAN_TAT_SUA_CHUA`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-01, FN-02, FN-04, FN-06 ghi sổ được.
 5. Mở file `database/04_tai_khoan_ung_dung.sql` và nhấn **Execute (F5)** để tạo tài khoản `gara_app` mà ứng dụng dùng để kết nối. Tài khoản này không xóa được dữ liệu và không sửa được nhật ký. SQL Server phải bật chế độ **SQL Server and Windows Authentication**.
+6. Mở file `database/06_bo_sung_rang_buoc.sql` và nhấn **Execute (F5)** để thêm chỉ mục cho FN-02 và ràng buộc chặn chuỗi rỗng.
+
+File `07_doi_soat.sql` chỉ đọc, dùng để kiểm tra nợ, tồn kho và tổng phiếu có khớp chứng từ không. Không trả về dòng nào nghĩa là khớp.
 
 File `05_phuc_hoi.sql` chỉ dùng khi cần phục hồi, không chạy lúc cài đặt.
 
-Máy đã cài bản cũ chỉ cần chạy lại script 03 rồi 04, dữ liệu đang có được giữ nguyên.
+Máy đã cài bản cũ chỉ cần chạy lại script 03, 04 rồi 06, dữ liệu đang có được giữ nguyên.
 
 ### Bước 3: Cài đặt và chạy Backend (`server/`)
 ```bash

@@ -72,10 +72,10 @@ Kiểm tra: chạy `07_doi_soat.sql` (chỉ đọc). Không trả về dòng nà
 Từ thư mục gốc của dự án:
 ```bash
 cd server
-npm install
+npm ci
 cp .env.example .env
 ```
-Nếu dùng Command Prompt (cmd) trên Windows, thay lệnh cuối bằng `copy .env.example .env`.
+`npm ci` cài đúng phiên bản trong `package-lock.json`. Nếu dùng Command Prompt (cmd) trên Windows, thay lệnh cuối bằng `copy .env.example .env`.
 
 Mở `server/.env` và sửa `DB_SERVER` cho khớp ô *Server name* trong SSMS:
 
@@ -95,7 +95,7 @@ Chạy đúng thì cửa sổ hiện `Server đang chạy tại http://localhost
 Mở **cửa sổ Terminal thứ hai** tại thư mục gốc của dự án:
 ```bash
 cd client
-npm install
+npm ci
 npm run dev
 ```
 Mở `http://localhost:5173`, đăng nhập `admin` / `123456`. Các tài khoản khác ở [bảng bên dưới](#tài-khoản-đăng-nhập-mẫu).
@@ -137,7 +137,7 @@ Sau khi sửa `server/.env` phải nhấn `Ctrl + C` rồi chạy lại `npm run
 
 ## Kiểm thử
 
-Chạy từ thư mục gốc, sau khi đã `npm install` ở Bước 4 và 5:
+Chạy từ thư mục gốc, sau khi đã `npm ci` ở Bước 4 và 5:
 
 ```bash
 npm --prefix server test        # kiểm thử tự động, không cần SQL Server

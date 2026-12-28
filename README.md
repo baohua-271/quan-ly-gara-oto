@@ -20,7 +20,7 @@ quan-ly-gara-oto/
 ├── database/          # Script tạo bảng (01), dữ liệu mẫu (02), bảng kỹ thuật (03), tài khoản CSDL (04), phục hồi (05), ràng buộc bổ sung (06), đối soát (07)
 ├── server/            # Mã nguồn Backend (Node.js + Express theo mô hình 3-Layer)
 ├── client/            # Mã nguồn Frontend (ReactJS + Vite + Bootstrap 5)
-├── docs/              # API, hướng dẫn sử dụng, kiểm thử, design-to-code
+├── docs/              # API, hướng dẫn sử dụng, kiểm thử, design-to-code, nhật ký AI, truy vết
 ├── CODE_GUIDELINE.md  # Quy ước đặt tên, định dạng code và quy trình Git của nhóm
 └── README.md          # Tài liệu hướng dẫn cài đặt & chạy dự án
 ```
@@ -29,60 +29,88 @@ quan-ly-gara-oto/
 
 ## Hướng dẫn cài đặt và chạy dự án (Local Setup)
 
+### Cần cài trước
+
+| Phần mềm | Ghi chú |
+| :--- | :--- |
+| **Node.js** 22.18 trở lên (dòng 22) hoặc 24 trở lên | Kiểm tra bằng `node -v`. Node 20 không dùng được vì thư viện kết nối SQL Server cần Node 22 |
+| **SQL Server 2022** bản Developer hoặc Express | Cài kèm **SSMS** để chạy script |
+| **Git** | |
+| Chrome, Edge hoặc Firefox | |
+
 ### Bước 1: Tải mã nguồn về máy
 ```bash
 git clone https://github.com/baohua-271/quan-ly-gara-oto.git
 cd quan-ly-gara-oto
 ```
 
-### Bước 2: Khởi tạo Cơ sở dữ liệu (SQL Server 2022)
-1. Mở **SQL Server Management Studio (SSMS)** và kết nối tới SQL Server 2022 trên máy.
-2. Mở file `database/01_init_schema.sql` và nhấn **Execute (F5)** để tạo cơ sở dữ liệu `QuanLyGaraOto`, 10 bảng nghiệp vụ, bảng tài khoản và dữ liệu ví dụ. **Lưu ý:** script này xóa cơ sở dữ liệu `QuanLyGaraOto` cũ nếu có.
-3. Mở file `database/02_seed_data.sql` và nhấn **Execute (F5)** để nâng danh mục lên 10 hiệu xe, 200 vật tư, 100 loại tiền công và bổ sung chứng từ mẫu tháng 10.
-4. Mở file `database/03_bang_ky_thuat.sql` và nhấn **Execute (F5)** để tạo bảng kỹ thuật chống gửi lặp (`YEU_CAU_GHI_SO`), nhật ký kiểm toán (`NHAT_KY_KIEM_TOAN`), xác nhận hoàn tất lượt sửa (`HOAN_TAT_SUA_CHUA`), chỉ mục báo cáo và bật snapshot cho FN-05. Bắt buộc để FN-01, FN-02, FN-04, FN-06 ghi sổ được.
-5. Mở file `database/04_tai_khoan_ung_dung.sql` và nhấn **Execute (F5)** để tạo tài khoản `gara_app` mà ứng dụng dùng để kết nối. Tài khoản này không xóa được dữ liệu và không sửa được nhật ký. SQL Server phải bật chế độ **SQL Server and Windows Authentication**.
-6. Mở file `database/06_bo_sung_rang_buoc.sql` và nhấn **Execute (F5)** để thêm chỉ mục cho FN-02 và ràng buộc chặn chuỗi rỗng.
+### Bước 2: Cho phép ứng dụng kết nối SQL Server
+Chỉ làm một lần trên mỗi máy. Bản Express mặc định tắt TCP/IP nên bỏ qua bước này thì backend không kết nối được.
 
-File `07_doi_soat.sql` chỉ đọc, dùng để kiểm tra nợ, tồn kho và tổng phiếu có khớp chứng từ không. Không trả về dòng nào nghĩa là khớp.
+1. Mở **SQL Server Configuration Manager** → *SQL Server Network Configuration* → *Protocols for MSSQLSERVER* (hoặc *SQLEXPRESS*) → bật **TCP/IP**.
+2. Nếu tên máy chủ có dạng `localhost\SQLEXPRESS`: vào *SQL Server Services*, mở **SQL Server Browser**, đặt *Start Mode* là *Automatic* rồi *Start*.
+3. Mở SSMS và kết nối bằng *Windows Authentication*. Nếu báo lỗi chứng chỉ thì chọn *Trust server certificate*.
+4. Chuột phải tên máy chủ → *Properties* → *Security* → chọn **SQL Server and Windows Authentication mode**.
+5. **Khởi động lại dịch vụ SQL Server** để các thay đổi có hiệu lực.
 
-File `05_phuc_hoi.sql` chỉ dùng khi cần phục hồi, không chạy lúc cài đặt.
+### Bước 3: Tạo cơ sở dữ liệu
+Trong SSMS, mở từng file trong thư mục `database/` và nhấn **Execute (F5)**, **đúng thứ tự** sau:
 
-Máy đã cài bản cũ chỉ cần chạy lại script 03, 04 rồi 06, dữ liệu đang có được giữ nguyên.
+| Thứ tự | File | Tác dụng |
+| :-: | :--- | :--- |
+| 1 | `01_init_schema.sql` | Tạo CSDL `QuanLyGaraOto`, 10 bảng nghiệp vụ, bảng tài khoản và dữ liệu ví dụ. **Xóa CSDL `QuanLyGaraOto` cũ nếu có** |
+| 2 | `02_seed_data.sql` | Nâng danh mục lên 10 hiệu xe, 200 vật tư, 100 loại tiền công; thêm chứng từ mẫu tháng 10 |
+| 3 | `03_bang_ky_thuat.sql` | Tạo bảng chống gửi lặp, nhật ký kiểm toán, hoàn tất lượt sửa; thêm chỉ mục, bật snapshot cho báo cáo |
+| 4 | `04_tai_khoan_ung_dung.sql` | Tạo tài khoản `gara_app` cho ứng dụng kết nối, không có quyền xóa dữ liệu và sửa nhật ký |
+| 5 | `06_bo_sung_rang_buoc.sql` | Thêm chỉ mục cho FN-02 và ràng buộc chặn chuỗi rỗng. Trả về 17 ràng buộc, 1 chỉ mục |
 
-### Bước 3: Cài đặt và chạy Backend (`server/`)
+Kiểm tra: chạy `07_doi_soat.sql` (chỉ đọc). Không trả về dòng nào là đúng.
+
+**Không** chạy `05_phuc_hoi.sql` lúc cài đặt, file này chỉ dùng khi phục hồi từ bản sao lưu. Máy đã cài bản cũ chỉ cần chạy lại 03, 04 rồi 06, dữ liệu đang có được giữ nguyên.
+
+### Bước 4: Chạy Backend
+Từ thư mục gốc của dự án:
 ```bash
 cd server
-npm install
-
-# Tạo file cấu hình môi trường từ file mẫu
+npm ci
 cp .env.example .env
 ```
-Mở file `server/.env` và điền thông tin kết nối SQL Server trên máy của bạn:
-```env
-PORT=5000
-DB_USER=gara_app
-DB_PASSWORD=GaraApp@2026     # đúng mật khẩu trong script 04
-DB_SERVER=localhost          # hoặc localhost\SQLEXPRESS
-DB_NAME=QuanLyGaraOto
-JWT_SECRET=ThayBangChuoiNgauNhienDaiItNhat32KyTu
-SAO_LUU_THU_MUC=             # thư mục sao lưu tự động, để trống thì không sao lưu
-HTTPS_KEY=                   # để trống khi chạy trên một máy
-HTTPS_CERT=
-```
-Khởi chạy Backend:
+`npm ci` cài đúng phiên bản trong `package-lock.json`. Nếu dùng Command Prompt (cmd) trên Windows, thay lệnh cuối bằng `copy .env.example .env`.
+
+Mở `server/.env` và sửa `DB_SERVER` cho khớp ô *Server name* trong SSMS:
+
+| Bản SQL Server | Giá trị |
+| :--- | :--- |
+| Express (mặc định trong file mẫu) | `DB_SERVER=localhost\SQLEXPRESS` |
+| Developer, cài mặc định | `DB_SERVER=localhost` |
+
+Các dòng còn lại dùng được ngay khi chạy thử trên một máy. `DB_PASSWORD` phải trùng mật khẩu trong script 04. Giữ `PORT=5000`, vì giao diện chuyển `/api` về cổng này (`client/vite.config.js`).
+
 ```bash
 npm run dev
 ```
-*(Server sẽ chạy tại địa chỉ: `http://localhost:5000`)*
+Chạy đúng thì cửa sổ hiện `Server đang chạy tại http://localhost:5000` và `Đã kết nối thành công SQL Server 2022`. Giữ cửa sổ này mở.
 
-### Bước 4: Cài đặt và chạy Frontend (`client/`)
-Mở một cửa sổ Terminal mới:
+### Bước 5: Chạy Frontend
+Mở **cửa sổ Terminal thứ hai** tại thư mục gốc của dự án:
 ```bash
 cd client
-npm install
+npm ci
 npm run dev
 ```
-*(Truy cập ứng dụng bằng Chrome, Edge hoặc Firefox tại địa chỉ: `http://localhost:5173`. Vite tự chuyển `/api` về cổng 5000.)*
+Mở `http://localhost:5173`, đăng nhập `admin` / `123456`. Các tài khoản khác ở [bảng bên dưới](#tài-khoản-đăng-nhập-mẫu).
+
+### Lỗi thường gặp
+
+| Thông báo | Cách xử lý |
+| :--- | :--- |
+| `Login failed for user 'gara_app'` | Chưa chạy script 04, chưa bật chế độ đăng nhập ở Bước 2.4, chưa khởi động lại dịch vụ, hoặc sai `DB_PASSWORD` |
+| `Failed to connect to localhost:1433` | SQL Server chưa chạy, chưa bật TCP/IP, hoặc đang dùng bản Express mà `DB_SERVER` thiếu `\SQLEXPRESS` |
+| `Failed to connect to localhost\SQLEXPRESS` | Chưa bật SQL Server Browser, hoặc máy cài bản Developer: đổi thành `localhost` |
+| `EADDRINUSE ... 5000` | Cổng 5000 đang bị chương trình khác dùng: tắt chương trình đó rồi chạy lại |
+| Giao diện mở được nhưng đăng nhập báo lỗi hệ thống hoặc mất kết nối | Backend đã dừng: xem lỗi ở cửa sổ Backend |
+
+Sau khi sửa `server/.env` phải nhấn `Ctrl + C` rồi chạy lại `npm run dev`, vì backend không tự đọc lại file này.
 
 ---
 
@@ -109,9 +137,11 @@ npm run dev
 
 ## Kiểm thử
 
+Chạy từ thư mục gốc, sau khi đã `npm ci` ở Bước 4 và 5:
+
 ```bash
-cd server && npm test        # kiểm thử tự động, không cần SQL Server
-cd client && npm run lint    # kiểm tra quy tắc ESLint
+npm --prefix server test        # kiểm thử tự động, không cần SQL Server
+npm --prefix client run lint    # kiểm tra quy tắc ESLint
 ```
 
 Kịch bản và kết quả kiểm thử trên SQL Server: [`docs/kiem-thu`](./docs/kiem-thu). Hướng dẫn sử dụng: [`docs/huong-dan-su-dung`](./docs/huong-dan-su-dung).

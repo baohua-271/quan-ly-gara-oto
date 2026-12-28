@@ -19,6 +19,8 @@
 
 > sửa luôn lỗi role alert rồi push lên
 
+> ai cũng duyệt hết rồi, sửa cho đúng hết đi, sửa readme sao cho khi ai đó clone về làm theo là chạy được, sửa đúng hết đi
+
 ## 2. Mã nguồn AI đề xuất
 
 | Đợt | Commit / file | Nội dung |
@@ -28,6 +30,7 @@
 | 2 | `06_bo_sung_rang_buoc.sql` | Chỉ mục `PHIEU_SUA_CHUA(MaTiepNhan)`, 17 ràng buộc chặn chuỗi rỗng |
 | 2 | `07_doi_soat.sql` | Truy vấn chỉ đọc, tìm chỗ lệch giữa số dư và chứng từ |
 | 2 | `cec9dec` | Thêm `role="alert"` cho thông báo ở thu tiền, đăng nhập, báo cáo, nhật ký |
+| 2 | `README.md`, `server/.env.example` | Viết lại phần cài đặt: phiên bản Node, bật TCP/IP, thứ tự script, `DB_SERVER`, lỗi thường gặp |
 | 2 | `docs/truy-vet`, `docs/kiem-thu/BIEN_BAN_NGHIEM_THU.md` | Ma trận truy vết, mẫu biên bản nghiệm thu |
 
 Ý tưởng chỉ mục, ràng buộc và truy vấn đối soát ở đợt 2 lấy từ nhánh `feature/database-setup` của Nguyễn Viết Khang, viết lại cho khớp CSDL trên `main`.
@@ -52,7 +55,10 @@
 | Phần | Người review | Quyết định | Ngày |
 | - | - | - | - |
 | Đợt 1: đồng bộ đặc tả (`b1016f8`, `4271afc`) | Các thành viên | Duyệt (theo mục 4.5 của báo cáo) | 25/12/2026 |
-| Đợt 1: trạng thái lượt sửa, chặn đăng nhập sai (`ba275b3`) | | Chưa duyệt | |
-| Đợt 2: script 06, 07 | | Chưa duyệt | |
-| Đợt 2: sửa `role="alert"` (`cec9dec`) | | Chưa duyệt | |
-| Đợt 2: ma trận truy vết, mẫu biên bản | | Chưa duyệt | |
+| Đợt 1: trạng thái lượt sửa, chặn đăng nhập sai (`ba275b3`) | Các thành viên | Duyệt | 28/12/2026 |
+| Đợt 2: script 06, 07 | Các thành viên | Duyệt | 28/12/2026 |
+| Đợt 2: sửa `role="alert"` (`cec9dec`) | Các thành viên | Duyệt | 28/12/2026 |
+| Đợt 2: ma trận truy vết, mẫu biên bản | Các thành viên | Duyệt | 28/12/2026 |
+| Đợt 2: hướng dẫn cài đặt trong README | | Chưa duyệt | |
+
+Các dòng ngày 28/12/2026 ghi theo xác nhận của Phạm Võ Khánh Hà; nhóm duyệt ngoài GitHub nên Pull Request không có review.

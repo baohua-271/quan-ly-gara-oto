@@ -11,7 +11,11 @@ export default function ManHinhNhatKy() {
     <div className="container-fluid py-4">
       <h4 className="fw-bold mb-3">Nhật ký kiểm toán</h4>
       <FormLocNhatKy isDangTai={isDangTai} onLoc={loc} />
-      {loi && <div className="alert alert-danger">{loi}</div>}
+      {loi && (
+        <div className="alert alert-danger" role="alert">
+          {loi}
+        </div>
+      )}
       {ketQua?.tongSo === 0 && <div className="alert alert-warning">Không có dòng nào khớp.</div>}
       {ketQua?.tongSo > 0 && (
         <>

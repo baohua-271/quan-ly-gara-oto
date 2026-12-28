@@ -25,7 +25,11 @@ export default function Login() {
     <div className="container d-flex justify-content-center align-items-center vh-100">
       <div className="card shadow p-4" style={{ width: '400px' }}>
         <h3 className="text-center text-primary fw-bold mb-3">GARA Ô TÔ - ĐĂNG NHẬP</h3>
-        {loi && <div className="alert alert-danger py-2">{loi}</div>}
+        {loi && (
+          <div className="alert alert-danger py-2" role="alert">
+            {loi}
+          </div>
+        )}
         <form onSubmit={handleLogin}>
           <div className="mb-3">
             <label className="form-label fw-semibold">Tên đăng nhập</label>

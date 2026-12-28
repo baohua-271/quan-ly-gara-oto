@@ -16,7 +16,11 @@ export default function ManHinhBaoCaoThang() {
 
       <FormKyBaoCao isLoading={isLoading} canIn={Boolean(baoCao)} onLapBaoCao={lapBaoCao} />
 
-      {loi && <div className="alert alert-danger py-2">{loi}</div>}
+      {loi && (
+        <div className="alert alert-danger py-2" role="alert">
+          {loi}
+        </div>
+      )}
       {baoCao?.loai === LOAI_DOANH_SO && <BangDoanhSo baoCao={baoCao} />}
       {baoCao?.loai === LOAI_TON_KHO && <BangTonKho baoCao={baoCao} />}
     </div>

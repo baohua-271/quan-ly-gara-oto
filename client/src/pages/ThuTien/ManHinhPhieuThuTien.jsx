@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import thuTienApi from '../../api/thuTienApi';
+import ThongBao from '../../components/common/ThongBao';
 import BangLichSuThu from './BangLichSuThu';
 import FormPhieuThu from './FormPhieuThu';
 import KhungTimXe from './KhungTimXe';
@@ -15,9 +16,7 @@ const TieuDe = ({ canLapPhieu, thongBao }) => (
       Quy định QĐ4: 0 &lt; Số tiền thu ≤ Số nợ hiện tại của xe.
       {!canLapPhieu && ' Bạn đang ở chế độ chỉ xem.'}
     </p>
-    {thongBao.text && (
-      <div className={`alert alert-${thongBao.type} py-2 d-print-none`}>{thongBao.text}</div>
-    )}
+    <ThongBao thongBao={thongBao} />
   </>
 );
 

@@ -276,3 +276,73 @@ test('TC-FN04-14 · controller trả 201 khi tạo mới, 200 khi gửi lặp', 
   assert.strictEqual(lan2.phanHoi.ma, 200);
   assert.strictEqual(lan2.phanHoi.noiDung.data.isGuiLap, true);
 });
+
+// --- Nhánh lỗi bổ sung (đợt kiểm chứng 30/12/2026) -----------------------------------
+
+/** Chạy hanhDong với một hàm của repository giả bị thay tạm. */
+const thayTam = async (tenHam, hamMoi, hanhDong) => {
+  const goc = thuTienRepoGia[tenHam];
+  thuTienRepoGia[tenHam] = hamMoi;
+  try {
+    await hanhDong();
+  } finally {
+    thuTienRepoGia[tenHam] = goc;
+  }
+};
+const kiemTraKhongGhiSo = () => {
+  assert.strictEqual(duLieu.xe[1].TienNo, '500000');
+  assert.strictEqual(duLieu.phieuThu.length, 0);
+  assert.strictEqual(duLieu.yeuCau.length, 0);
+};
+
+test('TC-FN04-15 · xe không tồn tại → 404, không tạo phiếu', async () => {
+  await assert.rejects(
+    thuTienService.lapPhieuThu(THU_NGAN, yeuCau({ maXe: 999 })),
+    (err) => err.statusCode === 404 && err.errorCode === 'KHONG_TIM_THAY_XE'
+  );
+  kiemTraKhongGhiSo();
+});
+
+test('TC-FN04-16 · không cập nhật được công nợ → 409, phiếu đã thêm bị hoàn tác', async () => {
+  await thayTam(
+    'capNhatCongNo',
+    async () => 0,
+    () =>
+      assert.rejects(
+        thuTienService.lapPhieuThu(THU_NGAN, yeuCau()),
+        (err) => err.statusCode === 409 && err.errorCode === 'CONG_NO_DA_THAY_DOI'
+      )
+  );
+  kiemTraKhongGhiSo();
+});
+
+test('TC-FN04-17 · lỗi SQL trùng khóa, vi phạm ràng buộc → mã lỗi rõ ràng, hoàn tác', async () => {
+  const truongHop = [
+    [2601, 409, 'YEU_CAU_DANG_XU_LY'],
+    [2627, 409, 'YEU_CAU_DANG_XU_LY'],
+    [547, 400, 'VI_PHAM_RANG_BUOC_DU_LIEU'],
+  ];
+  for (const [number, statusCode, errorCode] of truongHop) {
+    await thayTam(
+      'ghiYeuCauDaXuLy',
+      async () => {
+        throw Object.assign(new Error('loi SQL'), { number });
+      },
+      () =>
+        assert.rejects(
+          thuTienService.lapPhieuThu(THU_NGAN, yeuCau()),
+          (err) => err.statusCode === statusCode && err.errorCode === errorCode
+        )
+    );
+    kiemTraKhongGhiSo();
+  }
+});
+
+test('TC-FN04-18 · xem phiếu thu hoặc xe không tồn tại → 404', async () => {
+  await assert.rejects(thuTienService.layPhieuThu(999), loiCoMa('KHONG_TIM_THAY_PHIEU_THU'));
+  await thayTam(
+    'layXeTheoMa',
+    async () => null,
+    () => assert.rejects(thuTienService.layThongTinThuTien(999), loiCoMa('KHONG_TIM_THAY_XE'))
+  );
+});

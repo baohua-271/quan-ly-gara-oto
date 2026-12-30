@@ -34,6 +34,10 @@ Khi xem ảnh chụp, phát hiện thêm một lỗi giao diện: ô "Số tiề
 | TC-FN04-12 | Thu thành công + bị từ chối | Nhật ký `ThanhCong`, `TuChoi`, có nợ trước/sau | Spec 8.3 | Đạt |
 | TC-FN04-13 | Số tiền lẻ/chữ, email sai, khóa sai, ngày 30/02 | Controller từ chối đúng mã, ghi nhật ký | FR-007 | Đạt |
 | TC-FN04-14 | Tạo mới rồi gửi lặp qua controller | 201 rồi 200 (`isGuiLap`) | FR-012 | Đạt |
+| TC-FN04-15 | Xe không tồn tại | 404, không tạo phiếu | FR-006 | Đạt (30/12/2026) |
+| TC-FN04-16 | Không cập nhật được công nợ | 409, phiếu đã thêm bị hoàn tác | NFR-004, FR-013 | Đạt (30/12/2026) |
+| TC-FN04-17 | Lỗi SQL 2601, 2627, 547 | Mã lỗi rõ ràng, hoàn tác | NFR-004 | Đạt (30/12/2026) |
+| TC-FN04-18 | Xem phiếu thu hoặc xe không tồn tại | 404 | FR-006 | Đạt (30/12/2026) |
 | TC-FN05-01 | Kỳ 11/2026, 12/2025 | [01/11, 01/12); tháng 12 sang 01/01 năm sau | FR-008 | Đạt |
 | TC-FN05-02 | Kỳ tương lai, tháng 0/13, năm 1999 | Từ chối | FR-008 | Đạt |
 | TC-FN05-03 | Toyota 400.000 + Ford 600.000 | 40,00% / 60,00%, tổng 1.000.000, 2 lượt | TC-07, BR-006 | Đạt |

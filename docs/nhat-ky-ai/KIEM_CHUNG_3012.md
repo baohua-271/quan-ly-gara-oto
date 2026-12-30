@@ -65,3 +65,47 @@ Bảng nhánh lỗi – ca kiểm thử, và các ca mới trong thuTien.test.js
 [NGHIỆM THU]
 Mọi mã lỗi trong thuTien.service.js có ít nhất một ca; toàn bộ npm test đạt.
 ```
+
+## 2. Kết quả AI đề xuất
+
+Commit `8b4a7ed`: 7 ca mới trong `server/tests/traCuu.test.js`, 4 ca mới trong `server/tests/thuTien.test.js`. Không sửa mã nghiệp vụ.
+
+| Nhánh lỗi FN-04 | Ca đã có | Ca bổ sung |
+| - | - | - |
+| `SO_TIEN_THU_KHONG_HOP_LE`, `XE_KHONG_CON_NO`, `SO_TIEN_THU_VUOT_CONG_NO` | TC-FN04-03 đến 06 | |
+| `NGAY_THU_TRUOC_NGAY_CHOT_NO`, `NGAY_THU_TRONG_TUONG_LAI` | TC-FN04-07 | |
+| `KHOA_YEU_CAU_DA_DUNG` | TC-FN04-09 | |
+| `GIAO_DICH_XUNG_DOT` | TC-FN04-10 (lỗi 1205) | |
+| `KHONG_TIM_THAY_XE` | Chưa có | TC-FN04-15, 18 |
+| `CONG_NO_DA_THAY_DOI` | Chưa có | TC-FN04-16 |
+| `YEU_CAU_DANG_XU_LY`, `VI_PHAM_RANG_BUOC_DU_LIEU` | Chưa có | TC-FN04-17 |
+| `KHONG_TIM_THAY_PHIEU_THU` | Chưa có | TC-FN04-18 |
+
+## 3. Kết quả kiểm tra (AI chạy, 30/12/2026)
+
+`npm test`: 58/58 đạt (trước đợt này là 47/47).
+
+Cố ý làm sai mã trên bản sao, mỗi lần một chỗ, rồi chạy lại test:
+
+| Chỗ làm sai | Ca phát hiện |
+| - | - |
+| FN-03: 20 dòng mỗi trang thành 10 | TC-FN03-02, 03, 06 |
+| FN-03: số thứ tự lệch 1 | TC-FN03-02, 03, 04 |
+| FN-03: làm tròn xuống số trang | TC-FN03-03 |
+| FN-04: bỏ kiểm tra cập nhật công nợ | TC-FN04-16 |
+| FN-04: bỏ nhận diện lỗi trùng khóa | TC-FN04-17 |
+| FN-04: bỏ nhận diện lỗi vi phạm ràng buộc | TC-FN04-17 |
+
+Với ba chỗ làm sai của FN-04, 14 ca cũ vẫn đạt hết, tức là trước đợt này các chỗ đó chưa được kiểm thử tự động.
+
+## 4. Đánh giá
+
+- Đợt này không tìm ra lỗi mới trong mã nghiệp vụ, chỉ bù ca kiểm thử còn thiếu.
+- Prompt có tiêu chí nghiệm thu rõ thì dễ đối chiếu kết quả hơn các câu lệnh ngắn ở những đợt trước.
+- Giới hạn: test dùng repository giả nên không kiểm chứng câu SQL và khóa thật. Nhánh `ETIMEOUT` chưa có ca riêng.
+
+## 5. Phê duyệt của nhóm
+
+| Phần | Người review | Quyết định | Ngày |
+| - | - | - | - |
+| Kiểm thử FN-03, FN-04 | | Chưa duyệt | |

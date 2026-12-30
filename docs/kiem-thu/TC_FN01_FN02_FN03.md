@@ -19,6 +19,18 @@ Kết quả là lần chạy 25/12/2026 **do AI (Claude Code) chạy**: tự đ�
 | TC-FN02-05 | Giá vật tư hoặc tiền công đã đổi → yêu cầu xác nhận lại | Đạt |
 | TC-FN02-06 | Trạng thái lượt: chưa có phiếu, có phiếu, đã xác nhận | Đạt |
 
+Ca FN-03 thêm ngày 30/12/2026, do AI (Claude Code) chạy:
+
+| Mã | Tình huống | Kết quả |
+| - | - | - |
+| TC-FN03-01 | Không có xe khớp → danh sách rỗng, 0 trang | Đạt |
+| TC-FN03-02 | Đúng 20 xe → 1 trang, STT 1 đến 20 | Đạt |
+| TC-FN03-03 | 21 xe → 2 trang, dòng đầu trang 2 có STT 21 | Đạt |
+| TC-FN03-04 | Đủ cột BM3, tiền nợ là số | Đạt |
+| TC-FN03-05 | Nhiều tiêu chí → chuyển đủ xuống tầng dữ liệu | Đạt |
+| TC-FN03-06 | Bỏ trống tiêu chí → không lọc, luôn 20 dòng | Đạt |
+| TC-FN03-07 | Đầu vào sai → lỗi 400, không đọc CSDL | Đạt |
+
 ## 2. Trên SQL Server thật (E2E)
 
 | Mã | Tình huống và kết quả mong đợi | Kết quả |

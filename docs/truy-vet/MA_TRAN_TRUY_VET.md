@@ -12,8 +12,8 @@ Bản tổng hợp do AI (Claude Code) soạn ngày 28/12/2026 từ mã nguồn 
 | - | - | - | - | - |
 | **FN-01** · BM1, QĐ1 | FR-001, 002 · BR-001, 002 · NFR-006 · TC-01, 02, 11 | AD-01, SD-01, State 1 · `HO_SO_XE`, `TIEP_NHAN_XE`, `THAM_SO` | `ManHinhTiepNhanXe`, `tiepNhan.*` | TC-FN01-01 đến TC-FN01-04 · E2E-01-01 đến E2E-01-08 |
 | **FN-02** · BM2, QĐ2 | FR-003, 004, 012, 013 · BR-003, 004, 006, 009 · NFR-004 · TC-03, 04, 13, 14 | AD-02, SD-02, State 1, 2, 3 · `PHIEU_SUA_CHUA`, `CT_PHIEU_SUA_CHUA`, `VAT_TU_PHU_TUNG`, `HO_SO_XE` | `ManHinhPhieuSuaChua`, `suaChua.*` | TC-FN02-01 đến TC-FN02-06 · E2E-02-01 đến E2E-02-13 |
-| **FN-03** · BM3 | FR-005, 014 · BR-001 · NFR-001 · TC-05 | AD-03, SD-03 · `HO_SO_XE`, `HIEU_XE` | `ManHinhTraCuuXe`, `traCuu.*` | E2E-03-01 đến E2E-03-05 · đo hiệu năng trong `TC_FN01_FN02_FN03.md` mục 3 |
-| **FN-04** · BM4, QĐ4 | FR-006, 007, 012, 013 · BR-005, 009 · NFR-004, 006 · TC-06, 12, 13 | AD-04, SD-04, State 2 · `PHIEU_THU_TIEN`, `HO_SO_XE` | `ManHinhPhieuThuTien`, `thuTien.*` | TC-FN04-01 đến TC-FN04-14 · E2E-04-01 đến E2E-04-12 |
+| **FN-03** · BM3 | FR-005, 014 · BR-001 · NFR-001 · TC-05 | AD-03, SD-03 · `HO_SO_XE`, `HIEU_XE` | `ManHinhTraCuuXe`, `traCuu.*` | TC-FN03-01 đến TC-FN03-07 · E2E-03-01 đến E2E-03-05 · đo hiệu năng trong `TC_FN01_FN02_FN03.md` mục 3 |
+| **FN-04** · BM4, QĐ4 | FR-006, 007, 012, 013 · BR-005, 009 · NFR-004, 006 · TC-06, 12, 13 | AD-04, SD-04, State 2 · `PHIEU_THU_TIEN`, `HO_SO_XE` | `ManHinhPhieuThuTien`, `thuTien.*` | TC-FN04-01 đến TC-FN04-18 · E2E-04-01 đến E2E-04-12 |
 | **FN-05** · BM5.1, BM5.2 | FR-008, 009 · BR-006, 009 · NFR-002, 009 · TC-07, 08 | AD-05, SD-05 · `PHIEU_SUA_CHUA`, `CT_PHIEU_SUA_CHUA`, `PHIEU_NHAP_VAT_TU`, `VAT_TU_PHU_TUNG` | `ManHinhBaoCaoThang`, `baoCao.*` | TC-FN05-01 đến TC-FN05-10 · E2E-05-01 đến E2E-05-08 |
 | **FN-06** · QĐ6 | FR-010, 011 · BR-002, 003, 007, 008 · NFR-002, 008, 010 · TC-09, 10, 14 | AD-06, SD-06, State 3 · `THAM_SO`, `HIEU_XE`, `VAT_TU_PHU_TUNG`, `TIEN_CONG`, `PHIEU_NHAP_VAT_TU` | `ManHinhQuanLyDanhMuc`, `quanLyDanhMuc.*` | TC-FN06-01 đến TC-FN06-05 · E2E-06-01 đến E2E-06-17 |
 
@@ -36,7 +36,7 @@ Bản tổng hợp do AI (Claude Code) soạn ngày 28/12/2026 từ mã nguồn 
 
 | Nội dung | Hiện trạng |
 | - | - |
-| FN-03 không có test tự động | Chỉ kiểm thử trên SQL Server |
+| Câu SQL tra cứu FN-03 | Test tự động dùng repository giả; câu SQL chỉ được kiểm trên SQL Server |
 | Phục hồi trong 4 giờ (6.4) | Mới thử với CSDL mẫu, chưa thử dữ liệu lớn |
 | Hiệu năng tra cứu | Đo khi client và server cùng một máy, chưa tính độ trễ mạng |
 | Người dùng tự kiểm thử | Chờ nhóm điền [`BIEN_BAN_NGHIEM_THU.md`](../kiem-thu/BIEN_BAN_NGHIEM_THU.md) |

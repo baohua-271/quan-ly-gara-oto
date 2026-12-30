@@ -1,8 +1,16 @@
-# Nhật ký AI · Đợt kiểm chứng 30/12/2026 · Phạm Võ Khánh Hà
+# Nhật ký AI
 
-**Công cụ / mô hình:** Claude Code (CLI), Claude Opus 5.6
+**Người dùng AI:** Phạm Võ Khánh Hà · **Công cụ:** Claude Code (CLI), Claude Opus 5.5 và 5.6
 
-Đợt này làm sau khi phần mã đã xong, để bù chỗ còn hở về kiểm thử. Hai prompt dưới đây do Claude Code soạn theo yêu cầu của Khánh Hà rồi được chạy trong cùng ngày. Đây không phải prompt đã dùng để viết FN-01 đến FN-06; prompt của các đợt đó nằm ở các file nhật ký khác trong thư mục này.
+## Phạm vi sử dụng AI
+
+| Đợt | Phần việc AI hỗ trợ |
+| - | - |
+| 24–25/12/2026 | Viết mã và kiểm thử FN-01 đến FN-05; đồng bộ FN-06, đăng nhập theo đặc tả |
+| 28/12/2026 | Script 06, 07, ma trận truy vết, hướng dẫn cài đặt |
+| 30/12/2026 | Bổ sung kiểm thử FN-03 và các nhánh lỗi FN-04 |
+
+File này ghi chi tiết đợt 30/12/2026. Hai prompt dưới đây do Claude Code soạn theo yêu cầu của Khánh Hà và chạy trong ngày đó, sau khi phần mã đã xong. Prompt của các đợt trước ngắn hơn, nằm trong lịch sử Git (thư mục `docs/nhat-ky-ai` tại commit `2ed0643`).
 
 ## 1. Prompt đã sử dụng
 
@@ -68,7 +76,7 @@ Mọi mã lỗi trong thuTien.service.js có ít nhất một ca; toàn bộ npm
 
 ## 2. Kết quả AI đề xuất
 
-Commit `8b4a7ed`: 7 ca mới trong `server/tests/traCuu.test.js`, 4 ca mới trong `server/tests/thuTien.test.js`. Không sửa mã nghiệp vụ.
+Commit `e487680`: 7 ca mới trong `server/tests/traCuu.test.js`, 4 ca mới trong `server/tests/thuTien.test.js`. Không sửa mã nghiệp vụ.
 
 | Nhánh lỗi FN-04 | Ca đã có | Ca bổ sung |
 | - | - | - |
